@@ -60,7 +60,7 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href="/plan-your-visit"
-              className={cn(buttonVariants({ size: "lg" }), "bg-brand-red hover:bg-brand-red/90")}
+              className={cn(buttonVariants({ size: "lg" }), "bg-brand-red text-white hover:bg-white hover:text-brand-red")}
             >
               Plan Your Visit
             </Link>
@@ -77,7 +77,7 @@ export default function HomePage() {
               href="/performance-registration"
               className={cn(
                 buttonVariants({ size: "lg", variant: "outline" }),
-                "border-white/30 text-blue-950 hover:bg-white/10"
+                "border-white/30 text-blue-950 hover:bg-white hover:text-brand-ink"
               )}
             >
               Register Performance Group
