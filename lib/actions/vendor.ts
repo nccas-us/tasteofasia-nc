@@ -45,15 +45,23 @@ export async function submitVendorApplication(
     };
   }
 
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("vendor_applications")
-    .insert(result.data);
+  try {
+    const supabase = await createClient();
+    const { error } = await supabase
+      .from("vendor_applications")
+      .insert(result.data);
 
-  if (error) {
+    if (error) {
+      return {
+        success: false,
+        message: "Something went wrong. Please try again later.",
+      };
+    }
+  } catch {
     return {
       success: false,
-      message: "Something went wrong. Please try again later.",
+      message:
+        "The application system is not available right now. Please try again later.",
     };
   }
 
