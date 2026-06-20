@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Section, SectionHeading } from "@/components/site/section";
+import { VendorForm } from "@/components/forms/vendor-form";
 
 export const metadata: Metadata = {
   title: "Vendor Registration",
@@ -14,10 +15,8 @@ export default function VendorRegistrationPage() {
         Fill out the form below to apply as a vendor. We will review your
         application and follow up by email.
       </p>
-      <div className="mx-auto mt-10 max-w-2xl rounded-lg border bg-white p-8">
-        <p className="text-center text-muted-foreground">
-          Vendor registration form coming soon.
-        </p>
+      <div className="mt-10">
+        <VendorForm />
       </div>
     </Section>
   );

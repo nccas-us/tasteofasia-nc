@@ -22,16 +22,16 @@ function calcTimeLeft(): TimeLeft {
 }
 
 export function Countdown() {
-  const [time, setTime] = useState<TimeLeft | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const [time, setTime] = useState<TimeLeft>(calcTimeLeft);
 
   useEffect(() => {
-    setTime(calcTimeLeft());
+    setMounted(true); // eslint-disable-line react-hooks/set-state-in-effect
     const id = setInterval(() => setTime(calcTimeLeft()), 1000);
     return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
   }, []);
 
-  if (!time) {
+  if (!mounted) {
     return <div className="flex justify-center gap-4 py-4" aria-hidden />;
   }
 
