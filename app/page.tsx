@@ -77,7 +77,7 @@ export default function HomePage() {
               href="/performance-registration"
               className={cn(
                 buttonVariants({ size: "lg", variant: "outline" }),
-                "border-white/30 text-white hover:bg-white/10"
+                "border-white/30 text-blue-950 hover:bg-white/10"
               )}
             >
               Register Performance Group
