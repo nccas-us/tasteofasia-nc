@@ -1,0 +1,77 @@
+import Link from "next/link";
+import { SITE, NAV_LINKS } from "@/lib/constants";
+
+export function Footer() {
+  return (
+    <footer className="border-t bg-brand-ink text-white">
+      <div className="mx-auto max-w-[1200px] px-4 py-12">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Brand */}
+          <div>
+            <h3 className="text-lg font-bold text-brand-gold">{SITE.name}</h3>
+            <p className="mt-2 text-sm text-white/70">{SITE.tagline}</p>
+            <p className="mt-4 text-sm text-white/70">
+              {SITE.eventDate} &middot; {SITE.location}
+            </p>
+          </div>
+
+          {/* Links */}
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-brand-gold">
+              Quick Links
+            </h4>
+            <ul className="mt-3 space-y-2">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/70 transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Get Involved */}
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-brand-gold">
+              Get Involved
+            </h4>
+            <ul className="mt-3 space-y-2">
+              <li>
+                <Link
+                  href="/vendor-registration"
+                  className="text-sm text-white/70 transition-colors hover:text-white"
+                >
+                  Apply as a Vendor
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/performance-registration"
+                  className="text-sm text-white/70 transition-colors hover:text-white"
+                >
+                  Register Performance Group
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-sm text-white/70 transition-colors hover:text-white"
+                >
+                  Contact Us
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-white/50">
+          &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  );
+}
