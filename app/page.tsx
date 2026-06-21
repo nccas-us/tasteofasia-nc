@@ -127,7 +127,7 @@ export default function HomePage() {
             title="Perform on Stage"
             description="Showcase your cultural performance, dance, music, or martial arts."
             href="/performance-registration"
-            cta="Register Group"
+            cta="Register Your Performance"
           />
           <CallToActionCard
             icon={Heart}

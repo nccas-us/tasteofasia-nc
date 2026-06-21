@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Performances",
   description:
-    "Learn about performance opportunities at Taste of Asia NC and register your group.",
+    "Learn about performance opportunities at Taste of Asia NC and register your performance.",
 };
 
 export default function PerformancesPage() {
@@ -21,14 +21,14 @@ export default function PerformancesPage() {
           programs.
         </p>
         <p>
-          Interested in performing? Register your group and our team will review
-          your application.
+          Interested in performing? Register your performance and our team will
+          review your application.
         </p>
         <Link
           href="/performance-registration"
           className={cn(buttonVariants(), "bg-brand-red hover:bg-brand-red/90")}
         >
-          Register Your Group
+          Register Your Performance
         </Link>
       </div>
     </Section>

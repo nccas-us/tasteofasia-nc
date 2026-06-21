@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: "How can my group perform?",
-    a: "Visit the Performance Registration page and register your group. We welcome dance, music, martial arts, and other cultural performances.",
+    a: "Visit the Performance Registration page and register your performance. We welcome dance, music, martial arts, and other cultural performances.",
   },
   {
     q: "Is the event family-friendly?",
