@@ -45,7 +45,7 @@ export function Footer() {
                   href="/vendor-registration"
                   className="text-sm text-white/70 transition-colors hover:text-white"
                 >
-                  Apply as a Vendor
+                  Vendor Application
                 </Link>
               </li>
               <li>
@@ -53,7 +53,7 @@ export function Footer() {
                   href="/performance-registration"
                   className="text-sm text-white/70 transition-colors hover:text-white"
                 >
-                  Register Performance Group
+                  Performance Registration
                 </Link>
               </li>
               <li>

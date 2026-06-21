@@ -28,7 +28,7 @@ export default function VendorsPage() {
           href="/vendor-registration"
           className={cn(buttonVariants(), "bg-brand-red hover:bg-brand-red/90")}
         >
-          Apply as a Vendor
+          Vendor Application
         </Link>
       </div>
     </Section>
