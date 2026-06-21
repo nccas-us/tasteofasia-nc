@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -17,15 +17,54 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { CheckCircle2 } from "lucide-react";
 
-const WAIVER_TEXT = `I AM VOLUNTARILY PARTICIPATING in the Taste of Asia event. I understand and acknowledge the risks involved and agree to release, hold harmless, and indemnify the event organizers, sponsors, and volunteers from any claims, damages, or liabilities arising from my participation.`;
+const WAIVER_SECTIONS = [
+  {
+    title: "General Release",
+    text: `The Undersigned does hereby release, forever discharge, and hold harmless TOA, the City of Raleigh, and their respective employees, volunteers, agents, representatives, and sponsors from any and all actions, claims, damages, demands, or liabilities, suits, damages, claims, and demands whatsoever in law or in equity from any loss or damage to property of the Undersigned while in possession or supervision of the festival, its agents, representatives, or employees. The Undersigned consents to enforcement of all festival rules.`,
+  },
+  {
+    title: "Photo Release",
+    text: `The Undersigned grants permission for photographs, video recordings, and images of their booth, products, displays, and participation in the Taste of Asia Festival to be used for promotional and marketing purposes. Festival management reserves the right to disqualify or expel any exhibitor failing to follow festival guidelines or causing any problems to fellow exhibitors, patrons, or management. Festival management reserves the right to make the final interpretation of all festival rules and policies.`,
+  },
+  {
+    title: "No Refund Policy",
+    text: `I acknowledge that all vendor fees are non-refundable once payment has been received and the vendor space has been reserved.`,
+  },
+  {
+    title: "Insurance & Indemnification",
+    text: `I have read and understand the Insurance Requirements and agree to the following Indemnification Clause: To the fullest extent permitted by law, vendors, exhibitors and performers shall indemnify, defend and hold harmless the City of Raleigh, each of the City's officers, officials, employees, agents, independent contractors, TOA, its staff, officers, and volunteers from and against any and all losses, damages, costs, expenses (including attorneys' fees), obligations, duties, fines, penalties, royalties, interest charges and other liabilities paid or incurred by any of them as a result of any claims, demands, lawsuits, actions, or proceedings: arising from other vendors, performers or attendees, employees or subcontractors relating to this Contract, including but not limited to any liability caused by an accident or other occurrence resulting in bodily injury, death, sickness or disease to any person(s) or damage or destruction to any property, real or personal, tangible or intangible; including but not limited to claims relating to worker's compensation, failure to withhold taxes and the like.`,
+  },
+];
+
+const WAIVER_NOTES = [
+  "Please check and respond to emails in a timely manner, as email will be our primary method of communication.",
+  "Food vendors are responsible for obtaining all required permits, licenses, inspections, and approvals from Raleigh and other applicable authorities.",
+  "Please do not submit payment until you have received an official acceptance notice from TOA.",
+];
+
+const VOLUNTARY_PARTICIPATION = `I AM VOLUNTARILY PARTICIPATING IN THE TASTE OF ASIA FESTIVAL AND I AM PARTICIPATING IN THE ACTIVITY ENTIRELY AT MY OWN RISK. I agree to indemnify and hold harmless TOA, its organizers, volunteers, representatives, and the City of Raleigh against any and all claims, suits or actions of any kind whatsoever for liability, damages, compensation or otherwise brought by me or anyone on my behalf, including attorney's fees and any related costs, if litigation arises pursuant to any claims made by me or by anyone else acting on my behalf. If TOA incurs any such expenses as a result of claims arising from my participation, I agree to reimburse TOA for those expenses.`;
+
+const CONFIRMATION_TEXT = `I ACKNOWLEDGE THAT I HAVE CAREFULLY READ THIS "WAIVER AND RELEASE" AND FULLY UNDERSTAND THAT IT IS A RELEASE OF LIABILITY. I EXPRESSLY AGREE TO RELEASE AND DISCHARGE TOA, THE CITY OF RALEIGH, AND ALL OF ITS AFFILIATES, MANAGERS, MEMBERS, AGENTS, ATTORNEYS, STAFF, VOLUNTEERS, HEIRS, REPRESENTATIVES, SUCCESSORS AND ASSIGNS, FROM ANY AND ALL CLAIMS OR CAUSES OF ACTION AND I AGREE TO VOLUNTARILY WAIVE ANY RIGHT THAT I MAY OTHERWISE HAVE TO BRING A LEGAL ACTION AGAINST TOA, THE CITY OF RALEIGH, OR THEIR REPRESENTATIVES FOR PERSONAL INJURY, PROPERTY DAMAGE, OR OTHER LOSSES ARISING FROM MY PARTICIPATION IN THE EVENT.`;
 
 export function VendorForm() {
   const [state, formAction, isPending] = useActionState<
     VendorFormState,
     FormData
   >(submitVendorApplication, { success: false, message: "" });
+
+  const [waiverOpen, setWaiverOpen] = useState(false);
+  const [waiverAgreed, setWaiverAgreed] = useState(false);
+  const [waiverSignature, setWaiverSignature] = useState("");
+  const [waiverAgreementName, setWaiverAgreementName] = useState("");
+  const [waiverError, setWaiverError] = useState("");
 
   const v = state.values ?? {};
 
@@ -51,6 +90,20 @@ export function VendorForm() {
 
   const serverErrors = state.errors ?? {};
 
+  function handleWaiverAgree() {
+    if (!waiverSignature.trim()) {
+      setWaiverError("Please provide your electronic signature and date.");
+      return;
+    }
+    if (!waiverAgreementName.trim()) {
+      setWaiverError("Please type your name in agreement.");
+      return;
+    }
+    setWaiverError("");
+    setWaiverAgreed(true);
+    setWaiverOpen(false);
+  }
+
   return (
     <form action={formAction} className="mx-auto max-w-2xl space-y-6">
       {state.message && !state.success && (
@@ -58,6 +111,10 @@ export function VendorForm() {
           {state.message}
         </div>
       )}
+
+      {/* Hidden fields for waiver data */}
+      <input type="hidden" name="signature" value={waiverSignature} />
+      <input type="hidden" name="agreement_name" value={waiverAgreementName} />
 
       {/* Contact & Business Info */}
       <fieldset className="space-y-4">
@@ -82,7 +139,10 @@ export function VendorForm() {
 
         <FormField
           label="First Name and Last Name"
-          error={errors.first_last_name?.message || serverErrors.first_last_name?.[0]}
+          error={
+            errors.first_last_name?.message ||
+            serverErrors.first_last_name?.[0]
+          }
           required
         >
           <Input
@@ -95,7 +155,9 @@ export function VendorForm() {
 
         <FormField
           label="Which ASIAN COUNTRY do you represent?"
-          error={errors.asian_country?.message || serverErrors.asian_country?.[0]}
+          error={
+            errors.asian_country?.message || serverErrors.asian_country?.[0]
+          }
           required
         >
           <Input
@@ -108,7 +170,9 @@ export function VendorForm() {
 
         <FormField
           label="Who is the MAIN CONTACT person?"
-          error={errors.main_contact?.message || serverErrors.main_contact?.[0]}
+          error={
+            errors.main_contact?.message || serverErrors.main_contact?.[0]
+          }
           required
         >
           <Input
@@ -121,7 +185,9 @@ export function VendorForm() {
 
         <FormField
           label="What is your Vendor/Business/Non-profit name?"
-          error={errors.business_name?.message || serverErrors.business_name?.[0]}
+          error={
+            errors.business_name?.message || serverErrors.business_name?.[0]
+          }
           required
         >
           <Input
@@ -134,7 +200,9 @@ export function VendorForm() {
 
         <FormField
           label="Are you a Non-profit organization?"
-          error={errors.is_nonprofit?.message || serverErrors.is_nonprofit?.[0]}
+          error={
+            errors.is_nonprofit?.message || serverErrors.is_nonprofit?.[0]
+          }
           required
         >
           <div className="flex gap-6">
@@ -165,7 +233,9 @@ export function VendorForm() {
 
         <FormField
           label="List all the items you plan on selling"
-          error={errors.items_selling?.message || serverErrors.items_selling?.[0]}
+          error={
+            errors.items_selling?.message || serverErrors.items_selling?.[0]
+          }
           required
           hint="No items may be added without permission."
         >
@@ -223,7 +293,9 @@ export function VendorForm() {
 
         <FormField
           label="If you are a truck or trailer, what side is your service window on?"
-          error={errors.service_window?.message || serverErrors.service_window?.[0]}
+          error={
+            errors.service_window?.message || serverErrors.service_window?.[0]
+          }
           required
         >
           <div className="space-y-2">
@@ -245,7 +317,10 @@ export function VendorForm() {
 
         <FormField
           label="If you are a food truck/trailer, what are the EXACT dimensions of your full setup?"
-          error={errors.truck_dimensions?.message || serverErrors.truck_dimensions?.[0]}
+          error={
+            errors.truck_dimensions?.message ||
+            serverErrors.truck_dimensions?.[0]
+          }
         >
           <Textarea
             {...register("truck_dimensions")}
@@ -275,14 +350,19 @@ export function VendorForm() {
               className="flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {[0, 1, 2, 3].map((n) => (
-                <option key={n} value={n}>{n}</option>
+                <option key={n} value={n}>
+                  {n}
+                </option>
               ))}
             </select>
           </FormField>
 
           <FormField
             label="110V AC Electrical Outlet — $80 each"
-            error={errors.electrical_outlets?.message || serverErrors.electrical_outlets?.[0]}
+            error={
+              errors.electrical_outlets?.message ||
+              serverErrors.electrical_outlets?.[0]
+            }
           >
             <select
               {...register("electrical_outlets")}
@@ -291,7 +371,9 @@ export function VendorForm() {
               className="flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {[0, 1, 2].map((n) => (
-                <option key={n} value={n}>{n}</option>
+                <option key={n} value={n}>
+                  {n}
+                </option>
               ))}
             </select>
           </FormField>
@@ -307,7 +389,9 @@ export function VendorForm() {
               className="flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {[0, 1, 2, 3, 4, 5].map((n) => (
-                <option key={n} value={n}>{n}</option>
+                <option key={n} value={n}>
+                  {n}
+                </option>
               ))}
             </select>
           </FormField>
@@ -323,7 +407,9 @@ export function VendorForm() {
               className="flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {[0, 1, 2].map((n) => (
-                <option key={n} value={n}>{n}</option>
+                <option key={n} value={n}>
+                  {n}
+                </option>
               ))}
             </select>
           </FormField>
@@ -336,44 +422,146 @@ export function VendorForm() {
           Waiver & Release Agreement
         </legend>
 
-        <div className="rounded-lg border border-brand-gold/30 bg-brand-gold/5 p-4 text-sm text-muted-foreground whitespace-pre-line">
-          {WAIVER_TEXT}
-        </div>
+        {waiverAgreed ? (
+          <div className="rounded-lg border border-brand-green/30 bg-brand-green/5 p-4">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="h-5 w-5 text-brand-green" />
+              <span className="text-sm font-medium text-brand-green">
+                Waiver signed and agreed
+              </span>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Signature: {waiverSignature}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Name: {waiverAgreementName}
+            </p>
+            <button
+              type="button"
+              onClick={() => setWaiverOpen(true)}
+              className="mt-2 text-xs text-brand-red underline"
+            >
+              Review & update
+            </button>
+          </div>
+        ) : (
+          <div className="rounded-lg border border-brand-gold/30 bg-brand-gold/5 p-4 text-center">
+            <p className="mb-3 text-sm text-muted-foreground">
+              You must read and agree to the Waiver & Release Agreement before
+              submitting your application.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              className="border-brand-red text-brand-red hover:bg-brand-red/5"
+              onClick={() => setWaiverOpen(true)}
+            >
+              Read & Sign Waiver Agreement
+            </Button>
+            {(serverErrors.signature || serverErrors.agreement_name) && (
+              <p className="mt-2 text-xs text-destructive">
+                Please sign the waiver agreement before submitting.
+              </p>
+            )}
+          </div>
+        )}
 
-        <FormField
-          label="Applicant Electronic Signature and Date"
-          error={errors.signature?.message || serverErrors.signature?.[0]}
-          required
-        >
-          <Input
-            {...register("signature")}
-            name="signature"
-            defaultValue={v.signature}
-            placeholder="Your full name and today's date"
-          />
-        </FormField>
+        <Dialog open={waiverOpen} onOpenChange={setWaiverOpen}>
+          <DialogContent className="max-h-[90vh] sm:max-w-2xl overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-xl text-brand-red">
+                Applicant Electronic Signature and Date
+              </DialogTitle>
+            </DialogHeader>
 
-        <FormField
-          label="Please type your name in agreement"
-          error={errors.agreement_name?.message || serverErrors.agreement_name?.[0]}
-          required
-        >
-          <Input
-            {...register("agreement_name")}
-            name="agreement_name"
-            defaultValue={v.agreement_name}
-            placeholder="Type your full name"
-          />
-        </FormField>
+            <div className="space-y-4 text-sm">
+              {WAIVER_SECTIONS.map((section) => (
+                <div key={section.title}>
+                  <h3 className="font-bold text-brand-ink">
+                    {section.title}:
+                  </h3>
+                  <p className="mt-1 text-muted-foreground">{section.text}</p>
+                </div>
+              ))}
+
+              <div className="space-y-2 border-t pt-4">
+                {WAIVER_NOTES.map((note, i) => (
+                  <p key={i} className="text-muted-foreground">
+                    {note}
+                  </p>
+                ))}
+              </div>
+
+              <div className="rounded-lg border border-brand-red/20 bg-brand-red/5 p-4">
+                <p className="font-semibold text-brand-ink">
+                  {VOLUNTARY_PARTICIPATION}
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-brand-ink/20 bg-gray-50 p-4">
+                <p className="font-bold uppercase text-brand-ink">
+                  Confirmation:
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {CONFIRMATION_TEXT}
+                </p>
+              </div>
+
+              {/* Signature fields */}
+              <div className="space-y-4 border-t pt-4">
+                <div className="space-y-1.5">
+                  <Label>
+                    Electronic Signature and Date{" "}
+                    <span className="text-destructive">*</span>
+                  </Label>
+                  <Input
+                    value={waiverSignature}
+                    onChange={(e) => setWaiverSignature(e.target.value)}
+                    placeholder="Your full name and today's date"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label>
+                    Please type your name in agreement{" "}
+                    <span className="text-destructive">*</span>
+                  </Label>
+                  <Input
+                    value={waiverAgreementName}
+                    onChange={(e) => setWaiverAgreementName(e.target.value)}
+                    placeholder="Type your full name"
+                  />
+                </div>
+
+                {waiverError && (
+                  <p className="text-xs text-destructive">{waiverError}</p>
+                )}
+
+                <Button
+                  type="button"
+                  onClick={handleWaiverAgree}
+                  className="w-full bg-brand-red text-white hover:bg-brand-red/90"
+                >
+                  I Agree — Sign Waiver
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </fieldset>
 
       <Button
         type="submit"
-        disabled={isPending}
-        className="w-full bg-brand-red text-white hover:bg-brand-red/90"
+        disabled={isPending || !waiverAgreed}
+        className="w-full bg-brand-red text-white hover:bg-brand-red/90 disabled:opacity-50"
       >
         {isPending ? "Submitting…" : "Submit Application"}
       </Button>
+      {!waiverAgreed && (
+        <p className="text-center text-xs text-muted-foreground">
+          Please sign the Waiver & Release Agreement above before submitting.
+        </p>
+      )}
     </form>
   );
 }
