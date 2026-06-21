@@ -7,12 +7,26 @@ export type VendorFormState = {
   success: boolean;
   message: string;
   errors?: Record<string, string[]>;
+  values?: Record<string, string | boolean>;
 };
+
+function extractValues(formData: FormData): Record<string, string | boolean> {
+  const v: Record<string, string | boolean> = {};
+  for (const [key, val] of formData.entries()) {
+    v[key] = typeof val === "string" ? val : "";
+  }
+  v.needs_electricity = formData.get("needs_electricity") === "on";
+  v.needs_tent = formData.get("needs_tent") === "on";
+  v.is_food_truck = formData.get("is_food_truck") === "on";
+  return v;
+}
 
 export async function submitVendorApplication(
   _prev: VendorFormState,
   formData: FormData
 ): Promise<VendorFormState> {
+  const values = extractValues(formData);
+
   const raw = {
     business_name: formData.get("business_name"),
     contact_name: formData.get("contact_name"),
@@ -42,6 +56,7 @@ export async function submitVendorApplication(
       success: false,
       message: "Please fix the errors below.",
       errors: fieldErrors,
+      values,
     };
   }
 
@@ -55,6 +70,7 @@ export async function submitVendorApplication(
       return {
         success: false,
         message: "Something went wrong. Please try again later.",
+        values,
       };
     }
   } catch {
@@ -62,6 +78,7 @@ export async function submitVendorApplication(
       success: false,
       message:
         "The application system is not available right now. Please try again later.",
+      values,
     };
   }
 

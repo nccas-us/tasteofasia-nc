@@ -24,6 +24,8 @@ export function PerformanceForm() {
     FormData
   >(submitPerformanceApplication, { success: false, message: "" });
 
+  const v = state.values ?? {};
+
   const {
     register,
     formState: { errors },
@@ -69,6 +71,7 @@ export function PerformanceForm() {
             <Input
               {...register("group_name")}
               name="group_name"
+              defaultValue={v.group_name}
               placeholder="Your group or ensemble name"
             />
           </FormField>
@@ -84,8 +87,8 @@ export function PerformanceForm() {
             <select
               {...register("performance_type")}
               name="performance_type"
+              defaultValue={v.performance_type || ""}
               className="flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-              defaultValue=""
             >
               <option value="" disabled>
                 Select type…
@@ -113,6 +116,7 @@ export function PerformanceForm() {
               type="number"
               min={1}
               max={100}
+              defaultValue={v.performer_count}
               placeholder="e.g. 8"
             />
           </FormField>
@@ -130,6 +134,7 @@ export function PerformanceForm() {
               type="number"
               min={1}
               max={60}
+              defaultValue={v.duration_minutes}
               placeholder="e.g. 15"
             />
           </FormField>
@@ -142,6 +147,7 @@ export function PerformanceForm() {
           <Textarea
             {...register("group_bio")}
             name="group_bio"
+            defaultValue={v.group_bio}
             placeholder="Tell us about your group and what you'll perform"
             rows={3}
           />
@@ -154,6 +160,7 @@ export function PerformanceForm() {
           <Textarea
             {...register("video_links")}
             name="video_links"
+            defaultValue={v.video_links}
             placeholder="YouTube or social media links (optional)"
             rows={2}
           />
@@ -177,6 +184,7 @@ export function PerformanceForm() {
             <Input
               {...register("contact_name")}
               name="contact_name"
+              defaultValue={v.contact_name}
               placeholder="Full name"
             />
           </FormField>
@@ -190,6 +198,7 @@ export function PerformanceForm() {
               {...register("email")}
               name="email"
               type="email"
+              defaultValue={v.email}
               placeholder="you@example.com"
             />
           </FormField>
@@ -203,6 +212,7 @@ export function PerformanceForm() {
             {...register("phone")}
             name="phone"
             type="tel"
+            defaultValue={v.phone}
             placeholder="(optional)"
           />
         </FormField>
@@ -221,6 +231,7 @@ export function PerformanceForm() {
           <Textarea
             {...register("audio_needs")}
             name="audio_needs"
+            defaultValue={v.audio_needs}
             placeholder="e.g. speakers, microphones, music playback (optional)"
             rows={2}
           />
@@ -233,6 +244,7 @@ export function PerformanceForm() {
           <Textarea
             {...register("setup_notes")}
             name="setup_notes"
+            defaultValue={v.setup_notes}
             placeholder="Stage space, props, or other setup requirements (optional)"
             rows={2}
           />

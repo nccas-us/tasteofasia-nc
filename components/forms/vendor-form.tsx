@@ -26,6 +26,8 @@ export function VendorForm() {
     FormData
   >(submitVendorApplication, { success: false, message: "" });
 
+  const v = state.values ?? {};
+
   const {
     register,
     watch,
@@ -75,6 +77,7 @@ export function VendorForm() {
             <Input
               {...register("business_name")}
               name="business_name"
+              defaultValue={str(v.business_name)}
               placeholder="Your business name"
             />
           </FormField>
@@ -87,8 +90,8 @@ export function VendorForm() {
             <select
               {...register("vendor_type")}
               name="vendor_type"
+              defaultValue={str(v.vendor_type) || ""}
               className="flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-              defaultValue=""
             >
               <option value="" disabled>
                 Select type…
@@ -109,6 +112,7 @@ export function VendorForm() {
           <Input
             {...register("cuisine_category")}
             name="cuisine_category"
+            defaultValue={str(v.cuisine_category)}
             placeholder="e.g. Vietnamese, Korean BBQ, Bubble Tea"
           />
         </FormField>
@@ -121,6 +125,7 @@ export function VendorForm() {
           <Textarea
             {...register("menu_products")}
             name="menu_products"
+            defaultValue={str(v.menu_products)}
             placeholder="Describe the items you plan to sell"
             rows={3}
           />
@@ -142,6 +147,7 @@ export function VendorForm() {
             <Input
               {...register("contact_name")}
               name="contact_name"
+              defaultValue={str(v.contact_name)}
               placeholder="Full name"
             />
           </FormField>
@@ -155,6 +161,7 @@ export function VendorForm() {
               {...register("email")}
               name="email"
               type="email"
+              defaultValue={str(v.email)}
               placeholder="you@example.com"
             />
           </FormField>
@@ -168,6 +175,7 @@ export function VendorForm() {
             {...register("phone")}
             name="phone"
             type="tel"
+            defaultValue={str(v.phone)}
             placeholder="(optional)"
           />
         </FormField>
@@ -180,21 +188,36 @@ export function VendorForm() {
         </legend>
 
         <div className="flex flex-wrap gap-6">
-          <CheckboxField
-            register={register}
-            name="needs_electricity"
-            label="Needs electricity"
-          />
-          <CheckboxField
-            register={register}
-            name="needs_tent"
-            label="Needs tent/canopy"
-          />
-          <CheckboxField
-            register={register}
-            name="is_food_truck"
-            label="Food truck"
-          />
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              {...register("needs_electricity")}
+              name="needs_electricity"
+              defaultChecked={v.needs_electricity === true}
+              className="h-4 w-4 rounded border-input accent-brand-red"
+            />
+            Needs electricity
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              {...register("needs_tent")}
+              name="needs_tent"
+              defaultChecked={v.needs_tent === true}
+              className="h-4 w-4 rounded border-input accent-brand-red"
+            />
+            Needs tent/canopy
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              {...register("is_food_truck")}
+              name="is_food_truck"
+              defaultChecked={v.is_food_truck === true}
+              className="h-4 w-4 rounded border-input accent-brand-red"
+            />
+            Food truck
+          </label>
         </div>
 
         <FormField
@@ -204,6 +227,7 @@ export function VendorForm() {
           <Textarea
             {...register("permit_notes")}
             name="permit_notes"
+            defaultValue={str(v.permit_notes)}
             placeholder="Any relevant permits or licenses (optional)"
             rows={2}
           />
@@ -216,6 +240,7 @@ export function VendorForm() {
           <Textarea
             {...register("insurance_notes")}
             name="insurance_notes"
+            defaultValue={str(v.insurance_notes)}
             placeholder="Liability insurance details (optional)"
             rows={2}
           />
@@ -228,6 +253,7 @@ export function VendorForm() {
           <Textarea
             {...register("notes")}
             name="notes"
+            defaultValue={str(v.notes)}
             placeholder="Anything else we should know? (optional)"
             rows={2}
           />
@@ -250,6 +276,11 @@ export function VendorForm() {
   );
 }
 
+function str(val: string | boolean | undefined): string {
+  if (typeof val === "string") return val;
+  return "";
+}
+
 function FormField({
   label,
   error,
@@ -270,27 +301,5 @@ function FormField({
       {children}
       {error && <p className="text-xs text-destructive">{error}</p>}
     </div>
-  );
-}
-
-function CheckboxField({
-  register,
-  name,
-  label,
-}: {
-  register: ReturnType<typeof useForm<VendorApplicationInput>>["register"];
-  name: "needs_electricity" | "needs_tent" | "is_food_truck";
-  label: string;
-}) {
-  return (
-    <label className="flex items-center gap-2 text-sm">
-      <input
-        type="checkbox"
-        {...register(name)}
-        name={name}
-        className="h-4 w-4 rounded border-input accent-brand-red"
-      />
-      {label}
-    </label>
   );
 }

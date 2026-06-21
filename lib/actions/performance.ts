@@ -7,12 +7,23 @@ export type PerformanceFormState = {
   success: boolean;
   message: string;
   errors?: Record<string, string[]>;
+  values?: Record<string, string>;
 };
+
+function extractValues(formData: FormData): Record<string, string> {
+  const v: Record<string, string> = {};
+  for (const [key, val] of formData.entries()) {
+    v[key] = typeof val === "string" ? val : "";
+  }
+  return v;
+}
 
 export async function submitPerformanceApplication(
   _prev: PerformanceFormState,
   formData: FormData
 ): Promise<PerformanceFormState> {
+  const values = extractValues(formData);
+
   const raw = {
     group_name: formData.get("group_name"),
     contact_name: formData.get("contact_name"),
@@ -40,6 +51,7 @@ export async function submitPerformanceApplication(
       success: false,
       message: "Please fix the errors below.",
       errors: fieldErrors,
+      values,
     };
   }
 
@@ -53,6 +65,7 @@ export async function submitPerformanceApplication(
       return {
         success: false,
         message: "Something went wrong. Please try again later.",
+        values,
       };
     }
   } catch {
@@ -60,6 +73,7 @@ export async function submitPerformanceApplication(
       success: false,
       message:
         "The application system is not available right now. Please try again later.",
+      values,
     };
   }
 
