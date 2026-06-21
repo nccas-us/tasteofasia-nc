@@ -7,7 +7,7 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user } = await requireAdmin();
+  const session = await requireAdmin();
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -27,11 +27,16 @@ export default async function AdminLayout({
               <Link href="/admin/messages" className="text-muted-foreground hover:text-brand-ink">
                 Messages
               </Link>
+              <Link href="/admin/users" className="text-muted-foreground hover:text-brand-ink">
+                Users
+              </Link>
             </div>
           </div>
           <div className="flex items-center gap-4 text-sm">
             <span className="hidden text-muted-foreground sm:inline">
-              {user.email}
+              {session.firstName
+                ? `${session.firstName} ${session.lastName}`.trim()
+                : session.email}
             </span>
             <AdminSignOut />
           </div>

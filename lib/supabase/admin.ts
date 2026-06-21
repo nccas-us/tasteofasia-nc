@@ -1,21 +1,8 @@
 import { redirect } from "next/navigation";
-import { createClient } from "./server";
+import { getSession, type AdminSession } from "@/lib/auth/session";
 
-export async function requireAdmin() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) redirect("/auth/login");
-
-  const { data: adminUser } = await supabase
-    .from("admin_users")
-    .select("role")
-    .eq("email", user.email!)
-    .single();
-
-  if (!adminUser) redirect("/auth/login");
-
-  return { user, role: adminUser.role as string };
+export async function requireAdmin(): Promise<AdminSession> {
+  const session = await getSession();
+  if (!session) redirect("/auth/login");
+  return session;
 }
