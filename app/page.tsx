@@ -68,13 +68,13 @@ export default function HomePage() {
               href="/vendor-registration"
               className={cn(buttonVariants({ size: "lg" }), "bg-brand-red text-white hover:bg-white hover:text-brand-red")}
             >
-              Apply as a Vendor
+              Vendor Application
             </Link>
             <Link
               href="/performance-registration"
               className={cn(buttonVariants({ size: "lg" }), "bg-brand-red text-white hover:bg-white hover:text-brand-red")}
             >
-              Register Performance Group
+              Performance Registration
             </Link>
           </div>
         </div>
