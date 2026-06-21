@@ -1,0 +1,63 @@
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import { StatusBadge } from "@/components/admin/status-badge";
+
+export default async function AdminPerformancesPage() {
+  const supabase = await createClient();
+  const { data: performances } = await supabase
+    .from("performance_applications")
+    .select("id, group_name, email, performance_type, status, created_at")
+    .order("created_at", { ascending: false });
+
+  return (
+    <div>
+      <h1 className="text-2xl font-bold text-brand-ink">
+        Performance Applications
+      </h1>
+      <div className="mt-6 overflow-x-auto rounded-lg border bg-white">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b bg-gray-50 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <th className="px-4 py-3">Group</th>
+              <th className="px-4 py-3">Email</th>
+              <th className="px-4 py-3">Type</th>
+              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Date</th>
+              <th className="px-4 py-3" />
+            </tr>
+          </thead>
+          <tbody>
+            {performances?.map((p) => (
+              <tr key={p.id} className="border-b last:border-0">
+                <td className="px-4 py-3 font-medium">{p.group_name}</td>
+                <td className="px-4 py-3 text-muted-foreground">{p.email}</td>
+                <td className="px-4 py-3">{p.performance_type}</td>
+                <td className="px-4 py-3">
+                  <StatusBadge status={p.status} />
+                </td>
+                <td className="px-4 py-3 text-muted-foreground">
+                  {new Date(p.created_at).toLocaleDateString()}
+                </td>
+                <td className="px-4 py-3">
+                  <Link
+                    href={`/admin/performances/${p.id}`}
+                    className="text-brand-red hover:underline"
+                  >
+                    View
+                  </Link>
+                </td>
+              </tr>
+            ))}
+            {(!performances || performances.length === 0) && (
+              <tr>
+                <td colSpan={6} className="px-4 py-8 text-center text-muted-foreground">
+                  No performance applications yet.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,43 @@
+import Link from "next/link";
+import { requireAdmin } from "@/lib/supabase/admin";
+import { AdminSignOut } from "@/components/admin/sign-out";
+
+export default async function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const { user } = await requireAdmin();
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <nav className="border-b bg-white">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-3">
+          <div className="flex items-center gap-6">
+            <Link href="/admin" className="text-lg font-bold text-brand-red">
+              Admin
+            </Link>
+            <div className="hidden gap-4 text-sm md:flex">
+              <Link href="/admin/vendors" className="text-muted-foreground hover:text-brand-ink">
+                Vendors
+              </Link>
+              <Link href="/admin/performances" className="text-muted-foreground hover:text-brand-ink">
+                Performances
+              </Link>
+              <Link href="/admin/messages" className="text-muted-foreground hover:text-brand-ink">
+                Messages
+              </Link>
+            </div>
+          </div>
+          <div className="flex items-center gap-4 text-sm">
+            <span className="hidden text-muted-foreground sm:inline">
+              {user.email}
+            </span>
+            <AdminSignOut />
+          </div>
+        </div>
+      </nav>
+      <main className="mx-auto max-w-[1200px] px-4 py-8">{children}</main>
+    </div>
+  );
+}
