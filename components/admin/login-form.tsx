@@ -9,17 +9,44 @@ import { Button } from "@/components/ui/button";
 
 export function LoginForm() {
   const router = useRouter();
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function handleEmailPassword(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    setSuccess("");
     setLoading(true);
 
     const supabase = createClient();
+
+    if (mode === "signup") {
+      const { error: authError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+
+      setLoading(false);
+
+      if (authError) {
+        setError(authError.message);
+        return;
+      }
+
+      setSuccess(
+        "Account created! Check your email to confirm, then sign in."
+      );
+      setMode("signin");
+      return;
+    }
+
     const { error: authError } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -58,6 +85,12 @@ export function LoginForm() {
         </div>
       )}
 
+      {success && (
+        <div className="rounded-lg border border-brand-green/30 bg-brand-green/5 p-4 text-sm text-brand-green">
+          {success}
+        </div>
+      )}
+
       {/* OAuth Buttons */}
       <div className="space-y-3">
         <Button
@@ -87,7 +120,7 @@ export function LoginForm() {
       </div>
 
       {/* Email + Password */}
-      <form onSubmit={handleEmailPassword} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-1.5">
           <Label>Email</Label>
           <Input
@@ -105,7 +138,8 @@ export function LoginForm() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Your password"
+            placeholder={mode === "signup" ? "Create a password" : "Your password"}
+            minLength={6}
             required
           />
         </div>
@@ -115,9 +149,49 @@ export function LoginForm() {
           disabled={loading}
           className="w-full bg-brand-red text-white hover:bg-brand-red/90"
         >
-          {loading ? "Signing in…" : "Sign In"}
+          {loading
+            ? mode === "signup"
+              ? "Creating account…"
+              : "Signing in…"
+            : mode === "signup"
+              ? "Create Account"
+              : "Sign In"}
         </Button>
       </form>
+
+      <p className="text-center text-sm text-muted-foreground">
+        {mode === "signin" ? (
+          <>
+            Don&apos;t have an account?{" "}
+            <button
+              type="button"
+              onClick={() => {
+                setMode("signup");
+                setError("");
+                setSuccess("");
+              }}
+              className="text-brand-red hover:underline"
+            >
+              Create one
+            </button>
+          </>
+        ) : (
+          <>
+            Already have an account?{" "}
+            <button
+              type="button"
+              onClick={() => {
+                setMode("signin");
+                setError("");
+                setSuccess("");
+              }}
+              className="text-brand-red hover:underline"
+            >
+              Sign in
+            </button>
+          </>
+        )}
+      </p>
     </div>
   );
 }
