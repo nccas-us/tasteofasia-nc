@@ -6,7 +6,7 @@ export default async function AdminVendorsPage() {
   const supabase = await createClient();
   const { data: vendors } = await supabase
     .from("vendor_applications")
-    .select("id, business_name, email, vendor_type, status, created_at")
+    .select("id, business_name, email, booth_type, is_nonprofit, asian_country, status, created_at")
     .order("created_at", { ascending: false });
 
   return (
@@ -17,8 +17,9 @@ export default async function AdminVendorsPage() {
           <thead>
             <tr className="border-b bg-gray-50 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
               <th className="px-4 py-3">Business</th>
+              <th className="px-4 py-3">Country</th>
               <th className="px-4 py-3">Email</th>
-              <th className="px-4 py-3">Type</th>
+              <th className="px-4 py-3">Non-profit</th>
               <th className="px-4 py-3">Status</th>
               <th className="px-4 py-3">Date</th>
               <th className="px-4 py-3" />
@@ -28,8 +29,9 @@ export default async function AdminVendorsPage() {
             {vendors?.map((v) => (
               <tr key={v.id} className="border-b last:border-0">
                 <td className="px-4 py-3 font-medium">{v.business_name}</td>
+                <td className="px-4 py-3">{v.asian_country}</td>
                 <td className="px-4 py-3 text-muted-foreground">{v.email}</td>
-                <td className="px-4 py-3">{v.vendor_type}</td>
+                <td className="px-4 py-3">{v.is_nonprofit}</td>
                 <td className="px-4 py-3">
                   <StatusBadge status={v.status} />
                 </td>
@@ -48,7 +50,7 @@ export default async function AdminVendorsPage() {
             ))}
             {(!vendors || vendors.length === 0) && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-muted-foreground">
+                <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
                   No vendor applications yet.
                 </td>
               </tr>

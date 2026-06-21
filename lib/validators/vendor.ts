@@ -1,35 +1,46 @@
 import { z } from "zod";
-import { VENDOR_TYPES } from "@/lib/constants";
 
-export const vendorApplicationSchema = z
-  .object({
-    business_name: z.string().min(1, "Business name is required"),
-    contact_name: z.string().min(1, "Contact name is required"),
-    email: z.string().email("Valid email is required"),
-    phone: z.string().optional(),
-    vendor_type: z.enum(VENDOR_TYPES, {
-      error: "Please select a vendor type",
-    }),
-    cuisine_category: z.string().optional(),
-    menu_products: z.string().optional(),
-    needs_electricity: z.boolean().default(false),
-    needs_tent: z.boolean().default(false),
-    is_food_truck: z.boolean().default(false),
-    permit_notes: z.string().optional(),
-    insurance_notes: z.string().optional(),
-    notes: z.string().optional(),
-  })
-  .refine(
-    (data) => {
-      if (["Food", "Dessert", "Beverage"].includes(data.vendor_type)) {
-        return !!data.menu_products?.trim();
-      }
-      return true;
-    },
-    {
-      message: "Menu/products description is required for food vendors",
-      path: ["menu_products"],
-    }
-  );
+export const BOOTH_TYPES = [
+  "Food Vendor Booth (10' x 10') - Early Bird: $249 | Standard: $349",
+  "Food Vendor Booth (10' x 20') - Early Bird: $488 | Standard: $688",
+  "Bazaar/Merchandise/Exhibitor Booth (10' x 10') - Early Bird: $199 | Standard: $299",
+  "Bazaar/Merchandise/Exhibitor Booth (10' x 20') - Early Bird: $388 | Standard: $588",
+  "Food Truck (10' x 20') - Early Bird: $499 | Standard: $599",
+  "Food Truck (Larger than 10' x 20') - Early Bird: $599 | Standard: $699",
+] as const;
+
+export const SERVICE_WINDOW_OPTIONS = [
+  "Passenger Side",
+  "Driver's Side",
+  "Back",
+  "Either Side",
+  "None of these apply to me",
+] as const;
+
+export const vendorApplicationSchema = z.object({
+  email: z.string().email("Valid email is required"),
+  first_last_name: z.string().min(1, "First and last name is required"),
+  asian_country: z.string().min(1, "Country is required"),
+  main_contact: z.string().min(1, "Main contact person is required"),
+  business_name: z.string().min(1, "Vendor/Business/Non-profit name is required"),
+  is_nonprofit: z.enum(["Yes", "No"], {
+    error: "Please select Yes or No",
+  }),
+  items_selling: z.string().min(1, "List of items is required"),
+  phone: z.string().min(1, "Phone number is required"),
+  booth_type: z.enum(BOOTH_TYPES, {
+    error: "Please select a booth type",
+  }),
+  service_window: z.enum(SERVICE_WINDOW_OPTIONS, {
+    error: "Please select a service window option",
+  }),
+  truck_dimensions: z.string().optional(),
+  tables: z.coerce.number().int().min(0).max(3).default(0),
+  electrical_outlets: z.coerce.number().int().min(0).max(2).default(0),
+  chairs: z.coerce.number().int().min(0).max(5).default(0),
+  tents: z.coerce.number().int().min(0).max(2).default(0),
+  signature: z.string().min(1, "Signature is required"),
+  agreement_name: z.string().min(1, "Please type your name in agreement"),
+});
 
 export type VendorApplicationInput = z.input<typeof vendorApplicationSchema>;

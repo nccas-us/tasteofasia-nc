@@ -7,17 +7,14 @@ export type VendorFormState = {
   success: boolean;
   message: string;
   errors?: Record<string, string[]>;
-  values?: Record<string, string | boolean>;
+  values?: Record<string, string>;
 };
 
-function extractValues(formData: FormData): Record<string, string | boolean> {
-  const v: Record<string, string | boolean> = {};
+function extractValues(formData: FormData): Record<string, string> {
+  const v: Record<string, string> = {};
   for (const [key, val] of formData.entries()) {
     v[key] = typeof val === "string" ? val : "";
   }
-  v.needs_electricity = formData.get("needs_electricity") === "on";
-  v.needs_tent = formData.get("needs_tent") === "on";
-  v.is_food_truck = formData.get("is_food_truck") === "on";
   return v;
 }
 
@@ -28,19 +25,23 @@ export async function submitVendorApplication(
   const values = extractValues(formData);
 
   const raw = {
-    business_name: formData.get("business_name"),
-    contact_name: formData.get("contact_name"),
     email: formData.get("email"),
+    first_last_name: formData.get("first_last_name"),
+    asian_country: formData.get("asian_country"),
+    main_contact: formData.get("main_contact"),
+    business_name: formData.get("business_name"),
+    is_nonprofit: formData.get("is_nonprofit"),
+    items_selling: formData.get("items_selling"),
     phone: formData.get("phone"),
-    vendor_type: formData.get("vendor_type"),
-    cuisine_category: formData.get("cuisine_category"),
-    menu_products: formData.get("menu_products"),
-    needs_electricity: formData.get("needs_electricity") === "on",
-    needs_tent: formData.get("needs_tent") === "on",
-    is_food_truck: formData.get("is_food_truck") === "on",
-    permit_notes: formData.get("permit_notes"),
-    insurance_notes: formData.get("insurance_notes"),
-    notes: formData.get("notes"),
+    booth_type: formData.get("booth_type"),
+    service_window: formData.get("service_window"),
+    truck_dimensions: formData.get("truck_dimensions"),
+    tables: formData.get("tables") || "0",
+    electrical_outlets: formData.get("electrical_outlets") || "0",
+    chairs: formData.get("chairs") || "0",
+    tents: formData.get("tents") || "0",
+    signature: formData.get("signature"),
+    agreement_name: formData.get("agreement_name"),
   };
 
   const result = vendorApplicationSchema.safeParse(raw);

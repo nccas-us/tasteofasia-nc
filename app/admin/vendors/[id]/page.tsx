@@ -22,19 +22,23 @@ export default async function AdminVendorDetailPage({
   if (!vendor) notFound();
 
   const fields = [
-    { label: "Business Name", value: vendor.business_name },
-    { label: "Vendor Type", value: vendor.vendor_type },
-    { label: "Cuisine / Category", value: vendor.cuisine_category },
-    { label: "Menu / Products", value: vendor.menu_products },
-    { label: "Contact Name", value: vendor.contact_name },
+    { label: "Name", value: vendor.first_last_name },
     { label: "Email", value: vendor.email },
     { label: "Phone", value: vendor.phone },
-    { label: "Needs Electricity", value: vendor.needs_electricity ? "Yes" : "No" },
-    { label: "Needs Tent", value: vendor.needs_tent ? "Yes" : "No" },
-    { label: "Food Truck", value: vendor.is_food_truck ? "Yes" : "No" },
-    { label: "Permit Notes", value: vendor.permit_notes },
-    { label: "Insurance Notes", value: vendor.insurance_notes },
-    { label: "Additional Notes", value: vendor.notes },
+    { label: "Main Contact", value: vendor.main_contact },
+    { label: "Business Name", value: vendor.business_name },
+    { label: "Asian Country", value: vendor.asian_country },
+    { label: "Non-profit", value: vendor.is_nonprofit },
+    { label: "Items Selling", value: vendor.items_selling },
+    { label: "Booth Type", value: vendor.booth_type },
+    { label: "Service Window", value: vendor.service_window },
+    { label: "Truck Dimensions", value: vendor.truck_dimensions },
+    { label: "Tables", value: vendor.tables },
+    { label: "Electrical Outlets (110V)", value: vendor.electrical_outlets },
+    { label: "Chairs", value: vendor.chairs },
+    { label: "Tents", value: vendor.tents },
+    { label: "Signature", value: vendor.signature },
+    { label: "Agreement Name", value: vendor.agreement_name },
     { label: "Submitted", value: new Date(vendor.created_at).toLocaleString() },
   ];
 
@@ -68,8 +72,8 @@ export default async function AdminVendorDetailPage({
               <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 {f.label}
               </dt>
-              <dd className="mt-1 text-sm text-brand-ink">
-                {f.value || "—"}
+              <dd className="mt-1 text-sm text-brand-ink whitespace-pre-line">
+                {f.value ?? "—"}
               </dd>
             </div>
           ))}
