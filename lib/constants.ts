@@ -18,6 +18,7 @@ export const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
+  { label: "My Application", href: "/my-application" },
 ] as const;
 
 export const VENDOR_TYPES = [

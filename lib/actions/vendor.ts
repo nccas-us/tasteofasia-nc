@@ -1,6 +1,8 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/service";
+import { getVendorSession } from "@/lib/auth/vendor-session";
 import { vendorApplicationSchema } from "@/lib/validators/vendor";
 
 export type VendorFormState = {
@@ -87,5 +89,104 @@ export async function submitVendorApplication(
     success: true,
     message:
       "Your application has been submitted! We will review it and follow up by email.",
+  };
+}
+
+function parseFormFields(formData: FormData) {
+  return {
+    email: formData.get("email"),
+    first_last_name: formData.get("first_last_name"),
+    asian_country: formData.get("asian_country"),
+    main_contact: formData.get("main_contact"),
+    business_name: formData.get("business_name"),
+    is_nonprofit: formData.get("is_nonprofit"),
+    items_selling: formData.get("items_selling"),
+    phone: formData.get("phone"),
+    booth_type: formData.get("booth_type"),
+    service_window: formData.get("service_window"),
+    truck_dimensions: formData.get("truck_dimensions"),
+    tables: formData.get("tables") || "0",
+    electrical_outlets: formData.get("electrical_outlets") || "0",
+    chairs: formData.get("chairs") || "0",
+    tents: formData.get("tents") || "0",
+    signature: formData.get("signature"),
+    agreement_name: formData.get("agreement_name"),
+  };
+}
+
+export async function updateVendorApplication(
+  _prev: VendorFormState,
+  formData: FormData
+): Promise<VendorFormState> {
+  const values = extractValues(formData);
+  const applicationId = formData.get("application_id") as string;
+
+  if (!applicationId) {
+    return { success: false, message: "Application ID is missing.", values };
+  }
+
+  const session = await getVendorSession();
+  if (!session) {
+    return { success: false, message: "Please verify your email first.", values };
+  }
+
+  const raw = parseFormFields(formData);
+  const result = vendorApplicationSchema.safeParse(raw);
+
+  if (!result.success) {
+    const fieldErrors: Record<string, string[]> = {};
+    for (const issue of result.error.issues) {
+      const key = issue.path.join(".");
+      if (!fieldErrors[key]) fieldErrors[key] = [];
+      fieldErrors[key].push(issue.message);
+    }
+    return {
+      success: false,
+      message: "Please fix the errors below.",
+      errors: fieldErrors,
+      values,
+    };
+  }
+
+  try {
+    const supabase = createServiceClient();
+
+    const { data: existing } = await supabase
+      .from("vendor_applications")
+      .select("email")
+      .eq("id", applicationId)
+      .single();
+
+    if (!existing || existing.email !== session.email) {
+      return {
+        success: false,
+        message: "You do not have permission to edit this application.",
+        values,
+      };
+    }
+
+    const { error } = await supabase
+      .from("vendor_applications")
+      .update(result.data)
+      .eq("id", applicationId);
+
+    if (error) {
+      return {
+        success: false,
+        message: "Something went wrong. Please try again later.",
+        values,
+      };
+    }
+  } catch {
+    return {
+      success: false,
+      message: "The system is not available right now. Please try again later.",
+      values,
+    };
+  }
+
+  return {
+    success: true,
+    message: "Your application has been updated successfully!",
   };
 }
