@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { SITE } from "@/lib/constants";
+import { getSession } from "@/lib/auth/session";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,15 +25,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await getSession();
+
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <Header />
+        <Header isAdmin={!!session} />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

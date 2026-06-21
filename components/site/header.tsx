@@ -8,7 +8,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/s
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-export function Header() {
+export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -35,6 +35,19 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+          {isAdmin && (
+            <Link
+              href="/admin"
+              className={cn(
+                "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-brand-cream",
+                pathname.startsWith("/admin")
+                  ? "text-brand-red"
+                  : "text-brand-ink/70 hover:text-brand-ink"
+              )}
+            >
+              Admin
+            </Link>
+          )}
         </nav>
 
         {/* Mobile nav */}
@@ -63,6 +76,20 @@ export function Header() {
                   {link.label}
                 </Link>
               ))}
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "rounded-md px-3 py-2 text-base font-medium transition-colors hover:bg-brand-cream",
+                    pathname.startsWith("/admin")
+                      ? "text-brand-red bg-brand-cream"
+                      : "text-brand-ink/70"
+                  )}
+                >
+                  Admin
+                </Link>
+              )}
             </nav>
           </SheetContent>
         </Sheet>
