@@ -120,7 +120,7 @@ export default function HomePage() {
             title="Become a Vendor"
             description="Share your cuisine or products with the community. Apply to reserve your booth."
             href="/vendor-registration"
-            cta="Apply Now"
+            cta="Vendor Application"
           />
           <CallToActionCard
             icon={Megaphone}
