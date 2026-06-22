@@ -69,7 +69,13 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-white/50">
-          &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
+          <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+          <Link
+            href="/auth/login"
+            className="mt-2 inline-block text-white/30 transition-all duration-200 hover:text-white/60"
+          >
+            Admin
+          </Link>
         </div>
       </div>
     </footer>
