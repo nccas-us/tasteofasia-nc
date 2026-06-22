@@ -575,7 +575,7 @@ function FormField({
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-1.5">
+    <div className={error ? "space-y-1.5 field-error" : "space-y-1.5"}>
       <Label>
         {label}
         {required && <span className="ml-0.5 text-destructive">*</span>}
