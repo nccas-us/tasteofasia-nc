@@ -3,6 +3,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { StatusSelect } from "@/components/admin/status-select";
 import { AdminNotes } from "@/components/admin/admin-notes";
+import { DeleteButton } from "@/components/admin/delete-button";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -64,6 +65,16 @@ export default async function AdminVendorDetailPage({
               currentStatus={vendor.status}
             />
           </div>
+        </div>
+
+        <div className="mt-4 flex gap-2">
+          <Link
+            href={`/admin/vendors/${vendor.id}/edit`}
+            className={cn(buttonVariants({ size: "sm" }), "bg-brand-red hover:bg-brand-red/90")}
+          >
+            Edit
+          </Link>
+          <DeleteButton table="vendor_applications" id={vendor.id} />
         </div>
 
         <dl className="mt-6 grid gap-4 sm:grid-cols-2">
