@@ -11,7 +11,7 @@ export default function PlanYourVisitPage() {
   return (
     <Section>
       <SectionHeading>Plan Your Visit</SectionHeading>
-      <div className="mx-auto mt-10 max-w-3xl space-y-6 text-brand-ink/80">
+      <div className="glass mx-auto mt-10 max-w-3xl space-y-6 rounded-2xl p-8 text-brand-ink/80">
         <div>
           <h3 className="text-lg font-semibold text-brand-ink">Date &amp; Time</h3>
           <p>{SITE.eventDate}</p>

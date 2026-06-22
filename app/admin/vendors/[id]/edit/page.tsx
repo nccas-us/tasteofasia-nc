@@ -33,7 +33,7 @@ export default async function AdminVendorEditPage({
         Edit: {vendor.business_name}
       </h1>
 
-      <div className="mt-6 rounded-lg border bg-white p-6">
+      <div className="mt-6 glass rounded-2xl p-6">
         <AdminVendorEditForm vendor={vendor} />
       </div>
     </div>

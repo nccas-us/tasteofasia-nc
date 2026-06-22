@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { NAV_LINKS, SITE } from "@/lib/constants";
@@ -11,9 +11,24 @@ import { cn } from "@/lib/utils";
 export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+    <header
+      className={cn(
+        "sticky top-0 z-50 mx-2 rounded-b-2xl transition-all duration-300",
+        scrolled
+          ? "glass border-b-0 shadow-lg"
+          : "bg-white border-b-0 shadow-none"
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4">
         <Link href="/" className="text-xl font-bold text-brand-red transition-opacity duration-200 hover:opacity-80">
           {SITE.name}

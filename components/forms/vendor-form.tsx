@@ -105,7 +105,7 @@ export function VendorForm() {
   }
 
   return (
-    <form action={formAction} className="mx-auto max-w-2xl space-y-6">
+    <form action={formAction} className="glass mx-auto max-w-2xl space-y-6 rounded-2xl p-8">
       {state.message && !state.success && (
         <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
           {state.message}
@@ -498,7 +498,7 @@ export function VendorForm() {
                 </p>
               </div>
 
-              <div className="rounded-lg border border-brand-ink/20 bg-gray-50 p-4">
+              <div className="glass rounded-xl p-4">
                 <p className="font-bold uppercase text-brand-ink">
                   Confirmation:
                 </p>

@@ -14,10 +14,10 @@ export default async function AdminPerformancesPage() {
       <h1 className="text-2xl font-bold text-brand-ink">
         Performance Applications
       </h1>
-      <div className="mt-6 overflow-x-auto rounded-lg border bg-white">
+      <div className="mt-6 overflow-x-auto rounded-2xl glass">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b bg-gray-50 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <tr className="border-b border-white/20 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
               <th className="px-4 py-3">Group</th>
               <th className="px-4 py-3">Email</th>
               <th className="px-4 py-3">Type</th>

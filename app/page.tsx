@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Section, SectionHeading } from "@/components/site/section";
 import { Countdown } from "@/components/site/countdown";
 import { SITE } from "@/lib/constants";
@@ -45,8 +44,17 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative bg-brand-ink py-24 text-center text-white md:py-36">
-        <div className="mx-auto max-w-[1200px] px-4 animate-fade-in-up">
+      <section className="relative overflow-hidden py-24 text-center text-white md:py-36"
+        style={{
+          background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #1F2937 100%)",
+        }}
+      >
+        <div className="absolute inset-0 opacity-30"
+          style={{
+            background: "radial-gradient(ellipse at 30% 20%, rgba(198,40,40,0.3) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(249,168,37,0.2) 0%, transparent 50%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-[1200px] px-4 animate-fade-in-up">
           <p className="text-sm font-semibold uppercase tracking-widest text-brand-gold">
             {SITE.eventDate}
           </p>
@@ -60,19 +68,19 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href="/plan-your-visit"
-              className={cn(buttonVariants({ size: "lg" }), "btn-press bg-brand-red text-white transition-all duration-200 hover:bg-white hover:text-brand-red hover:scale-105")}
+              className={cn(buttonVariants({ size: "lg" }), "glass-btn !bg-brand-red/80 text-white !border-brand-red/30 hover:!bg-brand-red transition-all duration-300 hover:scale-105")}
             >
               Plan Your Visit
             </Link>
             <Link
               href="/vendor-registration"
-              className={cn(buttonVariants({ size: "lg" }), "btn-press bg-brand-red text-white transition-all duration-200 hover:bg-white hover:text-brand-red hover:scale-105")}
+              className={cn(buttonVariants({ size: "lg" }), "glass-btn !bg-brand-red/80 text-white !border-brand-red/30 hover:!bg-brand-red transition-all duration-300 hover:scale-105")}
             >
               Vendor Application
             </Link>
             <Link
               href="/performance-registration"
-              className={cn(buttonVariants({ size: "lg" }), "btn-press bg-brand-red text-white transition-all duration-200 hover:bg-white hover:text-brand-red hover:scale-105")}
+              className={cn(buttonVariants({ size: "lg" }), "glass-btn !bg-brand-red/80 text-white !border-brand-red/30 hover:!bg-brand-red transition-all duration-300 hover:scale-105")}
             >
               Performance Registration
             </Link>
@@ -81,8 +89,8 @@ export default function HomePage() {
       </section>
 
       {/* Countdown */}
-      <Section className="bg-white py-10 md:py-12">
-        <div className="animate-fade-in-up">
+      <Section className="py-10 md:py-12">
+        <div className="glass rounded-2xl p-8 animate-fade-in-up">
           <Countdown />
         </div>
       </Section>
@@ -91,26 +99,26 @@ export default function HomePage() {
       <Section>
         <div className="animate-fade-in-up">
           <SectionHeading>About the Festival</SectionHeading>
-          <p className="mx-auto mt-6 max-w-3xl text-center text-lg leading-relaxed text-brand-ink/70">
-            {SITE.description}
-          </p>
+          <div className="glass rounded-2xl p-8 mt-6">
+            <p className="mx-auto max-w-3xl text-center text-lg leading-relaxed text-brand-ink/70">
+              {SITE.description}
+            </p>
+          </div>
         </div>
       </Section>
 
       {/* Activities */}
-      <Section className="bg-white">
+      <Section>
         <SectionHeading>What to Expect</SectionHeading>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 stagger-children">
           {ACTIVITIES.map((a) => (
-            <Card key={a.title} className="card-hover text-center">
-              <CardContent className="pt-6">
-                <a.icon className="mx-auto h-10 w-10 text-brand-red transition-transform duration-300 group-hover:scale-110" />
-                <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {a.description}
-                </p>
-              </CardContent>
-            </Card>
+            <div key={a.title} className="glass card-hover rounded-2xl p-6 text-center">
+              <a.icon className="mx-auto h-10 w-10 text-brand-red" />
+              <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {a.description}
+              </p>
+            </div>
           ))}
         </div>
       </Section>
@@ -144,8 +152,17 @@ export default function HomePage() {
       </Section>
 
       {/* Contact CTA */}
-      <Section className="bg-brand-ink text-center text-white">
-        <div className="animate-fade-in-up">
+      <section className="relative overflow-hidden py-16 text-center text-white md:py-24"
+        style={{
+          background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #1F2937 100%)",
+        }}
+      >
+        <div className="absolute inset-0 opacity-20"
+          style={{
+            background: "radial-gradient(ellipse at 50% 50%, rgba(249,168,37,0.3) 0%, transparent 60%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-[1200px] px-4 animate-fade-in-up">
           <SectionHeading className="text-white">
             Questions? Get in Touch
           </SectionHeading>
@@ -157,13 +174,13 @@ export default function HomePage() {
             href="/contact"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "mt-8 btn-press bg-brand-gold text-brand-ink transition-all duration-200 hover:bg-brand-gold/90 hover:scale-105"
+              "mt-8 glass-btn !bg-brand-gold/80 text-brand-ink !border-brand-gold/30 hover:!bg-brand-gold transition-all duration-300 hover:scale-105"
             )}
           >
             Contact Us
           </Link>
         </div>
-      </Section>
+      </section>
     </>
   );
 }
@@ -182,20 +199,18 @@ function CallToActionCard({
   cta: string;
 }) {
   return (
-    <Card className="card-hover flex flex-col">
-      <CardContent className="flex flex-1 flex-col pt-6">
-        <Icon className="h-8 w-8 text-brand-gold" />
-        <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-        <p className="mt-2 flex-1 text-sm text-muted-foreground">
-          {description}
-        </p>
-        <Link
-          href={href}
-          className={cn(buttonVariants(), "mt-6 btn-press bg-brand-red transition-all duration-200 hover:bg-brand-red/90 hover:scale-[1.02]")}
-        >
-          {cta}
-        </Link>
-      </CardContent>
-    </Card>
+    <div className="glass card-hover flex flex-col rounded-2xl p-6">
+      <Icon className="h-8 w-8 text-brand-gold" />
+      <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+      <p className="mt-2 flex-1 text-sm text-muted-foreground">
+        {description}
+      </p>
+      <Link
+        href={href}
+        className={cn(buttonVariants(), "mt-6 glass-btn !bg-brand-red/80 text-white !border-brand-red/20 hover:!bg-brand-red transition-all duration-300 hover:scale-[1.02]")}
+      >
+        {cta}
+      </Link>
+    </div>
   );
 }

@@ -52,7 +52,7 @@ export default async function AdminVendorDetailPage({
         &larr; Back to Vendors
       </Link>
 
-      <div className="rounded-lg border bg-white p-6">
+      <div className="glass rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-2xl font-bold text-brand-ink">
             {vendor.business_name}

@@ -14,7 +14,7 @@ export default function SponsorsPage() {
   return (
     <Section>
       <SectionHeading>Sponsors</SectionHeading>
-      <div className="mx-auto mt-10 max-w-3xl space-y-6 text-center text-brand-ink/80">
+      <div className="glass mx-auto mt-10 max-w-3xl space-y-6 rounded-2xl p-8 text-center text-brand-ink/80">
         <p className="text-lg">
           Support Taste of Asia NC and connect your business or organization with
           a large, diverse, family-friendly audience.

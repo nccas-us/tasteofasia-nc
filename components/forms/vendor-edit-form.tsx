@@ -499,7 +499,7 @@ export function VendorEditForm({ application }: { application: any }) {
                 </p>
               </div>
 
-              <div className="rounded-lg border border-brand-ink/20 bg-gray-50 p-4">
+              <div className="glass rounded-xl p-4">
                 <p className="font-bold uppercase text-brand-ink">
                   Confirmation:
                 </p>

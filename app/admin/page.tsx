@@ -50,7 +50,7 @@ export default async function AdminDashboard() {
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((card) => (
-          <Card key={card.title}>
+          <Card key={card.title} className="glass card-hover border-0 rounded-2xl">
             <CardContent className="pt-6">
               <p className="text-sm text-muted-foreground">{card.title}</p>
               <p className={cn("mt-2 text-4xl font-bold", card.color)}>

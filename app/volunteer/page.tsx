@@ -13,7 +13,7 @@ export default function VolunteerPage() {
   return (
     <Section>
       <SectionHeading>Volunteer</SectionHeading>
-      <div className="mx-auto mt-10 max-w-3xl space-y-6 text-center text-brand-ink/80">
+      <div className="glass mx-auto mt-10 max-w-3xl space-y-6 rounded-2xl p-8 text-center text-brand-ink/80">
         <p className="text-lg">
           Help make Taste of Asia NC a success! We&apos;re looking for volunteers
           to assist with setup, event operations, and tear-down.

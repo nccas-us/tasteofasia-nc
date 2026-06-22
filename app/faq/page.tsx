@@ -46,7 +46,7 @@ export default function FAQPage() {
   return (
     <Section>
       <SectionHeading>Frequently Asked Questions</SectionHeading>
-      <dl className="mx-auto mt-10 max-w-3xl divide-y">
+      <dl className="glass mx-auto mt-10 max-w-3xl divide-y divide-white/20 rounded-2xl p-8">
         {FAQS.map((faq) => (
           <div key={faq.q} className="py-6">
             <dt className="text-lg font-semibold text-brand-ink">{faq.q}</dt>

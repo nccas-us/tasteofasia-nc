@@ -10,8 +10,8 @@ export default async function AdminLayout({
   const session = await requireAdmin();
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="border-b bg-white">
+    <div className="min-h-screen">
+      <nav className="glass-strong border-b-0 rounded-b-2xl mx-2">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-3">
           <div className="flex items-center gap-6">
             <Link href="/admin" className="text-lg font-bold text-brand-red">

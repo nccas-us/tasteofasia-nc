@@ -35,13 +35,13 @@ export default async function MyApplicationViewPage() {
 
       <div className="mx-auto mt-8 max-w-3xl space-y-6">
         {(!applications || applications.length === 0) && (
-          <div className="rounded-lg border bg-white p-8 text-center text-muted-foreground">
+          <div className="glass rounded-2xl p-8 text-center text-muted-foreground">
             No applications found.
           </div>
         )}
 
         {applications?.map((app) => (
-          <div key={app.id} className="rounded-lg border bg-white p-6">
+          <div key={app.id} className="glass card-hover rounded-2xl p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 className="text-lg font-semibold text-brand-ink">

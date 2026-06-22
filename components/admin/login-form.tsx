@@ -13,7 +13,7 @@ export function LoginForm() {
   );
 
   return (
-    <div className="mx-auto max-w-md space-y-6">
+    <div className="glass mx-auto max-w-md space-y-6 rounded-2xl p-8">
       {state.message && !state.success && (
         <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
           {state.message}

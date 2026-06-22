@@ -11,7 +11,7 @@ export default function AboutPage() {
   return (
     <Section>
       <SectionHeading>About {SITE.name}</SectionHeading>
-      <div className="mx-auto mt-10 max-w-3xl space-y-6 text-brand-ink/80">
+      <div className="glass mx-auto mt-10 max-w-3xl space-y-6 rounded-2xl p-8 text-brand-ink/80">
         <p className="text-lg">{SITE.description}</p>
         <p>
           Our goal is to celebrate the rich diversity of Asian cultures

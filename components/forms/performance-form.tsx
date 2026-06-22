@@ -36,7 +36,7 @@ export function PerformanceForm() {
 
   if (state.success) {
     return (
-      <div className="mx-auto max-w-2xl rounded-lg border border-brand-green/30 bg-brand-green/5 p-8 text-center">
+      <div className="glass mx-auto max-w-2xl rounded-2xl border-brand-green/30 p-8 text-center">
         <CheckCircle2 className="mx-auto h-12 w-12 text-brand-green" />
         <h3 className="mt-4 text-xl font-semibold text-brand-green">
           Application Submitted!
@@ -49,7 +49,7 @@ export function PerformanceForm() {
   const serverErrors = state.errors ?? {};
 
   return (
-    <form action={formAction} className="mx-auto max-w-2xl space-y-6">
+    <form action={formAction} className="glass mx-auto max-w-2xl space-y-6 rounded-2xl p-8">
       {state.message && !state.success && (
         <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
           {state.message}

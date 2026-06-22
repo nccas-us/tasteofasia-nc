@@ -31,7 +31,7 @@ export default async function AdminMessageDetailPage({
         &larr; Back to Messages
       </Link>
 
-      <div className="rounded-lg border bg-white p-6">
+      <div className="glass rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-2xl font-bold text-brand-ink">
             Message from {msg.name}
@@ -95,7 +95,7 @@ export default async function AdminMessageDetailPage({
           <h2 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             Message
           </h2>
-          <p className="mt-2 whitespace-pre-wrap rounded-lg bg-gray-50 p-4 text-sm text-brand-ink">
+          <p className="mt-2 whitespace-pre-wrap rounded-xl glass p-4 text-sm text-brand-ink">
             {msg.message}
           </p>
         </div>

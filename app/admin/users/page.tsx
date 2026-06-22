@@ -23,10 +23,10 @@ export default async function AdminUsersPage() {
       <h1 className="text-2xl font-bold text-brand-ink">Admin Users</h1>
 
       {/* Existing Users */}
-      <div className="mt-6 overflow-x-auto rounded-lg border bg-white">
+      <div className="mt-6 overflow-x-auto rounded-2xl glass">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b bg-gray-50 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <tr className="border-b border-white/20 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
               <th className="px-4 py-3">Name</th>
               <th className="px-4 py-3">Email</th>
               <th className="px-4 py-3">Role</th>
@@ -58,7 +58,7 @@ export default async function AdminUsersPage() {
       </div>
 
       {/* Create New User */}
-      <div className="mt-8 rounded-lg border bg-white p-6">
+      <div className="mt-8 glass rounded-2xl p-6">
         <h2 className="mb-4 text-lg font-semibold text-brand-ink">
           Create New Admin User
         </h2>

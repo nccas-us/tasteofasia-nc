@@ -3,7 +3,7 @@ import { SITE, NAV_LINKS } from "@/lib/constants";
 
 export function Footer() {
   return (
-    <footer className="border-t bg-brand-ink text-white">
+    <footer className="glass-dark mt-8 rounded-t-3xl">
       <div className="mx-auto max-w-[1200px] px-4 py-12">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {/* Brand */}
@@ -72,9 +72,9 @@ export function Footer() {
           <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
           <Link
             href="/auth/login"
-            className="mt-2 inline-block text-white/30 transition-all duration-200 hover:text-white/60"
+            className="mt-3 inline-block text-sm text-white/50 underline transition-all duration-200 hover:text-white"
           >
-            Admin
+            Admin Login
           </Link>
         </div>
       </div>

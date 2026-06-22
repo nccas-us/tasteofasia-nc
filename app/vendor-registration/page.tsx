@@ -14,7 +14,7 @@ export default function VendorRegistrationPage() {
 
       {/* Event details */}
       <div className="mx-auto mt-6 max-w-3xl space-y-4 text-sm text-brand-ink">
-        <div className="rounded-lg border border-brand-gold/30 bg-brand-gold/5 p-5 text-center space-y-1">
+        <div className="glass rounded-2xl border-brand-gold/30 p-5 text-center space-y-1">
           <p className="text-lg font-bold text-brand-red">
             Taste of Asia NC 2026
           </p>
@@ -33,7 +33,7 @@ export default function VendorRegistrationPage() {
           </p>
         </div>
 
-        <div className="rounded-lg border border-brand-red/30 bg-brand-red/5 p-5 text-center space-y-1">
+        <div className="glass rounded-2xl border-brand-red/30 p-5 text-center space-y-1">
           <p className="font-semibold text-brand-red">
             Vendor Application Deadline: August 25, 2026
           </p>
@@ -42,7 +42,7 @@ export default function VendorRegistrationPage() {
           </p>
         </div>
 
-        <div className="rounded-lg border bg-white p-5 space-y-3">
+        <div className="glass rounded-2xl p-5 space-y-3">
           <p className="font-semibold text-brand-red uppercase">
             Read carefully before signing up!
           </p>
@@ -74,7 +74,7 @@ export default function VendorRegistrationPage() {
         </div>
 
         {/* General Rules */}
-        <div className="rounded-lg border bg-white p-5 space-y-3">
+        <div className="glass rounded-2xl p-5 space-y-3">
           <h2 className="text-lg font-bold text-brand-ink">General</h2>
           <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-brand-red">
             <li>
@@ -192,7 +192,7 @@ export default function VendorRegistrationPage() {
           </ol>
         </div>
 
-        <div className="rounded-lg border border-brand-green/30 bg-brand-green/5 p-5 text-center text-sm">
+        <div className="glass rounded-2xl border-brand-green/30 p-5 text-center text-sm">
           <p>
             In order to process your application, we will need a reliable contact
             email for your vendor. All important event information and updates
