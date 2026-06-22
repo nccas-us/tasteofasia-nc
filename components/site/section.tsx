@@ -6,7 +6,7 @@ export function Section({
   ...props
 }: React.HTMLAttributes<HTMLElement>) {
   return (
-    <section className={cn("py-16 md:py-24", className)} {...props}>
+    <section className={cn("py-16 md:py-24 animate-fade-in-up", className)} {...props}>
       <div className="mx-auto max-w-[1200px] px-4">{children}</div>
     </section>
   );

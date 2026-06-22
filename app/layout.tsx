@@ -36,7 +36,7 @@ export default async function RootLayout({
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <Header isAdmin={!!session} />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 animate-fade-in">{children}</main>
         <Footer />
       </body>
     </html>

@@ -46,7 +46,7 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="relative bg-brand-ink py-24 text-center text-white md:py-36">
-        <div className="mx-auto max-w-[1200px] px-4">
+        <div className="mx-auto max-w-[1200px] px-4 animate-fade-in-up">
           <p className="text-sm font-semibold uppercase tracking-widest text-brand-gold">
             {SITE.eventDate}
           </p>
@@ -60,19 +60,19 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href="/plan-your-visit"
-              className={cn(buttonVariants({ size: "lg" }), "bg-brand-red text-white hover:bg-white hover:text-brand-red")}
+              className={cn(buttonVariants({ size: "lg" }), "btn-press bg-brand-red text-white transition-all duration-200 hover:bg-white hover:text-brand-red hover:scale-105")}
             >
               Plan Your Visit
             </Link>
             <Link
               href="/vendor-registration"
-              className={cn(buttonVariants({ size: "lg" }), "bg-brand-red text-white hover:bg-white hover:text-brand-red")}
+              className={cn(buttonVariants({ size: "lg" }), "btn-press bg-brand-red text-white transition-all duration-200 hover:bg-white hover:text-brand-red hover:scale-105")}
             >
               Vendor Application
             </Link>
             <Link
               href="/performance-registration"
-              className={cn(buttonVariants({ size: "lg" }), "bg-brand-red text-white hover:bg-white hover:text-brand-red")}
+              className={cn(buttonVariants({ size: "lg" }), "btn-press bg-brand-red text-white transition-all duration-200 hover:bg-white hover:text-brand-red hover:scale-105")}
             >
               Performance Registration
             </Link>
@@ -82,25 +82,29 @@ export default function HomePage() {
 
       {/* Countdown */}
       <Section className="bg-white py-10 md:py-12">
-        <Countdown />
+        <div className="animate-fade-in-up">
+          <Countdown />
+        </div>
       </Section>
 
       {/* About */}
       <Section>
-        <SectionHeading>About the Festival</SectionHeading>
-        <p className="mx-auto mt-6 max-w-3xl text-center text-lg leading-relaxed text-brand-ink/70">
-          {SITE.description}
-        </p>
+        <div className="animate-fade-in-up">
+          <SectionHeading>About the Festival</SectionHeading>
+          <p className="mx-auto mt-6 max-w-3xl text-center text-lg leading-relaxed text-brand-ink/70">
+            {SITE.description}
+          </p>
+        </div>
       </Section>
 
       {/* Activities */}
       <Section className="bg-white">
         <SectionHeading>What to Expect</SectionHeading>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 stagger-children">
           {ACTIVITIES.map((a) => (
-            <Card key={a.title} className="text-center">
+            <Card key={a.title} className="card-hover text-center">
               <CardContent className="pt-6">
-                <a.icon className="mx-auto h-10 w-10 text-brand-red" />
+                <a.icon className="mx-auto h-10 w-10 text-brand-red transition-transform duration-300 group-hover:scale-110" />
                 <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {a.description}
@@ -114,7 +118,7 @@ export default function HomePage() {
       {/* Get Involved CTAs */}
       <Section>
         <SectionHeading>Get Involved</SectionHeading>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 stagger-children">
           <CallToActionCard
             icon={UtensilsCrossed}
             title="Become a Vendor"
@@ -141,22 +145,24 @@ export default function HomePage() {
 
       {/* Contact CTA */}
       <Section className="bg-brand-ink text-center text-white">
-        <SectionHeading className="text-white">
-          Questions? Get in Touch
-        </SectionHeading>
-        <p className="mx-auto mt-4 max-w-xl text-white/70">
-          Whether you have questions about attending, vending, performing, or
-          sponsoring, we&apos;d love to hear from you.
-        </p>
-        <Link
-          href="/contact"
-          className={cn(
-            buttonVariants({ size: "lg" }),
-            "mt-8 bg-brand-gold text-brand-ink hover:bg-brand-gold/90"
-          )}
-        >
-          Contact Us
-        </Link>
+        <div className="animate-fade-in-up">
+          <SectionHeading className="text-white">
+            Questions? Get in Touch
+          </SectionHeading>
+          <p className="mx-auto mt-4 max-w-xl text-white/70">
+            Whether you have questions about attending, vending, performing, or
+            sponsoring, we&apos;d love to hear from you.
+          </p>
+          <Link
+            href="/contact"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "mt-8 btn-press bg-brand-gold text-brand-ink transition-all duration-200 hover:bg-brand-gold/90 hover:scale-105"
+            )}
+          >
+            Contact Us
+          </Link>
+        </div>
       </Section>
     </>
   );
@@ -176,7 +182,7 @@ function CallToActionCard({
   cta: string;
 }) {
   return (
-    <Card className="flex flex-col">
+    <Card className="card-hover flex flex-col">
       <CardContent className="flex flex-1 flex-col pt-6">
         <Icon className="h-8 w-8 text-brand-gold" />
         <h3 className="mt-4 text-lg font-semibold">{title}</h3>
@@ -185,7 +191,7 @@ function CallToActionCard({
         </p>
         <Link
           href={href}
-          className={cn(buttonVariants(), "mt-6 bg-brand-red hover:bg-brand-red/90")}
+          className={cn(buttonVariants(), "mt-6 btn-press bg-brand-red transition-all duration-200 hover:bg-brand-red/90 hover:scale-[1.02]")}
         >
           {cta}
         </Link>

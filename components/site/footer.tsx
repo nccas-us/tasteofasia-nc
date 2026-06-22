@@ -25,7 +25,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/70 transition-colors hover:text-white"
+                    className="text-sm text-white/70 transition-all duration-200 hover:text-white hover:translate-x-1"
                   >
                     {link.label}
                   </Link>
@@ -43,7 +43,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/vendor-registration"
-                  className="text-sm text-white/70 transition-colors hover:text-white"
+                  className="text-sm text-white/70 transition-all duration-200 hover:text-white hover:translate-x-1"
                 >
                   Vendor Application
                 </Link>
@@ -51,7 +51,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/performance-registration"
-                  className="text-sm text-white/70 transition-colors hover:text-white"
+                  className="text-sm text-white/70 transition-all duration-200 hover:text-white hover:translate-x-1"
                 >
                   Performance Registration
                 </Link>
@@ -59,7 +59,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="text-sm text-white/70 transition-colors hover:text-white"
+                  className="text-sm text-white/70 transition-all duration-200 hover:text-white hover:translate-x-1"
                 >
                   Contact Us
                 </Link>
