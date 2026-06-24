@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/service";
 import { StatusSelect } from "@/components/admin/status-select";
 import { AdminNotes } from "@/components/admin/admin-notes";
 import { DeleteButton } from "@/components/admin/delete-button";
@@ -13,7 +13,7 @@ export default async function AdminVendorDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const supabase = await createClient();
+  const supabase = createServiceClient();
   const { data: vendor } = await supabase
     .from("vendor_applications")
     .select("*")

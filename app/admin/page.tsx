@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/service";
 import { Card, CardContent } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 async function getCount(table: string, status = "new") {
-  const supabase = await createClient();
+  const supabase = createServiceClient();
   const { count } = await supabase
     .from(table)
     .select("*", { count: "exact", head: true })

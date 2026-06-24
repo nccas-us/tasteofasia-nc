@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/service";
 import { StatusBadge } from "@/components/admin/status-badge";
 
 export default async function AdminVendorsPage() {
-  const supabase = await createClient();
+  const supabase = createServiceClient();
   const { data: vendors } = await supabase
     .from("vendor_applications")
     .select("id, business_name, email, booth_type, is_nonprofit, status, created_at")
@@ -12,7 +12,38 @@ export default async function AdminVendorsPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold text-brand-ink">Vendor Applications</h1>
-      <div className="mt-6 overflow-x-auto rounded-2xl glass">
+
+      {/* Mobile card layout */}
+      <div className="mt-6 space-y-4 md:hidden">
+        {vendors?.map((v) => (
+          <Link
+            key={v.id}
+            href={`/admin/vendors/${v.id}`}
+            className="glass card-hover block rounded-2xl p-4"
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="font-semibold text-brand-ink">{v.business_name}</h2>
+              <StatusBadge status={v.status} />
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">{v.email}</p>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+              <span>{v.booth_type}</span>
+              <span>Non-profit: {v.is_nonprofit}</span>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Submitted {new Date(v.created_at).toLocaleDateString()}
+            </p>
+          </Link>
+        ))}
+        {(!vendors || vendors.length === 0) && (
+          <div className="glass rounded-2xl p-8 text-center text-muted-foreground">
+            No vendor applications yet.
+          </div>
+        )}
+      </div>
+
+      {/* Desktop table layout */}
+      <div className="mt-6 hidden overflow-x-auto rounded-2xl glass md:block">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/20 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
