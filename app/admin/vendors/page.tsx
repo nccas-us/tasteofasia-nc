@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createServiceClient } from "@/lib/supabase/service";
 import { StatusBadge } from "@/components/admin/status-badge";
+import { ExportVendorsButton } from "@/components/admin/export-vendors-button";
 
 export default async function AdminVendorsPage() {
   const supabase = createServiceClient();
@@ -11,7 +12,10 @@ export default async function AdminVendorsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-brand-ink">Vendor Applications</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-2xl font-bold text-brand-ink">Vendor Applications</h1>
+        <ExportVendorsButton />
+      </div>
 
       {/* Mobile card layout */}
       <div className="mt-6 space-y-4 md:hidden">
