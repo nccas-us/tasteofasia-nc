@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -13,6 +13,7 @@ import {
   submitVendorApplication,
   type VendorFormState,
 } from "@/lib/actions/vendor";
+import { calculateTotalBalance } from "@/lib/constants";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -74,6 +75,19 @@ export function VendorForm() {
   const [waiverError, setWaiverError] = useState("");
 
   const v = state.values ?? {};
+
+  const [selectedBooth, setSelectedBooth] = useState(v.booth_type || "");
+  const [numTables, setNumTables] = useState(Number(v.tables) || 0);
+  const [numChairs, setNumChairs] = useState(Number(v.chairs) || 0);
+  const [numOutlets, setNumOutlets] = useState(Number(v.electrical_outlets) || 0);
+  const [numTents, setNumTents] = useState(Number(v.tents) || 0);
+  const [totalBalance, setTotalBalance] = useState(v.total_balance || "");
+
+  const recalc = useCallback(() => {
+    setTotalBalance(calculateTotalBalance(selectedBooth, numTables, numChairs, numOutlets, numTents));
+  }, [selectedBooth, numTables, numChairs, numOutlets, numTents]);
+
+  useEffect(() => { recalc(); }, [recalc]);
 
   const {
     register,
@@ -289,7 +303,8 @@ export function VendorForm() {
                   {...register("booth_type")}
                   name="booth_type"
                   value={type}
-                  defaultChecked={v.booth_type === type}
+                  checked={selectedBooth === type}
+                  onChange={() => setSelectedBooth(type)}
                   className="mt-0.5 h-4 w-4 accent-brand-red"
                 />
                 <span>{type}</span>
@@ -353,7 +368,8 @@ export function VendorForm() {
             <select
               {...register("tables")}
               name="tables"
-              defaultValue={v.tables || "0"}
+              value={numTables}
+              onChange={(e) => setNumTables(Number(e.target.value))}
               className="flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {[0, 1, 2, 3].map((n) => (
@@ -374,7 +390,8 @@ export function VendorForm() {
             <select
               {...register("electrical_outlets")}
               name="electrical_outlets"
-              defaultValue={v.electrical_outlets || "0"}
+              value={numOutlets}
+              onChange={(e) => setNumOutlets(Number(e.target.value))}
               className="flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {[0, 1, 2].map((n) => (
@@ -392,7 +409,8 @@ export function VendorForm() {
             <select
               {...register("chairs")}
               name="chairs"
-              defaultValue={v.chairs || "0"}
+              value={numChairs}
+              onChange={(e) => setNumChairs(Number(e.target.value))}
               className="flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {[0, 1, 2, 3, 4, 5].map((n) => (
@@ -410,7 +428,8 @@ export function VendorForm() {
             <select
               {...register("tents")}
               name="tents"
-              defaultValue={v.tents || "0"}
+              value={numTents}
+              onChange={(e) => setNumTents(Number(e.target.value))}
               className="flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {[0, 1, 2].map((n) => (
@@ -428,16 +447,14 @@ export function VendorForm() {
         <legend className="text-lg font-semibold text-brand-ink">
           Payment Information
         </legend>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="Total Balance">
-            <Input
-              name="total_balance"
-              defaultValue={v.total_balance || ""}
-              placeholder="e.g. $249.00"
-            />
-          </FormField>
-
-        </div>
+        <input type="hidden" name="total_balance" value={totalBalance} />
+        <FormField label="Total Balance">
+          <input
+            value={totalBalance || "—"}
+            readOnly
+            className="flex h-8 w-full rounded-lg border border-input bg-muted px-2.5 py-1 text-sm font-semibold outline-none"
+          />
+        </FormField>
       </fieldset>
 
       {/* Waiver & Signature */}

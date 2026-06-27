@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState, useCallback, useEffect } from "react";
 import {
   adminUpdateVendor,
   type AdminEditState,
@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
+import { calculateTotalBalance } from "@/lib/constants";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function AdminVendorEditForm({ vendor }: { vendor: any }) {
@@ -21,6 +21,19 @@ export function AdminVendorEditForm({ vendor }: { vendor: any }) {
     AdminEditState,
     FormData
   >(adminUpdateVendor, { success: false, message: "" });
+
+  const [selectedBooth, setSelectedBooth] = useState(vendor.booth_type || "");
+  const [numTables, setNumTables] = useState(Number(vendor.tables) || 0);
+  const [numChairs, setNumChairs] = useState(Number(vendor.chairs) || 0);
+  const [numOutlets, setNumOutlets] = useState(Number(vendor.electrical_outlets) || 0);
+  const [numTents, setNumTents] = useState(Number(vendor.tents) || 0);
+  const [totalBalance, setTotalBalance] = useState(vendor.total_balance || "");
+
+  const recalc = useCallback(() => {
+    setTotalBalance(calculateTotalBalance(selectedBooth, numTables, numChairs, numOutlets, numTents));
+  }, [selectedBooth, numTables, numChairs, numOutlets, numTents]);
+
+  useEffect(() => { recalc(); }, [recalc]);
 
   return (
     <form action={formAction} className="space-y-6">
@@ -89,7 +102,8 @@ export function AdminVendorEditForm({ vendor }: { vendor: any }) {
                   type="radio"
                   name="booth_type"
                   value={type}
-                  defaultChecked={vendor.booth_type === type}
+                  checked={selectedBooth === type}
+                  onChange={() => setSelectedBooth(type)}
                   className="mt-0.5 h-4 w-4 accent-brand-red"
                 />
                 <span>{type}</span>
@@ -125,17 +139,17 @@ export function AdminVendorEditForm({ vendor }: { vendor: any }) {
           Equipment Rental
         </legend>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Tables">
-            <SelectNum name="tables" max={3} defaultValue={vendor.tables} />
+          <Field label="Tables — $25 each">
+            <SelectNum name="tables" max={3} value={numTables} onChange={setNumTables} />
           </Field>
-          <Field label="Electrical Outlets">
-            <SelectNum name="electrical_outlets" max={2} defaultValue={vendor.electrical_outlets} />
+          <Field label="Electrical Outlets — $80 each">
+            <SelectNum name="electrical_outlets" max={2} value={numOutlets} onChange={setNumOutlets} />
           </Field>
-          <Field label="Chairs">
-            <SelectNum name="chairs" max={5} defaultValue={vendor.chairs} />
+          <Field label="Chairs — $10 each">
+            <SelectNum name="chairs" max={5} value={numChairs} onChange={setNumChairs} />
           </Field>
-          <Field label="Tents">
-            <SelectNum name="tents" max={2} defaultValue={vendor.tents} />
+          <Field label="Tents — $80 each">
+            <SelectNum name="tents" max={2} value={numTents} onChange={setNumTents} />
           </Field>
         </div>
       </fieldset>
@@ -144,18 +158,25 @@ export function AdminVendorEditForm({ vendor }: { vendor: any }) {
         <legend className="text-lg font-semibold text-brand-ink">
           Payment Information
         </legend>
+        <input type="hidden" name="total_balance" value={totalBalance} />
         <Field label="Total Balance">
-          <Input name="total_balance" defaultValue={vendor.total_balance || ""} placeholder="e.g. $249.00" />
+          <input
+            value={totalBalance || "—"}
+            readOnly
+            className="flex h-8 w-full rounded-lg border border-input bg-muted px-2.5 py-1 text-sm font-semibold outline-none"
+          />
         </Field>
-        <div className="flex items-center gap-2">
+        <label className="flex items-center gap-2 cursor-pointer">
           <input type="hidden" name="paid" value="No" />
-          <Checkbox
+          <input
+            type="checkbox"
             name="paid"
             value="Yes"
             defaultChecked={vendor.paid === "Yes"}
+            className="h-4 w-4 rounded border-input accent-brand-red"
           />
-          <Label htmlFor="paid">Paid</Label>
-        </div>
+          <span className="text-sm font-medium">Paid</span>
+        </label>
       </fieldset>
 
       <fieldset className="space-y-4">
@@ -199,16 +220,19 @@ function Field({
 function SelectNum({
   name,
   max,
-  defaultValue,
+  value,
+  onChange,
 }: {
   name: string;
   max: number;
-  defaultValue: number;
+  value: number;
+  onChange: (val: number) => void;
 }) {
   return (
     <select
       name={name}
-      defaultValue={defaultValue ?? 0}
+      value={value}
+      onChange={(e) => onChange(Number(e.target.value))}
       className="flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       {Array.from({ length: max + 1 }, (_, n) => (

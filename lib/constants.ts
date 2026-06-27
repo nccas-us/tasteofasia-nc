@@ -38,3 +38,41 @@ export const APPLICATION_STATUSES = [
   "rejected",
   "waitlist",
 ] as const;
+
+const EARLY_BIRD_DEADLINE = new Date("2026-07-31T23:59:59");
+
+const BOOTH_PRICING: Record<string, { earlyBird: number; standard: number }> = {
+  "Food Vendor Booth (10' x 10') - Early Bird: $249 | Standard: $349": { earlyBird: 249, standard: 349 },
+  "Food Vendor Booth (10' x 20') - Early Bird: $488 | Standard: $688": { earlyBird: 488, standard: 688 },
+  "Bazaar/Merchandise/Exhibitor Booth (10' x 10') - Early Bird: $199 | Standard: $299": { earlyBird: 199, standard: 299 },
+  "Bazaar/Merchandise/Exhibitor Booth (10' x 20') - Early Bird: $388 | Standard: $588": { earlyBird: 388, standard: 588 },
+  "Food Truck (10' x 20') - Early Bird: $499 | Standard: $599": { earlyBird: 499, standard: 599 },
+  "Food Truck (Larger than 10' x 20') - Early Bird: $599 | Standard: $699": { earlyBird: 599, standard: 699 },
+};
+
+const EQUIPMENT_PRICING = {
+  tables: 25,
+  chairs: 10,
+  electrical_outlets: 80,
+  tents: 80,
+} as const;
+
+export function calculateTotalBalance(
+  boothType: string,
+  tables: number,
+  chairs: number,
+  electricalOutlets: number,
+  tents: number,
+): string {
+  const isEarlyBird = new Date() <= EARLY_BIRD_DEADLINE;
+  const booth = BOOTH_PRICING[boothType];
+  if (!booth) return "";
+  const boothFee = isEarlyBird ? booth.earlyBird : booth.standard;
+  const total =
+    boothFee +
+    tables * EQUIPMENT_PRICING.tables +
+    chairs * EQUIPMENT_PRICING.chairs +
+    electricalOutlets * EQUIPMENT_PRICING.electrical_outlets +
+    tents * EQUIPMENT_PRICING.tents;
+  return `$${total}`;
+}

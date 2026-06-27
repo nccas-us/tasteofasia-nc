@@ -6,7 +6,7 @@ export default async function AdminVendorsPage() {
   const supabase = createServiceClient();
   const { data: vendors } = await supabase
     .from("vendor_applications")
-    .select("id, business_name, email, booth_type, is_nonprofit, status, created_at")
+    .select("id, business_name, booth_type, total_balance, paid, status, created_at")
     .order("created_at", { ascending: false });
 
   return (
@@ -25,10 +25,10 @@ export default async function AdminVendorsPage() {
               <h2 className="font-semibold text-brand-ink">{v.business_name}</h2>
               <StatusBadge status={v.status} />
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">{v.email}</p>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <span>{v.booth_type}</span>
-              <span>Non-profit: {v.is_nonprofit}</span>
+              <span>Balance: {v.total_balance || "—"}</span>
+              <span>Paid: {v.paid || "No"}</span>
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
               Submitted {new Date(v.created_at).toLocaleDateString()}
@@ -49,8 +49,8 @@ export default async function AdminVendorsPage() {
             <tr className="border-b border-white/20 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
               <th className="px-4 py-3">Business</th>
               <th className="px-4 py-3">Booth Type</th>
-              <th className="px-4 py-3">Email</th>
-              <th className="px-4 py-3">Non-profit</th>
+              <th className="px-4 py-3">Total Balance</th>
+              <th className="px-4 py-3">Paid</th>
               <th className="px-4 py-3">Status</th>
               <th className="px-4 py-3">Submitted Date</th>
               <th className="px-4 py-3" />
@@ -61,8 +61,8 @@ export default async function AdminVendorsPage() {
               <tr key={v.id} className="border-b last:border-0">
                 <td className="px-4 py-3 font-medium">{v.business_name}</td>
                 <td className="px-4 py-3">{v.booth_type}</td>
-                <td className="px-4 py-3 text-muted-foreground">{v.email}</td>
-                <td className="px-4 py-3">{v.is_nonprofit}</td>
+                <td className="px-4 py-3">{v.total_balance || "—"}</td>
+                <td className="px-4 py-3">{v.paid || "No"}</td>
                 <td className="px-4 py-3">
                   <StatusBadge status={v.status} />
                 </td>
