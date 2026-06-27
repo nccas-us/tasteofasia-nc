@@ -23,7 +23,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, CalendarIcon } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { format } from "date-fns";
 
 const WAIVER_SECTIONS = [
   {
@@ -62,7 +69,7 @@ export function VendorForm() {
 
   const [waiverOpen, setWaiverOpen] = useState(false);
   const [waiverAgreed, setWaiverAgreed] = useState(false);
-  const [waiverSignature, setWaiverSignature] = useState("");
+  const [waiverSignatureDate, setWaiverSignatureDate] = useState<Date | undefined>(undefined);
   const [waiverAgreementName, setWaiverAgreementName] = useState("");
   const [waiverError, setWaiverError] = useState("");
 
@@ -91,8 +98,8 @@ export function VendorForm() {
   const serverErrors = state.errors ?? {};
 
   function handleWaiverAgree() {
-    if (!waiverSignature.trim()) {
-      setWaiverError("Please provide your electronic signature and date.");
+    if (!waiverSignatureDate) {
+      setWaiverError("Please select a date.");
       return;
     }
     if (!waiverAgreementName.trim()) {
@@ -113,7 +120,7 @@ export function VendorForm() {
       )}
 
       {/* Hidden fields for waiver data */}
-      <input type="hidden" name="signature" value={waiverSignature} />
+      <input type="hidden" name="signature" value={waiverSignatureDate ? format(waiverSignatureDate, "MM/dd/yyyy") : ""} />
       <input type="hidden" name="agreement_name" value={waiverAgreementName} />
 
       {/* Contact & Business Info */}
@@ -431,7 +438,7 @@ export function VendorForm() {
               </span>
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
-              Signature: {waiverSignature}
+              Signature Date: {waiverSignatureDate ? format(waiverSignatureDate, "MM/dd/yyyy") : ""}
             </p>
             <p className="text-xs text-muted-foreground">
               Name: {waiverAgreementName}
@@ -511,18 +518,6 @@ export function VendorForm() {
               <div className="space-y-4 border-t pt-4">
                 <div className="space-y-1.5">
                   <Label>
-                    Electronic Signature and Date{" "}
-                    <span className="text-destructive">*</span>
-                  </Label>
-                  <Input
-                    value={waiverSignature}
-                    onChange={(e) => setWaiverSignature(e.target.value)}
-                    placeholder="Your full name and today's date"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <Label>
                     Please type your name in agreement{" "}
                     <span className="text-destructive">*</span>
                   </Label>
@@ -531,6 +526,28 @@ export function VendorForm() {
                     onChange={(e) => setWaiverAgreementName(e.target.value)}
                     placeholder="Type your full name"
                   />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label>
+                    Signature Date{" "}
+                    <span className="text-destructive">*</span>
+                  </Label>
+                  <Popover>
+                    <PopoverTrigger
+                      className={`flex h-9 w-full items-center justify-start rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs ${!waiverSignatureDate ? "text-muted-foreground" : ""}`}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {waiverSignatureDate ? format(waiverSignatureDate, "MM/dd/yyyy") : "Select date"}
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={waiverSignatureDate}
+                        onSelect={setWaiverSignatureDate}
+                      />
+                    </PopoverContent>
+                  </Popover>
                 </div>
 
                 {waiverError && (
