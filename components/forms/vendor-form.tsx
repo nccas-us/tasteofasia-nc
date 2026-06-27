@@ -423,6 +423,23 @@ export function VendorForm() {
         </div>
       </fieldset>
 
+      {/* Payment Info */}
+      <fieldset className="space-y-4">
+        <legend className="text-lg font-semibold text-brand-ink">
+          Payment Information
+        </legend>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <FormField label="Total Balance">
+            <Input
+              name="total_balance"
+              defaultValue={v.total_balance || ""}
+              placeholder="e.g. $249.00"
+            />
+          </FormField>
+
+        </div>
+      </fieldset>
+
       {/* Waiver & Signature */}
       <fieldset className="space-y-4">
         <legend className="text-lg font-semibold text-brand-ink">

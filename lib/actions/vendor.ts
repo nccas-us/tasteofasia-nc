@@ -42,6 +42,8 @@ export async function submitVendorApplication(
     electrical_outlets: formData.get("electrical_outlets") || "0",
     chairs: formData.get("chairs") || "0",
     tents: formData.get("tents") || "0",
+    total_balance: formData.get("total_balance") || "",
+    paid: formData.getAll("paid").pop() || "No",
     signature: formData.get("signature"),
     agreement_name: formData.get("agreement_name"),
   };
@@ -109,6 +111,8 @@ function parseFormFields(formData: FormData) {
     electrical_outlets: formData.get("electrical_outlets") || "0",
     chairs: formData.get("chairs") || "0",
     tents: formData.get("tents") || "0",
+    total_balance: formData.get("total_balance") || "",
+    paid: formData.getAll("paid").pop() || "No",
     signature: formData.get("signature"),
     agreement_name: formData.get("agreement_name"),
   };

@@ -39,6 +39,8 @@ export const vendorApplicationSchema = z.object({
   electrical_outlets: z.coerce.number().int().min(0).max(2).default(0),
   chairs: z.coerce.number().int().min(0).max(5).default(0),
   tents: z.coerce.number().int().min(0).max(2).default(0),
+  total_balance: z.string().optional(),
+  paid: z.enum(["Yes", "No"]).default("No"),
   signature: z.string().min(1, "Signature is required"),
   agreement_name: z.string().min(1, "Please type your name in agreement"),
 });

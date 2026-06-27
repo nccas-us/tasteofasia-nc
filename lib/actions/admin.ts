@@ -78,11 +78,12 @@ export async function adminUpdateVendor(
     "email", "first_last_name", "asian_country", "main_contact",
     "business_name", "is_nonprofit", "items_selling", "phone",
     "booth_type", "service_window", "truck_dimensions",
-    "signature", "agreement_name",
+    "signature", "agreement_name", "total_balance",
   ]) {
     const val = formData.get(key);
     if (val !== null) data[key] = val;
   }
+  data.paid = formData.getAll("paid").pop() || "No";
   for (const key of ["tables", "electrical_outlets", "chairs", "tents"]) {
     const val = formData.get(key);
     data[key] = val ? parseInt(val as string, 10) : 0;

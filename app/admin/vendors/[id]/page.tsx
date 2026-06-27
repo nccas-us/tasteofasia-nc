@@ -38,6 +38,8 @@ export default async function AdminVendorDetailPage({
     { label: "Electrical Outlets (110V)", value: vendor.electrical_outlets },
     { label: "Chairs", value: vendor.chairs },
     { label: "Tents", value: vendor.tents },
+    { label: "Total Balance", value: vendor.total_balance },
+    { label: "Paid", value: vendor.paid },
     { label: "Signature", value: vendor.signature },
     { label: "Agreement Name", value: vendor.agreement_name },
     { label: "Submitted", value: new Date(vendor.created_at).toLocaleString() },

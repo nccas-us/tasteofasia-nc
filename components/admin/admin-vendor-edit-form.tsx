@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function AdminVendorEditForm({ vendor }: { vendor: any }) {
@@ -141,9 +142,27 @@ export function AdminVendorEditForm({ vendor }: { vendor: any }) {
 
       <fieldset className="space-y-4">
         <legend className="text-lg font-semibold text-brand-ink">
+          Payment Information
+        </legend>
+        <Field label="Total Balance">
+          <Input name="total_balance" defaultValue={vendor.total_balance || ""} placeholder="e.g. $249.00" />
+        </Field>
+        <div className="flex items-center gap-2">
+          <input type="hidden" name="paid" value="No" />
+          <Checkbox
+            name="paid"
+            value="Yes"
+            defaultChecked={vendor.paid === "Yes"}
+          />
+          <Label htmlFor="paid">Paid</Label>
+        </div>
+      </fieldset>
+
+      <fieldset className="space-y-4">
+        <legend className="text-lg font-semibold text-brand-ink">
           Signature
         </legend>
-        <Field label="Electronic Signature">
+        <Field label="Signature Date">
           <Input name="signature" defaultValue={vendor.signature} />
         </Field>
         <Field label="Agreement Name">
