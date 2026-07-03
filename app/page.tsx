@@ -2,7 +2,7 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/site/section";
 import { Countdown } from "@/components/site/countdown";
-import { FacebookIcon } from "@/components/site/social-icons";
+import { FacebookIcon, InstagramIcon, TikTokIcon } from "@/components/site/social-icons";
 import { SITE, SOCIAL_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import {
@@ -14,7 +14,11 @@ import {
   Megaphone,
 } from "lucide-react";
 
-const FACEBOOK = SOCIAL_LINKS.find((s) => s.name === "Facebook")!;
+const SOCIAL_ICONS = {
+  Facebook: FacebookIcon,
+  Instagram: InstagramIcon,
+  TikTok: TikTokIcon,
+} as const;
 
 const ACTIVITIES = [
   {
@@ -57,16 +61,24 @@ export default function HomePage() {
             background: "radial-gradient(ellipse at 30% 20%, rgba(198,40,40,0.3) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(249,168,37,0.2) 0%, transparent 50%)",
           }}
         />
-        <a
-          href={FACEBOOK.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Follow @tasteofasianc on Facebook"
-          className="absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/20 backdrop-blur transition-all duration-200 hover:bg-white/20 hover:scale-105 md:right-6 md:top-6"
-        >
-          <FacebookIcon className="h-6 w-6" />
-          Follow Us on Facebook
-        </a>
+        <div className="absolute right-4 top-4 z-10 flex items-center gap-3 rounded-full bg-white/10 px-4 py-2 ring-1 ring-white/20 backdrop-blur md:right-6 md:top-6">
+          <span className="hidden text-sm font-medium text-white sm:inline">Follow Us on</span>
+          {SOCIAL_LINKS.map((social) => {
+            const Icon = SOCIAL_ICONS[social.name];
+            return (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Follow us on ${social.name}`}
+                className="transition-all duration-200 hover:scale-110"
+              >
+                <Icon className="h-6 w-6" />
+              </a>
+            );
+          })}
+        </div>
         <div className="relative mx-auto max-w-[1200px] px-4 animate-fade-in-up">
           <p className="text-sm font-semibold uppercase tracking-widest text-brand-gold">
             {SITE.eventDate} &middot; {SITE.eventTime}
