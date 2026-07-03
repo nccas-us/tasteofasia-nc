@@ -9,6 +9,24 @@ export const SITE = {
     "Taste of Asia NC brings together local restaurants, food vendors, cultural organizations, artists, performers, families, and community partners for a full-day celebration of Asian culture and community.",
 } as const;
 
+export const SOCIAL_LINKS = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61590819232429",
+    qr: "/qr/qr-facebook.png",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/tasteofasia.nc/",
+    qr: "/qr/qr-instagram.png",
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/@tasteofasianc",
+    qr: "/qr/qr-tiktok.png",
+  },
+] as const;
+
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Plan Your Visit", href: "/plan-your-visit" },
