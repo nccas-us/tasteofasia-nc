@@ -69,7 +69,7 @@ export default function HomePage() {
         </a>
         <div className="relative mx-auto max-w-[1200px] px-4 animate-fade-in-up">
           <p className="text-sm font-semibold uppercase tracking-widest text-brand-gold">
-            {SITE.eventDate}
+            {SITE.eventDate} &middot; {SITE.eventTime}
           </p>
           <h1 className="mt-4 text-4xl font-extrabold tracking-tight md:text-6xl">
             {SITE.name}

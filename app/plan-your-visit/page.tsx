@@ -14,7 +14,7 @@ export default function PlanYourVisitPage() {
       <div className="glass mx-auto mt-10 max-w-3xl space-y-6 rounded-2xl p-8 text-brand-ink/80">
         <div>
           <h3 className="text-lg font-semibold text-brand-ink">Date &amp; Time</h3>
-          <p>{SITE.eventDate}</p>
+          <p>{SITE.eventDate}, {SITE.eventTime}</p>
         </div>
         <div>
           <h3 className="text-lg font-semibold text-brand-ink">Location</h3>

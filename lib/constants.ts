@@ -3,6 +3,7 @@ export const SITE = {
   tagline: "Celebrate Asian food, culture, music, dance, and community in North Carolina.",
   eventDate: "October 3, 2026",
   eventDateISO: "2026-10-03",
+  eventTime: "11:00am - 6:00pm",
   location: "Moore Square, Raleigh NC",
   domain: "tasteofasia-nc.org",
   description:
