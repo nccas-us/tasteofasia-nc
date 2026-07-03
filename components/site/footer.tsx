@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SITE, NAV_LINKS, SOCIAL_LINKS } from "@/lib/constants";
 import { FacebookIcon, InstagramIcon, TikTokIcon } from "@/components/site/social-icons";
@@ -89,22 +88,10 @@ export function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Scan or click to visit ${SITE.name} on ${social.name}`}
-                    className="flex flex-col items-center gap-2 text-white/70 transition-all duration-200 hover:-translate-y-0.5 hover:text-white"
+                    aria-label={`${SITE.name} on ${social.name}`}
+                    className="text-white/70 transition-all duration-200 hover:-translate-y-0.5 hover:text-white"
                   >
-                    <span className="flex items-center gap-1.5">
-                      <Icon className="h-4 w-4" />
-                      <span className="text-xs font-medium">{social.name}</span>
-                    </span>
-                    <span className="rounded-md bg-white p-1 shadow-sm">
-                      <Image
-                        src={social.qr}
-                        alt={`${social.name} QR code`}
-                        width={64}
-                        height={64}
-                        className="block"
-                      />
-                    </span>
+                    <Icon className="h-6 w-6" />
                   </a>
                 );
               })}

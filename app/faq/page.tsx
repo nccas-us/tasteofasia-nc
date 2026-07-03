@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "When is the event?",
-    a: SITE.eventDate,
+    a: `${SITE.eventDate}, ${SITE.eventTime}`,
   },
   {
     q: "Where is the event?",

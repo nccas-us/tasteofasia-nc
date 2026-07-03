@@ -14,17 +14,14 @@ export const SOCIAL_LINKS = [
   {
     name: "Facebook",
     href: "https://www.facebook.com/profile.php?id=61590819232429",
-    qr: "/qr/qr-facebook.png",
   },
   {
     name: "Instagram",
     href: "https://www.instagram.com/tasteofasia.nc/",
-    qr: "/qr/qr-instagram.png",
   },
   {
     name: "TikTok",
     href: "https://www.tiktok.com/@tasteofasianc",
-    qr: "/qr/qr-tiktok.png",
   },
 ] as const;
 
