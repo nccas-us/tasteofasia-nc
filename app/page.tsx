@@ -64,7 +64,7 @@ export default function HomePage() {
           aria-label="Follow @tasteofasianc on Facebook"
           className="absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/20 backdrop-blur transition-all duration-200 hover:bg-white/20 hover:scale-105 md:right-6 md:top-6"
         >
-          <FacebookIcon className="h-5 w-5 text-[#1877F2]" />
+          <FacebookIcon className="h-6 w-6" />
           Follow Us on Facebook
         </a>
         <div className="relative mx-auto max-w-[1200px] px-4 animate-fade-in-up">

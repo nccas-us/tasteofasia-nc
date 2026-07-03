@@ -79,7 +79,7 @@ export function Footer() {
             <h4 className="text-sm font-semibold uppercase tracking-wider text-brand-gold">
               Follow Us
             </h4>
-            <div className="mt-3 flex gap-4">
+            <div className="mt-3 flex gap-5">
               {SOCIAL_LINKS.map((social) => {
                 const Icon = SOCIAL_ICONS[social.name];
                 return (
@@ -89,9 +89,9 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${SITE.name} on ${social.name}`}
-                    className="text-white/70 transition-all duration-200 hover:-translate-y-0.5 hover:text-white"
+                    className="transition-all duration-200 hover:-translate-y-0.5"
                   >
-                    <Icon className="h-6 w-6" />
+                    <Icon className="h-10 w-10" />
                   </a>
                 );
               })}
