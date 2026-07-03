@@ -2,7 +2,8 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/site/section";
 import { Countdown } from "@/components/site/countdown";
-import { SITE } from "@/lib/constants";
+import { FacebookIcon } from "@/components/site/social-icons";
+import { SITE, SOCIAL_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import {
   UtensilsCrossed,
@@ -12,6 +13,8 @@ import {
   Heart,
   Megaphone,
 } from "lucide-react";
+
+const FACEBOOK = SOCIAL_LINKS.find((s) => s.name === "Facebook")!;
 
 const ACTIVITIES = [
   {
@@ -54,6 +57,16 @@ export default function HomePage() {
             background: "radial-gradient(ellipse at 30% 20%, rgba(198,40,40,0.3) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(249,168,37,0.2) 0%, transparent 50%)",
           }}
         />
+        <a
+          href={FACEBOOK.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow @tasteofasianc on Facebook"
+          className="absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/20 backdrop-blur transition-all duration-200 hover:bg-white/20 hover:scale-105 md:right-6 md:top-6"
+        >
+          <FacebookIcon className="h-5 w-5 text-[#1877F2]" />
+          Follow Us on Facebook
+        </a>
         <div className="relative mx-auto max-w-[1200px] px-4 animate-fade-in-up">
           <p className="text-sm font-semibold uppercase tracking-widest text-brand-gold">
             {SITE.eventDate}

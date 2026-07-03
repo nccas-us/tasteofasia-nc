@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -17,7 +18,17 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
       className="sticky top-0 z-50 bg-white shadow-md border-b border-gray-200"
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4">
-        <Link href="/" className="text-xl font-bold text-brand-red transition-opacity duration-200 hover:opacity-80">
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-xl font-bold text-brand-red transition-opacity duration-200 hover:opacity-80"
+        >
+          <Image
+            src="/images/tasteofasia-logo.jpg"
+            alt=""
+            width={40}
+            height={40}
+            className="rounded-full object-cover"
+          />
           {SITE.name}
         </Link>
 
