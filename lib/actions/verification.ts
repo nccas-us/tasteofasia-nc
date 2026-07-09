@@ -5,8 +5,6 @@ import { Resend } from "resend";
 import { createVendorSession } from "@/lib/auth/vendor-session";
 import { redirect } from "next/navigation";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export type VerifyFormState = {
   success: boolean;
   message: string;
@@ -25,6 +23,14 @@ export async function sendVerificationCode(
   const email = (formData.get("email") as string)?.trim().toLowerCase();
   if (!email) {
     return { success: false, message: "Email is required.", step: "email" };
+  }
+
+  if (!process.env.RESEND_API_KEY) {
+    return {
+      success: false,
+      message: "Email service is not configured. Please contact the site administrator.",
+      step: "email",
+    };
   }
 
   const supabase = createServiceClient();
@@ -61,6 +67,7 @@ export async function sendVerificationCode(
   }
 
   try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const fromAddress = process.env.EMAIL_FROM || "Taste of Asia NC <onboarding@resend.dev>";
     await resend.emails.send({
       from: fromAddress,
