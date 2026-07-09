@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { requireAdmin } from "@/lib/supabase/admin";
 
@@ -12,14 +11,14 @@ export async function updateStatus(
   status: string
 ) {
   await requireAdmin();
-  const supabase = await createClient();
+  const supabase = createServiceClient();
 
   const { error } = await supabase
     .from(table)
-    .update({ status, updated_at: new Date().toISOString() })
+    .update({ status })
     .eq("id", id);
 
-  if (error) throw new Error("Failed to update status");
+  if (error) throw new Error(`Failed to update status: ${error.message}`);
 
   revalidatePath("/admin");
 }
@@ -30,14 +29,14 @@ export async function updateAdminNotes(
   adminNotes: string
 ) {
   await requireAdmin();
-  const supabase = await createClient();
+  const supabase = createServiceClient();
 
   const { error } = await supabase
     .from(table)
-    .update({ admin_notes: adminNotes, updated_at: new Date().toISOString() })
+    .update({ admin_notes: adminNotes })
     .eq("id", id);
 
-  if (error) throw new Error("Failed to update notes");
+  if (error) throw new Error(`Failed to update notes: ${error.message}`);
 
   revalidatePath("/admin");
 }
