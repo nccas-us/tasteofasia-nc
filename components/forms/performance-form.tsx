@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -24,7 +24,9 @@ export function PerformanceForm() {
     FormData
   >(submitPerformanceApplication, { success: false, message: "" });
 
-  const v = state.values ?? {};
+  // Freeze at mount: uncontrolled inputs keep their DOM values across failed
+  // submits, and Base UI warns if defaultValue changes after initialization.
+  const [v] = useState(() => state.values ?? {});
 
   const {
     register,

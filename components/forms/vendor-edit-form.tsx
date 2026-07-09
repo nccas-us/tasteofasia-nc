@@ -71,7 +71,9 @@ export function VendorEditForm({ application }: { application: any }) {
   >(updateVendorApplication, { success: false, message: "" });
 
   const a = application;
-  const v = state.values ?? {};
+  // Freeze at mount: uncontrolled inputs keep their DOM values across failed
+  // submits, and Base UI warns if defaultValue changes after initialization.
+  const [v] = useState<Record<string, string>>(() => state.values ?? {});
   const val = (field: string) => v[field] ?? a[field] ?? "";
 
   const [waiverOpen, setWaiverOpen] = useState(false);

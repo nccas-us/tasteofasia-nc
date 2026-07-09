@@ -74,7 +74,9 @@ export function VendorForm() {
   const [waiverAgreementName, setWaiverAgreementName] = useState("");
   const [waiverError, setWaiverError] = useState("");
 
-  const v = state.values ?? {};
+  // Freeze at mount: uncontrolled inputs keep their DOM values across failed
+  // submits, and Base UI warns if defaultValue changes after initialization.
+  const [v] = useState(() => state.values ?? {});
 
   const [selectedBooth, setSelectedBooth] = useState(v.booth_type || "");
   const [numTables, setNumTables] = useState(Number(v.tables) || 0);
