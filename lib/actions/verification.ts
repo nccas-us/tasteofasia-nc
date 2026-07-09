@@ -69,7 +69,9 @@ export async function sendVerificationCode(
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
     const fromAddress = process.env.EMAIL_FROM || "Taste of Asia NC <onboarding@resend.dev>";
-    await resend.emails.send({
+    // The Resend SDK reports API failures via the returned `error`, not by
+    // throwing — an unchecked send can "succeed" without delivering anything.
+    const { error: sendError } = await resend.emails.send({
       from: fromAddress,
       to: email,
       subject: "Your Verification Code - Taste of Asia NC",
@@ -84,7 +86,16 @@ export async function sendVerificationCode(
         </div>
       `,
     });
-  } catch {
+    if (sendError) {
+      console.error("Resend send failed:", sendError);
+      return {
+        success: false,
+        message: "Failed to send verification email. Please try again.",
+        step: "email",
+      };
+    }
+  } catch (err) {
+    console.error("Resend send threw:", err);
     return {
       success: false,
       message: "Failed to send verification email. Please try again.",
