@@ -518,7 +518,7 @@ export function VendorForm() {
         )}
 
         <Dialog open={waiverOpen} onOpenChange={setWaiverOpen}>
-          <DialogContent className="max-h-[90vh] sm:max-w-2xl overflow-y-auto">
+          <DialogContent className="max-h-[90vh] sm:max-w-2xl overflow-y-auto bg-white">
             <DialogHeader>
               <DialogTitle className="text-xl text-brand-red">
                 Applicant Electronic Signature and Date
@@ -586,7 +586,7 @@ export function VendorForm() {
                       <CalendarIcon className="mr-2 h-4 w-4" />
                       {waiverSignatureDate ? format(waiverSignatureDate, "MM/dd/yyyy") : "Select date"}
                     </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
+                    <PopoverContent className="w-auto bg-white p-0" align="start">
                       <Calendar
                         mode="single"
                         selected={waiverSignatureDate}
