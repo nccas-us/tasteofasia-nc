@@ -48,7 +48,15 @@ const WAIVER_SECTIONS = [
   },
   {
     title: "Insurance & Indemnification",
-    text: `I have read and understand the Insurance Requirements and agree to the following Indemnification Clause: To the fullest extent permitted by law, vendors, exhibitors and performers shall indemnify, defend and hold harmless the City of Raleigh, each of the City's officers, officials, employees, agents, independent contractors, TOA, its staff, officers, and volunteers from and against any and all losses, damages, costs, expenses (including attorneys' fees), obligations, duties, fines, penalties, royalties, interest charges and other liabilities paid or incurred by any of them as a result of any claims, demands, lawsuits, actions, or proceedings: arising from other vendors, performers or attendees, employees or subcontractors relating to this Contract, including but not limited to any liability caused by an accident or other occurrence resulting in bodily injury, death, sickness or disease to any person(s) or damage or destruction to any property, real or personal, tangible or intangible; including but not limited to claims relating to worker's compensation, failure to withhold taxes and the like.`,
+    text: `I have read and understand the Insurance Requirements and agree to comply with them.
+
+Taste of Asia strongly encourages all vendors to carry Commercial General Liability insurance and to provide a Certificate of Insurance (COI). Vendors who do not provide a COI will not automatically be disqualified from participating.
+
+However, Taste of Asia reserves the sole right to require a Certificate of Insurance (COI) from any vendor whose products, equipment, operations, cooking methods, use of open flames, propane, or other activities are determined to present an elevated level of risk. If requested, the COI must name Taste of Asia and the City of Raleigh as Additional Insureds and provide minimum Commercial General Liability coverage of $1,000,000 per occurrence and $2,000,000 aggregate. Vendors who are required to provide proof of insurance must do so before participating in the event.
+
+Whether or not the aforementioned Certificate of Insurance is issued, each vendor will be liable and responsible for the products being exhibited and for the actions of the individuals representing the company and/or products. While at the host site of the event, Taste of Asia is not liable or responsible for any damages or additional costs or any damages occurred as part of vendor activities.
+
+To the fullest extent permitted by law, vendors, exhibitors and performers shall indemnify, defend and hold harmless the City of Raleigh, each of the City's officers, officials, employees, agents, independent contractors, TOA, its staff, officers, and volunteers from and against any and all losses, damages, costs, expenses (including attorneys' fees), obligations, duties, fines, penalties, royalties, interest charges and other liabilities paid or incurred by any of them as a result of any claims, demands, lawsuits, actions, or proceedings: arising from other vendors, performers or attendees, employees or subcontractors relating to this Contract, including but not limited to any liability caused by an accident or other occurrence resulting in bodily injury, death, sickness or disease to any person(s) or damage or destruction to any property, real or personal, tangible or intangible; including but not limited to claims relating to worker's compensation, failure to withhold taxes and the like.`,
   },
 ];
 
@@ -523,7 +531,9 @@ export function VendorForm() {
                   <h3 className="font-bold text-brand-ink">
                     {section.title}:
                   </h3>
-                  <p className="mt-1 text-muted-foreground">{section.text}</p>
+                  <p className="mt-1 whitespace-pre-line text-muted-foreground">
+                    {section.text}
+                  </p>
                 </div>
               ))}
 

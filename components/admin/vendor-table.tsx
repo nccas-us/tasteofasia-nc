@@ -61,6 +61,10 @@ export function VendorTable({ vendors }: { vendors: Vendor[] }) {
 
   const sorted = sortVendors(vendors, sortKey, sortDir);
 
+  const numberByVendorId = new Map(
+    sortVendors(vendors, "created_at", "asc").map((v, i) => [v.id, i + 1])
+  );
+
   function SortIcon({ col }: { col: SortKey }) {
     if (sortKey !== col) return <ArrowUpDown className="ml-1 inline h-3 w-3 opacity-40" />;
     return sortDir === "asc"
@@ -104,6 +108,7 @@ export function VendorTable({ vendors }: { vendors: Vendor[] }) {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/20 text-left text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <th className="px-4 py-3">No#</th>
               {SORTABLE_COLUMNS.map((col) => (
                 <th
                   key={col.key}
@@ -128,6 +133,7 @@ export function VendorTable({ vendors }: { vendors: Vendor[] }) {
           <tbody>
             {sorted.map((v) => (
               <tr key={v.id} className="border-b last:border-0">
+                <td className="px-4 py-3 text-muted-foreground">{numberByVendorId.get(v.id)}</td>
                 <td className="px-4 py-3 font-medium">{v.business_name}</td>
                 <td className="px-4 py-3">{v.booth_type}</td>
                 <td className="px-4 py-3">{v.total_balance || "—"}</td>
@@ -150,7 +156,7 @@ export function VendorTable({ vendors }: { vendors: Vendor[] }) {
             ))}
             {sorted.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
+                <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
                   No vendor applications yet.
                 </td>
               </tr>

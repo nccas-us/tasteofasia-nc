@@ -93,8 +93,7 @@ export default function VendorRegistrationPage() {
               <p className="mt-2 font-semibold text-brand-red">
                 Important Note: To maintain the quality and diversity of food
                 offerings, food truck selection will be curated. Preference will
-                be given to vendors offering authentic Asian cuisine. &quot;Fair
-                food&quot; vendors will not be accepted.
+                be given to vendors offering authentic Asian cuisine.
               </p>
             </li>
             <li>
@@ -179,11 +178,11 @@ export default function VendorRegistrationPage() {
               of the festival.
             </li>
             <li>
-              A Certificate of Insurance is required from business vendors naming
-              both the City of Raleigh and Taste of Asia — please make sure you
-              turn in your paperwork no later than{" "}
-              <strong>Aug 25th, 2026</strong>. TOA will provide insurance
-              coverage for approved nonprofit exhibitors.
+              Taste of Asia reserves the right to require a Certificate of
+              Insurance (COI) naming Taste of Asia and the City of Raleigh as
+              Additional Insureds from any vendor whose products, equipment,
+              cooking methods, or operations—including the use of propane or
+              open flames—are determined to present an elevated level of risk.
             </li>
             <li>
               This event will take place <strong>rain or shine</strong>. The
