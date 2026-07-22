@@ -23,17 +23,26 @@ export default async function AdminPerformanceDetailPage({
   if (!perf) notFound();
 
   const fields = [
-    { label: "Group Name", value: perf.group_name },
-    { label: "Performance Type", value: perf.performance_type },
-    { label: "Number of Performers", value: perf.performer_count?.toString() },
-    { label: "Duration (min)", value: perf.duration_minutes?.toString() },
-    { label: "Group Bio", value: perf.group_bio },
-    { label: "Video Links", value: perf.video_links },
+    { label: "Performance Team", value: perf.group_name },
+    { label: "Team Introduction", value: perf.group_bio },
     { label: "Contact Name", value: perf.contact_name },
     { label: "Email", value: perf.email },
     { label: "Phone", value: perf.phone },
-    { label: "Audio Needs", value: perf.audio_needs },
-    { label: "Setup Notes", value: perf.setup_notes },
+    { label: "Classification", value: perf.performance_type },
+    { label: "Performance Title", value: perf.performance_title },
+    { label: "Performance Description", value: perf.performance_description },
+    { label: "Duration (mm:ss)", value: perf.duration },
+    { label: "Number of Performers", value: perf.performer_count?.toString() },
+    { label: "Performed Before?", value: perf.performed_before },
+    { label: "Age Range / Under 18", value: perf.age_range },
+    { label: "Equipment Needed", value: perf.equipment_needs },
+    { label: "Preferred Time (1st)", value: perf.preferred_time_first },
+    { label: "Preferred Time (2nd)", value: perf.preferred_time_second },
+    { label: "Website / Video Link", value: perf.video_links },
+    {
+      label: "Disclosures Agreed",
+      value: perf.disclosure_agreed ? "Yes" : "No",
+    },
     { label: "Submitted", value: new Date(perf.created_at).toLocaleString() },
   ];
 

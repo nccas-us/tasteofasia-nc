@@ -1,19 +1,30 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { performanceApplicationSchema } from "@/lib/validators/performance";
+import {
+  performanceApplicationSchema,
+  DISCLOSURE_ITEMS,
+} from "@/lib/validators/performance";
 
 export type PerformanceFormState = {
   success: boolean;
   message: string;
   errors?: Record<string, string[]>;
-  values?: Record<string, string>;
+  values?: Record<string, string | string[]>;
 };
 
-function extractValues(formData: FormData): Record<string, string> {
-  const v: Record<string, string> = {};
+function extractValues(formData: FormData): Record<string, string | string[]> {
+  const v: Record<string, string | string[]> = {};
   for (const [key, val] of formData.entries()) {
-    v[key] = typeof val === "string" ? val : "";
+    if (typeof val !== "string") continue;
+    const existing = v[key];
+    if (existing === undefined) {
+      v[key] = val;
+    } else if (Array.isArray(existing)) {
+      existing.push(val);
+    } else {
+      v[key] = [existing, val];
+    }
   }
   return v;
 }
@@ -26,16 +37,24 @@ export async function submitPerformanceApplication(
 
   const raw = {
     group_name: formData.get("group_name"),
+    group_bio: formData.get("group_bio"),
     contact_name: formData.get("contact_name"),
     email: formData.get("email"),
     phone: formData.get("phone"),
-    performance_type: formData.get("performance_type"),
+    performance_classification: formData.getAll("performance_classification"),
+    classification_other: formData.get("classification_other") || undefined,
+    performance_title: formData.get("performance_title"),
+    performance_description: formData.get("performance_description"),
+    duration: formData.get("duration"),
     performer_count: formData.get("performer_count") || undefined,
-    duration_minutes: formData.get("duration_minutes") || undefined,
-    audio_needs: formData.get("audio_needs"),
-    group_bio: formData.get("group_bio"),
+    performed_before: formData.get("performed_before"),
+    age_range: formData.get("age_range"),
+    equipment_needs: formData.get("equipment_needs"),
+    preferred_time_first: formData.get("preferred_time_first"),
+    preferred_time_second: formData.get("preferred_time_second"),
     video_links: formData.get("video_links"),
-    setup_notes: formData.get("setup_notes"),
+    disclosure_agreed:
+      formData.getAll("disclosure").length === DISCLOSURE_ITEMS.length,
   };
 
   const result = performanceApplicationSchema.safeParse(raw);
@@ -55,11 +74,29 @@ export async function submitPerformanceApplication(
     };
   }
 
+  const {
+    performance_classification,
+    classification_other,
+    ...rest
+  } = result.data;
+
+  // Combine the checked classifications (plus any "Other" text) into the
+  // single performance_type column.
+  const classifications: string[] = [...performance_classification];
+  if (classification_other?.trim()) {
+    classifications.push(classification_other.trim());
+  }
+
+  const record = {
+    ...rest,
+    performance_type: classifications.join(", "),
+  };
+
   try {
     const supabase = await createClient();
     const { error } = await supabase
       .from("performance_applications")
-      .insert(result.data);
+      .insert(record);
 
     if (error) {
       return {

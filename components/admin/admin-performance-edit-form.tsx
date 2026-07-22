@@ -27,40 +27,71 @@ export function AdminPerformanceEditForm({ perf }: { perf: any }) {
         </div>
       )}
 
-      <Field label="Group Name">
+      <Field label="Performance Team">
         <Input name="group_name" defaultValue={perf.group_name} />
       </Field>
-      <Field label="Performance Type">
-        <Input name="performance_type" defaultValue={perf.performance_type} />
-      </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Number of Performers">
-          <Input name="performer_count" type="number" defaultValue={perf.performer_count ?? ""} />
-        </Field>
-        <Field label="Duration (minutes)">
-          <Input name="duration_minutes" type="number" defaultValue={perf.duration_minutes ?? ""} />
-        </Field>
-      </div>
-      <Field label="Group Bio">
+      <Field label="Team Introduction">
         <Textarea name="group_bio" defaultValue={perf.group_bio ?? ""} rows={4} />
       </Field>
-      <Field label="Video Links">
-        <Textarea name="video_links" defaultValue={perf.video_links ?? ""} rows={2} />
-      </Field>
-      <Field label="Contact Name">
-        <Input name="contact_name" defaultValue={perf.contact_name} />
-      </Field>
-      <Field label="Email">
-        <Input name="email" type="email" defaultValue={perf.email} />
-      </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Contact Name">
+          <Input name="contact_name" defaultValue={perf.contact_name} />
+        </Field>
+        <Field label="Email">
+          <Input name="email" type="email" defaultValue={perf.email} />
+        </Field>
+      </div>
       <Field label="Phone">
         <Input name="phone" type="tel" defaultValue={perf.phone ?? ""} />
       </Field>
-      <Field label="Audio Needs">
-        <Textarea name="audio_needs" defaultValue={perf.audio_needs ?? ""} rows={2} />
+      <Field label="Classification">
+        <Input name="performance_type" defaultValue={perf.performance_type ?? ""} />
       </Field>
-      <Field label="Setup Notes">
-        <Textarea name="setup_notes" defaultValue={perf.setup_notes ?? ""} rows={2} />
+      <Field label="Performance Title">
+        <Input name="performance_title" defaultValue={perf.performance_title ?? ""} />
+      </Field>
+      <Field label="Performance Description">
+        <Textarea name="performance_description" defaultValue={perf.performance_description ?? ""} rows={4} />
+      </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Duration (mm:ss)">
+          <Input name="duration" defaultValue={perf.duration ?? ""} />
+        </Field>
+        <Field label="Number of Performers">
+          <Input name="performer_count" type="number" defaultValue={perf.performer_count ?? ""} />
+        </Field>
+      </div>
+      <Field label="Performed Before?">
+        <Textarea name="performed_before" defaultValue={perf.performed_before ?? ""} rows={2} />
+      </Field>
+      <Field label="Age Range / Under 18">
+        <Input name="age_range" defaultValue={perf.age_range ?? ""} />
+      </Field>
+      <Field label="Equipment Needed">
+        <Textarea name="equipment_needs" defaultValue={perf.equipment_needs ?? ""} rows={3} />
+      </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Preferred Time (1st Choice)">
+          <Input name="preferred_time_first" defaultValue={perf.preferred_time_first ?? ""} />
+        </Field>
+        <Field label="Preferred Time (2nd Choice)">
+          <Input name="preferred_time_second" defaultValue={perf.preferred_time_second ?? ""} />
+        </Field>
+      </div>
+      <Field label="Website / Video Link">
+        <Textarea name="video_links" defaultValue={perf.video_links ?? ""} rows={2} />
+      </Field>
+      <Field label="Disclosures Agreed">
+        <label className="flex items-center gap-2.5 text-sm text-brand-ink">
+          <input
+            type="checkbox"
+            name="disclosure_agreed"
+            value="true"
+            defaultChecked={!!perf.disclosure_agreed}
+            className="size-4 accent-brand-red"
+          />
+          Group leader acknowledged all disclosures
+        </label>
       </Field>
 
       <Button

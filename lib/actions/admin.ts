@@ -110,16 +110,19 @@ export async function adminUpdatePerformance(
 
   const data: Record<string, unknown> = {};
   for (const key of [
-    "group_name", "performance_type", "group_bio", "video_links",
-    "contact_name", "email", "phone", "audio_needs", "setup_notes",
+    "group_name", "group_bio", "contact_name", "email", "phone",
+    "performance_type", "performance_title", "performance_description",
+    "duration", "performed_before", "age_range", "equipment_needs",
+    "preferred_time_first", "preferred_time_second", "video_links",
   ]) {
     const val = formData.get(key);
     if (val !== null) data[key] = val;
   }
-  for (const key of ["performer_count", "duration_minutes"]) {
-    const val = formData.get(key);
-    data[key] = val ? parseInt(val as string, 10) : null;
-  }
+  const performerCount = formData.get("performer_count");
+  data.performer_count = performerCount
+    ? parseInt(performerCount as string, 10)
+    : null;
+  data.disclosure_agreed = formData.get("disclosure_agreed") === "true";
 
   const supabase = createServiceClient();
   const { error } = await supabase
