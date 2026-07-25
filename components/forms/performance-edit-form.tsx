@@ -122,6 +122,9 @@ export function PerformanceEditForm({ application }: { application: any }) {
     useState(initialWaiverName);
   const [waiverError, setWaiverError] = useState("");
 
+  // Tracks the team name so the waiver can attribute the signature to it.
+  const [groupName, setGroupName] = useState(() => strVal("group_name"));
+
   function handleWaiverAgree() {
     if (!waiverAgreementName.trim()) {
       setWaiverError("Please type your name to sign.");
@@ -194,7 +197,11 @@ export function PerformanceEditForm({ application }: { application: any }) {
           error={serverErrors.group_name?.[0]}
           required
         >
-          <Input name="group_name" defaultValue={strVal("group_name")} />
+          <Input
+            name="group_name"
+            defaultValue={strVal("group_name")}
+            onChange={(e) => setGroupName(e.target.value)}
+          />
         </FormField>
 
         <FormField
@@ -585,6 +592,9 @@ export function PerformanceEditForm({ application }: { application: any }) {
 
               <div className="rounded-lg border border-brand-red/20 bg-brand-red/5 p-4">
                 <p className="font-semibold text-brand-ink">
+                  {groupName.trim() && (
+                    <>On behalf of “{groupName.trim()}”, </>
+                  )}
                   {PERFORMER_WAIVER_CERTIFICATION}
                 </p>
               </div>

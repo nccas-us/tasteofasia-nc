@@ -74,6 +74,11 @@ export function PerformanceForm() {
   const [waiverAgreementName, setWaiverAgreementName] = useState(initialName);
   const [waiverError, setWaiverError] = useState("");
 
+  // Tracks the team name so the waiver can attribute the signature to it.
+  const [groupName, setGroupName] = useState(() =>
+    typeof v.group_name === "string" ? v.group_name : ""
+  );
+
   const {
     register,
     formState: { errors },
@@ -81,6 +86,7 @@ export function PerformanceForm() {
     resolver: zodResolver(performanceApplicationSchema),
     mode: "onBlur",
   });
+  const groupNameField = register("group_name");
 
   function handleWaiverAgree() {
     if (!waiverAgreementName.trim()) {
@@ -137,10 +143,14 @@ export function PerformanceForm() {
           required
         >
           <Input
-            {...register("group_name")}
+            {...groupNameField}
             name="group_name"
             defaultValue={strVal("group_name")}
             placeholder="Your group or ensemble name"
+            onChange={(e) => {
+              groupNameField.onChange(e);
+              setGroupName(e.target.value);
+            }}
           />
         </FormField>
 
@@ -601,6 +611,9 @@ export function PerformanceForm() {
 
               <div className="rounded-lg border border-brand-red/20 bg-brand-red/5 p-4">
                 <p className="font-semibold text-brand-ink">
+                  {groupName.trim() && (
+                    <>On behalf of “{groupName.trim()}”, </>
+                  )}
                   {PERFORMER_WAIVER_CERTIFICATION}
                 </p>
               </div>
