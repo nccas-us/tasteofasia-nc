@@ -18,7 +18,27 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { CheckCircle2, CalendarIcon } from "lucide-react";
+import { format } from "date-fns";
+import {
+  PERFORMER_WAIVER_TITLE,
+  PERFORMER_WAIVER_INTRO,
+  PERFORMER_WAIVER_PARAGRAPHS,
+  PERFORMER_WAIVER_CERTIFICATION,
+  PERFORMER_WAIVER_MINOR_NOTICE,
+} from "@/content/performer-waiver";
 
 const selectClass =
   "flex h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
@@ -39,6 +59,21 @@ export function PerformanceForm() {
   // submits, and Base UI warns if defaultValue changes after initialization.
   const [v] = useState(() => state.values ?? {});
 
+  const initialName =
+    typeof v.waiver_agreement_name === "string" ? v.waiver_agreement_name : "";
+  const initialDate =
+    typeof v.waiver_signed_date === "string" && v.waiver_signed_date
+      ? new Date(v.waiver_signed_date)
+      : undefined;
+
+  const [waiverOpen, setWaiverOpen] = useState(false);
+  const [waiverAgreed, setWaiverAgreed] = useState(!!initialName);
+  const [waiverSignatureDate, setWaiverSignatureDate] = useState<
+    Date | undefined
+  >(initialDate);
+  const [waiverAgreementName, setWaiverAgreementName] = useState(initialName);
+  const [waiverError, setWaiverError] = useState("");
+
   const {
     register,
     formState: { errors },
@@ -46,6 +81,20 @@ export function PerformanceForm() {
     resolver: zodResolver(performanceApplicationSchema),
     mode: "onBlur",
   });
+
+  function handleWaiverAgree() {
+    if (!waiverAgreementName.trim()) {
+      setWaiverError("Please type your name to sign.");
+      return;
+    }
+    if (!waiverSignatureDate) {
+      setWaiverError("Please select a date.");
+      return;
+    }
+    setWaiverError("");
+    setWaiverAgreed(true);
+    setWaiverOpen(false);
+  }
 
   if (state.success) {
     return (
@@ -457,6 +506,165 @@ export function PerformanceForm() {
         )}
       </fieldset>
 
+      {/* Waiver & Release of Liability */}
+      <fieldset className="space-y-4">
+        <legend className="text-lg font-semibold text-brand-ink">
+          Waiver and Release of Liability
+        </legend>
+
+        {/* Hidden fields carry the signature into the form submission */}
+        <input
+          type="hidden"
+          name="waiver_agreement_name"
+          value={waiverAgreed ? waiverAgreementName : ""}
+        />
+        <input
+          type="hidden"
+          name="waiver_signed_date"
+          value={
+            waiverAgreed && waiverSignatureDate
+              ? format(waiverSignatureDate, "MM/dd/yyyy")
+              : ""
+          }
+        />
+
+        {waiverAgreed ? (
+          <div className="rounded-lg border border-brand-green/30 bg-brand-green/5 p-4">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="h-5 w-5 text-brand-green" />
+              <span className="text-sm font-medium text-brand-green">
+                Waiver signed and agreed
+              </span>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Signed by: {waiverAgreementName}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Date:{" "}
+              {waiverSignatureDate
+                ? format(waiverSignatureDate, "MM/dd/yyyy")
+                : ""}
+            </p>
+            <button
+              type="button"
+              onClick={() => setWaiverOpen(true)}
+              className="mt-2 text-xs text-brand-red underline"
+            >
+              Review & update
+            </button>
+          </div>
+        ) : (
+          <div className="rounded-lg border border-brand-gold/30 bg-brand-gold/5 p-4 text-center">
+            <p className="mb-3 text-sm text-muted-foreground">
+              You must read and sign the Waiver and Release of Liability before
+              submitting your application.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              className="border-brand-red text-brand-red hover:bg-brand-red/5"
+              onClick={() => setWaiverOpen(true)}
+            >
+              Read &amp; Sign Waiver
+            </Button>
+            {(serverErrors.waiver_agreement_name ||
+              serverErrors.waiver_signed_date) && (
+              <p className="mt-2 text-xs text-destructive">
+                Please read and sign the waiver before submitting.
+              </p>
+            )}
+          </div>
+        )}
+
+        <Dialog open={waiverOpen} onOpenChange={setWaiverOpen}>
+          <DialogContent className="max-h-[90vh] overflow-y-auto bg-white sm:max-w-2xl">
+            <DialogHeader>
+              <DialogTitle className="text-xl text-brand-red">
+                {PERFORMER_WAIVER_TITLE}
+              </DialogTitle>
+            </DialogHeader>
+
+            <div className="space-y-3 text-sm">
+              {PERFORMER_WAIVER_INTRO.map((line, i) => (
+                <p key={i} className="text-muted-foreground">
+                  {line}
+                </p>
+              ))}
+
+              <ul className="list-disc space-y-2 pl-5">
+                {PERFORMER_WAIVER_PARAGRAPHS.map((para, i) => (
+                  <li key={i} className="text-muted-foreground">
+                    {para}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="rounded-lg border border-brand-red/20 bg-brand-red/5 p-4">
+                <p className="font-semibold text-brand-ink">
+                  {PERFORMER_WAIVER_CERTIFICATION}
+                </p>
+              </div>
+
+              <p className="text-xs text-muted-foreground">
+                {PERFORMER_WAIVER_MINOR_NOTICE}
+              </p>
+
+              {/* Signature fields */}
+              <div className="space-y-4 border-t pt-4">
+                <div className="space-y-1.5">
+                  <Label>
+                    Please type your name to sign{" "}
+                    <span className="text-destructive">*</span>
+                  </Label>
+                  <Input
+                    value={waiverAgreementName}
+                    onChange={(e) => setWaiverAgreementName(e.target.value)}
+                    placeholder="Type your full name (parent/guardian if under 18)"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label>
+                    Signature Date <span className="text-destructive">*</span>
+                  </Label>
+                  <Popover>
+                    <PopoverTrigger
+                      className={`flex h-9 w-full items-center justify-start rounded-md border border-input bg-background px-3 py-1 text-sm shadow-xs ${
+                        !waiverSignatureDate ? "text-muted-foreground" : ""
+                      }`}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {waiverSignatureDate
+                        ? format(waiverSignatureDate, "MM/dd/yyyy")
+                        : "Select date"}
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto bg-white p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={waiverSignatureDate}
+                        onSelect={setWaiverSignatureDate}
+                      />
+                    </PopoverContent>
+                  </Popover>
+                </div>
+
+                {waiverError && (
+                  <p className="text-xs text-destructive">{waiverError}</p>
+                )}
+
+                <Button
+                  type="button"
+                  onClick={handleWaiverAgree}
+                  className="w-full bg-brand-red text-white hover:bg-brand-red/90"
+                >
+                  I Agree — Sign Waiver
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </fieldset>
+
       <div className="rounded-lg border border-brand-gold/30 bg-brand-gold/5 p-4 text-sm text-muted-foreground">
         Submitting an application does not guarantee a performance slot. Our team
         will review your application and contact you by email.
@@ -464,11 +672,17 @@ export function PerformanceForm() {
 
       <Button
         type="submit"
-        disabled={isPending}
-        className="w-full bg-brand-red text-white hover:bg-brand-red/90"
+        disabled={isPending || !waiverAgreed}
+        className="w-full bg-brand-red text-white hover:bg-brand-red/90 disabled:opacity-50"
       >
         {isPending ? "Submitting…" : "Submit Application"}
       </Button>
+      {!waiverAgreed && (
+        <p className="text-center text-xs text-muted-foreground">
+          Please read and sign the Waiver and Release of Liability above before
+          submitting.
+        </p>
+      )}
     </form>
   );
 }

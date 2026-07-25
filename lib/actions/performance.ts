@@ -56,6 +56,8 @@ export async function submitPerformanceApplication(
     video_links: formData.get("video_links"),
     disclosure_agreed:
       formData.getAll("disclosure").length === DISCLOSURE_ITEMS.length,
+    waiver_agreement_name: formData.get("waiver_agreement_name"),
+    waiver_signed_date: formData.get("waiver_signed_date"),
   };
 
   const result = performanceApplicationSchema.safeParse(raw);

@@ -105,6 +105,14 @@ export function AdminPerformanceEditForm({ perf }: { perf: any }) {
           Group leader acknowledged all disclosures
         </label>
       </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Waiver Signed By">
+          <Input name="waiver_agreement_name" defaultValue={perf.waiver_agreement_name ?? ""} />
+        </Field>
+        <Field label="Waiver Signed Date">
+          <Input name="waiver_signed_date" defaultValue={perf.waiver_signed_date ?? ""} />
+        </Field>
+      </div>
 
       <Button
         type="submit"

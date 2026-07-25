@@ -48,6 +48,8 @@ export default async function AdminPerformanceDetailPage({
       label: "Disclosures Agreed",
       value: perf.disclosure_agreed ? "Yes" : "No",
     },
+    { label: "Waiver Signed By", value: perf.waiver_agreement_name },
+    { label: "Waiver Signed Date", value: perf.waiver_signed_date },
     { label: "Submitted", value: new Date(perf.created_at).toLocaleString() },
   ];
 

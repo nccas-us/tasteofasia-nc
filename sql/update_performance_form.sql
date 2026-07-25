@@ -15,7 +15,9 @@ alter table public.performance_applications
   add column if not exists preferred_time_first text,
   add column if not exists preferred_time_second text,
   add column if not exists video_pending boolean not null default false,
-  add column if not exists disclosure_agreed boolean not null default false;
+  add column if not exists disclosure_agreed boolean not null default false,
+  add column if not exists waiver_agreement_name text,
+  add column if not exists waiver_signed_date text;
 
 -- Columns no longer collected by the form. Their data (if any) is test data.
 alter table public.performance_applications

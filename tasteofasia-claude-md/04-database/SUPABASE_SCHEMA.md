@@ -53,6 +53,8 @@ create table public.performance_applications (
   video_links text,
   video_pending boolean not null default false,  -- true = will submit video later
   disclosure_agreed boolean not null default false,
+  waiver_agreement_name text,              -- electronic signature: typed name
+  waiver_signed_date text,                 -- electronic signature: date
   status text not null default 'new',
   admin_notes text,
   created_at timestamptz not null default now(),

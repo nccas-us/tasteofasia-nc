@@ -24,6 +24,7 @@ Aligned with the Taste of Asia 2026 Performance Registration Google Form.
 - Preferred performance time — 1st & 2nd choice from four slots (`preferred_time_first`, `preferred_time_second`)
 - Performance website / video link — choose **A)** provide a link (`video_links`) or **B)** submit the video later (`video_pending` = true)
 - Group leader disclosure — all three acknowledgements required (`disclosure_agreed`)
+- Waiver and Release of Liability — read the full performer waiver in a pop-up and sign electronically (`waiver_agreement_name` = typed name, `waiver_signed_date` = date). Signature required before submit.
 
 Time slots: 11:30am–1:30pm, 1:30pm–3:00pm, 3:00pm–4:30pm, 4:30pm–5:30pm.
 

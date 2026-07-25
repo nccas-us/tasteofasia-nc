@@ -74,6 +74,12 @@ export const performanceApplicationSchema = z
     disclosure_agreed: z.literal(true, {
       error: "You must acknowledge all disclosures to submit",
     }),
+    waiver_agreement_name: z
+      .string()
+      .min(1, "Please read and sign the Waiver and Release of Liability"),
+    waiver_signed_date: z
+      .string()
+      .min(1, "Please read and sign the Waiver and Release of Liability"),
   })
   .refine(
     (d) => d.video_option !== "provide" || (d.video_links?.trim().length ?? 0) > 0,
