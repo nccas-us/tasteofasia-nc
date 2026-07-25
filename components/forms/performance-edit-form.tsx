@@ -593,7 +593,7 @@ export function PerformanceEditForm({ application }: { application: any }) {
               <div className="rounded-lg border border-brand-red/20 bg-brand-red/5 p-4">
                 <p className="font-semibold text-brand-ink">
                   {groupName.trim() && (
-                    <>On behalf of “{groupName.trim()}”, </>
+                    <>ON BEHALF OF “{groupName.trim()}”, </>
                   )}
                   {PERFORMER_WAIVER_CERTIFICATION}
                 </p>
