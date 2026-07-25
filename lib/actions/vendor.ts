@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { getVendorSession } from "@/lib/auth/vendor-session";
 import { vendorApplicationSchema } from "@/lib/validators/vendor";
+import { sendApplicationConfirmation } from "@/lib/email/send-confirmation";
 
 export type VendorFormState = {
   success: boolean;
@@ -86,6 +87,33 @@ export async function submitVendorApplication(
       values,
     };
   }
+
+  const d = result.data;
+  await sendApplicationConfirmation({
+    to: d.email,
+    applicationType: "Vendor Application",
+    applicantName: d.first_last_name || d.main_contact,
+    fields: [
+      { label: "Business / Non-profit Name", value: d.business_name },
+      { label: "First & Last Name", value: d.first_last_name },
+      { label: "Email", value: d.email },
+      { label: "Phone", value: d.phone },
+      { label: "Main Contact", value: d.main_contact },
+      { label: "Asian Country", value: d.asian_country },
+      { label: "Non-Profit", value: d.is_nonprofit },
+      { label: "Items Selling", value: d.items_selling },
+      { label: "Booth Type", value: d.booth_type },
+      { label: "Service Window", value: d.service_window },
+      { label: "Truck Dimensions", value: d.truck_dimensions },
+      { label: "Tables", value: d.tables },
+      { label: "Electrical Outlets", value: d.electrical_outlets },
+      { label: "Chairs", value: d.chairs },
+      { label: "Tents", value: d.tents },
+      { label: "Total Balance", value: d.total_balance },
+      { label: "Agreement Signed By", value: d.agreement_name },
+      { label: "Signature Date", value: d.signature },
+    ],
+  });
 
   return {
     success: true,

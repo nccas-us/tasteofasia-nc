@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { getVendorSession } from "@/lib/auth/vendor-session";
+import { sendApplicationConfirmation } from "@/lib/email/send-confirmation";
 import {
   performanceApplicationSchema,
   DISCLOSURE_ITEMS,
@@ -117,11 +118,13 @@ export async function submitPerformanceApplication(
     };
   }
 
+  const record = buildRecord(result.data);
+
   try {
     const supabase = await createClient();
     const { error } = await supabase
       .from("performance_applications")
-      .insert(buildRecord(result.data));
+      .insert(record);
 
     if (error) {
       return {
@@ -138,6 +141,35 @@ export async function submitPerformanceApplication(
       values,
     };
   }
+
+  await sendApplicationConfirmation({
+    to: record.email,
+    applicationType: "Performance Application",
+    applicantName: record.contact_name,
+    fields: [
+      { label: "Performance Team", value: record.group_name },
+      { label: "Team Introduction", value: record.group_bio },
+      { label: "Contact Name", value: record.contact_name },
+      { label: "Email", value: record.email },
+      { label: "Phone", value: record.phone },
+      { label: "Classification", value: record.performance_type },
+      { label: "Performance Title", value: record.performance_title },
+      { label: "Performance Description", value: record.performance_description },
+      { label: "Duration", value: record.duration },
+      { label: "Number of Performers", value: record.performer_count },
+      { label: "Performed Before", value: record.performed_before },
+      { label: "Age Range / Under 18", value: record.age_range },
+      { label: "Equipment Needed", value: record.equipment_needs },
+      { label: "Preferred Time (1st)", value: record.preferred_time_first },
+      { label: "Preferred Time (2nd)", value: record.preferred_time_second },
+      {
+        label: "Video Link",
+        value: record.video_pending ? "Will submit later" : record.video_links,
+      },
+      { label: "Waiver Signed By", value: record.waiver_agreement_name },
+      { label: "Waiver Signed Date", value: record.waiver_signed_date },
+    ],
+  });
 
   return {
     success: true,

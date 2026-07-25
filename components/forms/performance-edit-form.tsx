@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useRef, useState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import {
   PERFORMANCE_CLASSIFICATIONS,
@@ -69,12 +69,13 @@ export function PerformanceEditForm({ application }: { application: any }) {
   // React resets an uncontrolled form after every form action, so on a failed
   // submit we remount the fields via this key to re-apply their defaultValue
   // from `v`. Remounting also avoids the Base UI warning about a defaultValue
-  // changing on an already-mounted input.
-  const prevStateRef = useRef(state);
-  const formKeyRef = useRef(0);
-  if (prevStateRef.current !== state) {
-    prevStateRef.current = state;
-    formKeyRef.current += 1;
+  // changing on an already-mounted input. Bump the key whenever a new server
+  // response arrives (adjusting state during render, per React docs).
+  const [prevState, setPrevState] = useState(state);
+  const [formKey, setFormKey] = useState(0);
+  if (prevState !== state) {
+    setPrevState(state);
+    setFormKey((k) => k + 1);
   }
 
   // String default: prefer a failed-submit value, then the stored record.
@@ -172,7 +173,7 @@ export function PerformanceEditForm({ application }: { application: any }) {
 
   return (
     <form
-      key={formKeyRef.current}
+      key={formKey}
       action={formAction}
       className="mx-auto max-w-2xl space-y-6 rounded-2xl"
     >
