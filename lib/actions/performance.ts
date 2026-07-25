@@ -52,6 +52,7 @@ export async function submitPerformanceApplication(
     equipment_needs: formData.get("equipment_needs"),
     preferred_time_first: formData.get("preferred_time_first"),
     preferred_time_second: formData.get("preferred_time_second"),
+    video_option: formData.get("video_option"),
     video_links: formData.get("video_links"),
     disclosure_agreed:
       formData.getAll("disclosure").length === DISCLOSURE_ITEMS.length,
@@ -77,6 +78,8 @@ export async function submitPerformanceApplication(
   const {
     performance_classification,
     classification_other,
+    video_option,
+    video_links,
     ...rest
   } = result.data;
 
@@ -90,6 +93,9 @@ export async function submitPerformanceApplication(
   const record = {
     ...rest,
     performance_type: classifications.join(", "),
+    // Option B: no link yet — flag it and leave video_links empty.
+    video_pending: video_option === "later",
+    video_links: video_option === "provide" ? video_links?.trim() ?? "" : "",
   };
 
   try {

@@ -51,6 +51,7 @@ create table public.performance_applications (
   preferred_time_second text,
   group_bio text,                          -- performance team introduction
   video_links text,
+  video_pending boolean not null default false,  -- true = will submit video later
   disclosure_agreed boolean not null default false,
   status text not null default 'new',
   admin_notes text,

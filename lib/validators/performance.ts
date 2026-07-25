@@ -67,11 +67,18 @@ export const performanceApplicationSchema = z
     preferred_time_second: z.enum(PERFORMANCE_TIME_SLOTS, {
       error: "Select a second-choice time",
     }),
-    video_links: z.string().min(1, "A website or video link is required"),
+    video_option: z.enum(["provide", "later"], {
+      error: "Please choose a video option",
+    }),
+    video_links: z.string().optional(),
     disclosure_agreed: z.literal(true, {
       error: "You must acknowledge all disclosures to submit",
     }),
   })
+  .refine(
+    (d) => d.video_option !== "provide" || (d.video_links?.trim().length ?? 0) > 0,
+    { path: ["video_links"], error: "Please provide your video link" }
+  )
   .refine(
     (d) => {
       const seconds = durationToSeconds(d.duration);

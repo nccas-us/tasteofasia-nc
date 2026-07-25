@@ -22,7 +22,7 @@ Aligned with the Taste of Asia 2026 Performance Registration Google Form.
 - Age range / number under 18 (`age_range`)
 - Equipment needed on stage (`equipment_needs`)
 - Preferred performance time — 1st & 2nd choice from four slots (`preferred_time_first`, `preferred_time_second`)
-- Performance website / video link (`video_links`)
+- Performance website / video link — choose **A)** provide a link (`video_links`) or **B)** submit the video later (`video_pending` = true)
 - Group leader disclosure — all three acknowledgements required (`disclosure_agreed`)
 
 Time slots: 11:30am–1:30pm, 1:30pm–3:00pm, 3:00pm–4:30pm, 4:30pm–5:30pm.

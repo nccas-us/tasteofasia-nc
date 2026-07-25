@@ -379,16 +379,48 @@ export function PerformanceForm() {
 
         <FormField
           label="Performance Website / Video Link"
-          hint="For audition review. Please ensure the committee has been granted permission to access the links."
-          error={errors.video_links?.message || serverErrors.video_links?.[0]}
+          hint="For audition review of your performance piece."
+          error={serverErrors.video_option?.[0]}
           required
         >
-          <Input
-            {...register("video_links")}
-            name="video_links"
-            defaultValue={strVal("video_links")}
-            placeholder="YouTube, Vimeo, or website URL"
-          />
+          <div className="space-y-3">
+            <label className="flex items-start gap-2.5 text-sm text-brand-ink">
+              <input
+                type="radio"
+                name="video_option"
+                value="provide"
+                defaultChecked={strVal("video_option") === "provide"}
+                className="mt-0.5 size-4 shrink-0 accent-brand-red"
+              />
+              <span>
+                Provide a video link of your performance piece (either on
+                YouTube or Cloud). Please ensure the committee has been granted
+                permission to access the links.
+              </span>
+            </label>
+            <div className="pl-7">
+              <Input
+                name="video_links"
+                defaultValue={strVal("video_links")}
+                placeholder="YouTube, Vimeo, or cloud URL"
+              />
+              {serverErrors.video_links?.[0] && (
+                <p className="mt-1.5 text-xs text-destructive">
+                  {serverErrors.video_links[0]}
+                </p>
+              )}
+            </div>
+            <label className="flex items-start gap-2.5 text-sm text-brand-ink">
+              <input
+                type="radio"
+                name="video_option"
+                value="later"
+                defaultChecked={strVal("video_option") === "later"}
+                className="mt-0.5 size-4 shrink-0 accent-brand-red"
+              />
+              <span>I haven&apos;t recorded the video, will submit it later.</span>
+            </label>
+          </div>
         </FormField>
       </fieldset>
 

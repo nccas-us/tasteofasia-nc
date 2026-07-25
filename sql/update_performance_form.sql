@@ -14,6 +14,7 @@ alter table public.performance_applications
   add column if not exists equipment_needs text,
   add column if not exists preferred_time_first text,
   add column if not exists preferred_time_second text,
+  add column if not exists video_pending boolean not null default false,
   add column if not exists disclosure_agreed boolean not null default false;
 
 -- Columns no longer collected by the form. Their data (if any) is test data.

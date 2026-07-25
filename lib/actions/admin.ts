@@ -122,6 +122,7 @@ export async function adminUpdatePerformance(
   data.performer_count = performerCount
     ? parseInt(performerCount as string, 10)
     : null;
+  data.video_pending = formData.get("video_pending") === "true";
   data.disclosure_agreed = formData.get("disclosure_agreed") === "true";
 
   const supabase = createServiceClient();

@@ -38,7 +38,12 @@ export default async function AdminPerformanceDetailPage({
     { label: "Equipment Needed", value: perf.equipment_needs },
     { label: "Preferred Time (1st)", value: perf.preferred_time_first },
     { label: "Preferred Time (2nd)", value: perf.preferred_time_second },
-    { label: "Website / Video Link", value: perf.video_links },
+    {
+      label: "Website / Video Link",
+      value: perf.video_pending
+        ? "Will submit video later"
+        : perf.video_links,
+    },
     {
       label: "Disclosures Agreed",
       value: perf.disclosure_agreed ? "Yes" : "No",

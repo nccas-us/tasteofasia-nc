@@ -81,6 +81,18 @@ export function AdminPerformanceEditForm({ perf }: { perf: any }) {
       <Field label="Website / Video Link">
         <Textarea name="video_links" defaultValue={perf.video_links ?? ""} rows={2} />
       </Field>
+      <Field label="Video Pending">
+        <label className="flex items-center gap-2.5 text-sm text-brand-ink">
+          <input
+            type="checkbox"
+            name="video_pending"
+            value="true"
+            defaultChecked={!!perf.video_pending}
+            className="size-4 accent-brand-red"
+          />
+          Applicant will submit video later
+        </label>
+      </Field>
       <Field label="Disclosures Agreed">
         <label className="flex items-center gap-2.5 text-sm text-brand-ink">
           <input
