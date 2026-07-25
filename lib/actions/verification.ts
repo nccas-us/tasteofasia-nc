@@ -35,13 +35,20 @@ export async function sendVerificationCode(
 
   const supabase = createServiceClient();
 
-  const { data: apps } = await supabase
-    .from("vendor_applications")
-    .select("id")
-    .eq("email", email)
-    .limit(1);
+  const [vendorRes, performanceRes] = await Promise.all([
+    supabase.from("vendor_applications").select("id").eq("email", email).limit(1),
+    supabase
+      .from("performance_applications")
+      .select("id")
+      .eq("email", email)
+      .limit(1),
+  ]);
 
-  if (!apps || apps.length === 0) {
+  const hasApplication =
+    (vendorRes.data?.length ?? 0) > 0 ||
+    (performanceRes.data?.length ?? 0) > 0;
+
+  if (!hasApplication) {
     return {
       success: false,
       message: "No applications found for this email address.",

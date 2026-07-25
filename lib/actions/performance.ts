@@ -1,6 +1,8 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { createServiceClient } from "@/lib/supabase/service";
+import { getVendorSession } from "@/lib/auth/vendor-session";
 import {
   performanceApplicationSchema,
   DISCLOSURE_ITEMS,
@@ -29,13 +31,8 @@ function extractValues(formData: FormData): Record<string, string | string[]> {
   return v;
 }
 
-export async function submitPerformanceApplication(
-  _prev: PerformanceFormState,
-  formData: FormData
-): Promise<PerformanceFormState> {
-  const values = extractValues(formData);
-
-  const raw = {
+function parsePerformanceRaw(formData: FormData) {
+  return {
     group_name: formData.get("group_name"),
     group_bio: formData.get("group_bio"),
     contact_name: formData.get("contact_name"),
@@ -59,31 +56,31 @@ export async function submitPerformanceApplication(
     waiver_agreement_name: formData.get("waiver_agreement_name"),
     waiver_signed_date: formData.get("waiver_signed_date"),
   };
+}
 
-  const result = performanceApplicationSchema.safeParse(raw);
-
-  if (!result.success) {
-    const fieldErrors: Record<string, string[]> = {};
-    for (const issue of result.error.issues) {
-      const key = issue.path.join(".");
-      if (!fieldErrors[key]) fieldErrors[key] = [];
-      fieldErrors[key].push(issue.message);
-    }
-    return {
-      success: false,
-      message: "Please fix the errors below.",
-      errors: fieldErrors,
-      values,
-    };
+function fieldErrorsFrom(
+  issues: readonly { path: PropertyKey[]; message: string }[]
+): Record<string, string[]> {
+  const fieldErrors: Record<string, string[]> = {};
+  for (const issue of issues) {
+    const key = issue.path.map(String).join(".");
+    if (!fieldErrors[key]) fieldErrors[key] = [];
+    fieldErrors[key].push(issue.message);
   }
+  return fieldErrors;
+}
 
+// Maps validated form data onto the performance_applications column shape.
+function buildRecord(
+  data: ReturnType<typeof performanceApplicationSchema.parse>
+) {
   const {
     performance_classification,
     classification_other,
     video_option,
     video_links,
     ...rest
-  } = result.data;
+  } = data;
 
   // Combine the checked classifications (plus any "Other" text) into the
   // single performance_type column.
@@ -92,19 +89,39 @@ export async function submitPerformanceApplication(
     classifications.push(classification_other.trim());
   }
 
-  const record = {
+  return {
     ...rest,
     performance_type: classifications.join(", "),
     // Option B: no link yet — flag it and leave video_links empty.
     video_pending: video_option === "later",
     video_links: video_option === "provide" ? video_links?.trim() ?? "" : "",
   };
+}
+
+export async function submitPerformanceApplication(
+  _prev: PerformanceFormState,
+  formData: FormData
+): Promise<PerformanceFormState> {
+  const values = extractValues(formData);
+
+  const result = performanceApplicationSchema.safeParse(
+    parsePerformanceRaw(formData)
+  );
+
+  if (!result.success) {
+    return {
+      success: false,
+      message: "Please fix the errors below.",
+      errors: fieldErrorsFrom(result.error.issues),
+      values,
+    };
+  }
 
   try {
     const supabase = await createClient();
     const { error } = await supabase
       .from("performance_applications")
-      .insert(record);
+      .insert(buildRecord(result.data));
 
     if (error) {
       return {
@@ -126,5 +143,82 @@ export async function submitPerformanceApplication(
     success: true,
     message:
       "Your application has been submitted! We will review it and follow up by email.",
+  };
+}
+
+export async function updatePerformanceApplication(
+  _prev: PerformanceFormState,
+  formData: FormData
+): Promise<PerformanceFormState> {
+  const values = extractValues(formData);
+  const applicationId = formData.get("application_id") as string;
+
+  if (!applicationId) {
+    return { success: false, message: "Application ID is missing.", values };
+  }
+
+  const session = await getVendorSession();
+  if (!session) {
+    return {
+      success: false,
+      message: "Please verify your email first.",
+      values,
+    };
+  }
+
+  const result = performanceApplicationSchema.safeParse(
+    parsePerformanceRaw(formData)
+  );
+
+  if (!result.success) {
+    return {
+      success: false,
+      message: "Please fix the errors below.",
+      errors: fieldErrorsFrom(result.error.issues),
+      values,
+    };
+  }
+
+  try {
+    const supabase = createServiceClient();
+
+    const { data: existing } = await supabase
+      .from("performance_applications")
+      .select("email")
+      .eq("id", applicationId)
+      .single();
+
+    if (!existing || existing.email !== session.email) {
+      return {
+        success: false,
+        message: "You do not have permission to edit this application.",
+        values,
+      };
+    }
+
+    const { error } = await supabase
+      .from("performance_applications")
+      .update(buildRecord(result.data))
+      .eq("id", applicationId);
+
+    if (error) {
+      return {
+        success: false,
+        message: "Something went wrong. Please try again later.",
+        values,
+      };
+    }
+  } catch {
+    return {
+      success: false,
+      message:
+        "The system is not available right now. Please try again later.",
+      values,
+    };
+  }
+
+  return {
+    success: true,
+    message: "Your application has been updated successfully!",
   };
 }
