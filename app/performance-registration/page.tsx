@@ -31,7 +31,7 @@ export default function PerformanceRegistrationPage() {
           <span className="font-semibold text-brand-ink">
             Application Deadline:
           </span>{" "}
-          8/30/2026
+          9/7/2026
         </p>
         <p className="pt-2 text-muted-foreground">
           Due to venue setup and scheduling limitations, there will be no
