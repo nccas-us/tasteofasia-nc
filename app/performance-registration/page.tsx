@@ -18,30 +18,36 @@ export default function PerformanceRegistrationPage() {
         the beauty and diversity of Asian heritage.
       </p>
 
-      <div className="glass mx-auto mt-6 max-w-2xl space-y-2 rounded-2xl p-6 text-sm">
-        <p>
-          <span className="font-semibold text-brand-ink">Date:</span>{" "}
-          10/3/2026 · 11:00am–5:30pm
-        </p>
-        <p>
-          <span className="font-semibold text-brand-ink">Location:</span>{" "}
-          Moore Square, Downtown Raleigh
-        </p>
-        <p>
-          <span className="font-semibold text-brand-ink">
-            Application Deadline:
-          </span>{" "}
-          9/7/2026
-        </p>
-        <p className="pt-2 text-muted-foreground">
-          Due to venue setup and scheduling limitations, there will be no
-          on-site rehearsal before the performance. To help groups prepare in
-          advance, the stage dimensions are{" "}
-          <span className="font-semibold text-brand-ink">
-            29.5 ft wide × 23 ft deep
-          </span>
-          . Please plan your routines accordingly.
-        </p>
+      <div className="mx-auto mt-6 max-w-2xl space-y-4 text-sm text-brand-ink">
+        <div className="glass rounded-2xl border-brand-gold/30 p-5 text-center space-y-1">
+          <p className="text-lg font-bold text-brand-red">
+            Taste of Asia NC 2026
+          </p>
+          <p>
+            <strong>Date:</strong> Oct 3, 2026 | 11:00 AM – 5:30 PM
+          </p>
+          <p>
+            <strong>Location:</strong> Moore Square, Downtown Raleigh
+          </p>
+        </div>
+
+        <div className="glass rounded-2xl border-brand-red/30 p-5 text-center">
+          <p className="font-semibold text-brand-red">
+            Application Deadline: 9/7/2026
+          </p>
+        </div>
+
+        <div className="glass rounded-2xl p-5 space-y-2">
+          <p className="font-semibold text-brand-red">
+            Important Note: Due to venue setup and scheduling limitations, there
+            will be no on-site rehearsal before the performance.
+          </p>
+          <p>
+            To help groups prepare in advance, the stage dimensions are{" "}
+            <strong>29.5 ft wide × 23 ft deep</strong>. Please plan your
+            routines accordingly.
+          </p>
+        </div>
       </div>
 
       <div className="mt-10">
