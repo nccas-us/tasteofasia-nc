@@ -40,10 +40,11 @@ export function AdminVendorEditForm({ vendor }: { vendor: any }) {
         numChairs,
         numOutlets,
         numTents,
-        parseDiscountAdjustment(discount)
+        parseDiscountAdjustment(discount),
+        vendor.created_at
       )
     );
-  }, [selectedBooth, numTables, numChairs, numOutlets, numTents, discount]);
+  }, [selectedBooth, numTables, numChairs, numOutlets, numTents, discount, vendor.created_at]);
 
   useEffect(() => { recalc(); }, [recalc]);
 

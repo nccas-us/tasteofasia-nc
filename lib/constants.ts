@@ -55,7 +55,10 @@ export const APPLICATION_STATUSES = [
   "waitlist",
 ] as const;
 
-const EARLY_BIRD_DEADLINE = new Date("2026-07-31T23:59:59");
+// Applications submitted on or before this moment keep early-bird pricing for
+// the life of the application, including on later edits. Pinned to Eastern
+// time so the cutoff is the same wherever the code runs (Vercel runs in UTC).
+const EARLY_BIRD_DEADLINE = new Date("2026-08-01T23:59:59-04:00");
 
 const BOOTH_PRICING: Record<string, { earlyBird: number; standard: number }> = {
   "Food Vendor Booth (10' x 10') - Early Bird: $249 | Standard: $349": { earlyBird: 249, standard: 349 },
@@ -87,6 +90,18 @@ export function formatCurrency(amount: number): string {
   return `${amount < 0 ? "-" : ""}$${body}`;
 }
 
+/**
+ * Whether early-bird pricing applies to an application submitted at the given
+ * time. Falls back to "now" for applications that have not been submitted yet.
+ */
+export function isEarlyBirdSubmission(
+  submittedAt?: string | Date | null,
+): boolean {
+  const submitted = submittedAt ? new Date(submittedAt) : new Date();
+  const at = Number.isNaN(submitted.getTime()) ? new Date() : submitted;
+  return at <= EARLY_BIRD_DEADLINE;
+}
+
 export function calculateTotalBalance(
   boothType: string,
   tables: number,
@@ -94,8 +109,9 @@ export function calculateTotalBalance(
   electricalOutlets: number,
   tents: number,
   discountAdjustment: number = 0,
+  submittedAt?: string | Date | null,
 ): string {
-  const isEarlyBird = new Date() <= EARLY_BIRD_DEADLINE;
+  const isEarlyBird = isEarlyBirdSubmission(submittedAt);
   const booth = BOOTH_PRICING[boothType];
   if (!booth) return "";
   const boothFee = isEarlyBird ? booth.earlyBird : booth.standard;

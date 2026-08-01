@@ -92,20 +92,29 @@ export async function adminUpdateVendor(
     data[key] = val ? parseInt(val as string, 10) : 0;
   }
 
+  const supabase = createServiceClient();
+  const { data: existing } = await supabase
+    .from("vendor_applications")
+    .select("created_at")
+    .eq("id", id)
+    .single();
+
   const discount = parseDiscountAdjustment(formData.get("discount_adjustment"));
   data.discount_adjustment = discount;
-  // Recompute server-side so the stored balance always matches the adjustment.
+  // Recompute server-side so the stored balance always matches the adjustment,
+  // priced from the original submission date so an edit never revokes an
+  // early-bird rate.
   const recalculated = calculateTotalBalance(
     String(data.booth_type ?? ""),
     data.tables as number,
     data.chairs as number,
     data.electrical_outlets as number,
     data.tents as number,
-    discount
+    discount,
+    existing?.created_at
   );
   if (recalculated) data.total_balance = recalculated;
 
-  const supabase = createServiceClient();
   const { error } = await supabase
     .from("vendor_applications")
     .update(data)

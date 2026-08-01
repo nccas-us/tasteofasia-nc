@@ -189,7 +189,7 @@ export async function updateVendorApplication(
 
     const { data: existing } = await supabase
       .from("vendor_applications")
-      .select("email, discount_adjustment")
+      .select("email, discount_adjustment, created_at")
       .eq("id", applicationId)
       .single();
 
@@ -202,7 +202,9 @@ export async function updateVendorApplication(
     }
 
     // The discount is admin-only, so recompute the balance from the stored
-    // value rather than trusting the total the browser submitted.
+    // value rather than trusting the total the browser submitted. Pricing is
+    // pinned to the original submission date, so editing never costs a vendor
+    // their early-bird rate.
     const d = result.data;
     const recalculated = calculateTotalBalance(
       d.booth_type,
@@ -210,7 +212,8 @@ export async function updateVendorApplication(
       d.chairs,
       d.electrical_outlets,
       d.tents,
-      parseDiscountAdjustment(existing.discount_adjustment)
+      parseDiscountAdjustment(existing.discount_adjustment),
+      existing.created_at
     );
 
     const { error } = await supabase

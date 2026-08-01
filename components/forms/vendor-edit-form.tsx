@@ -102,9 +102,17 @@ export function VendorEditForm({ application }: { application: any }) {
 
   const recalc = useCallback(() => {
     setTotalBalance(
-      calculateTotalBalance(selectedBooth, numTables, numChairs, numOutlets, numTents, discount)
+      calculateTotalBalance(
+        selectedBooth,
+        numTables,
+        numChairs,
+        numOutlets,
+        numTents,
+        discount,
+        a.created_at
+      )
     );
-  }, [selectedBooth, numTables, numChairs, numOutlets, numTents, discount]);
+  }, [selectedBooth, numTables, numChairs, numOutlets, numTents, discount, a.created_at]);
 
   useEffect(() => { recalc(); }, [recalc]);
 
