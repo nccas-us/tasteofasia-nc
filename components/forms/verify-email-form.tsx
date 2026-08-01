@@ -47,7 +47,7 @@ export function VerifyEmailForm() {
 
         <div className="space-y-1.5">
           <Label>
-            Verification Code <span className="text-destructive">*</span>
+            <span className="text-destructive">*</span> Verification Code
           </Label>
           <Input
             name="code"
@@ -88,7 +88,7 @@ export function VerifyEmailForm() {
 
       <div className="space-y-1.5">
         <Label>
-          Email Address <span className="text-destructive">*</span>
+          <span className="text-destructive">*</span> Email Address
         </Label>
         <Input
           name="email"

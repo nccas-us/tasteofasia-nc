@@ -165,8 +165,8 @@ function FormField({
   return (
     <div className={error ? "space-y-1.5 field-error" : "space-y-1.5"}>
       <Label>
+        {required && <span className="mr-0.5 text-destructive">*</span>}
         {label}
-        {required && <span className="ml-0.5 text-destructive">*</span>}
       </Label>
       {children}
       {error && <p className="text-xs text-destructive">{error}</p>}

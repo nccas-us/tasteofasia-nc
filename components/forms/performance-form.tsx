@@ -639,8 +639,8 @@ export function PerformanceForm() {
               <div className="space-y-4 border-t pt-4">
                 <div className="space-y-1.5">
                   <Label>
-                    Please type your name to sign{" "}
-                    <span className="text-destructive">*</span>
+                    <span className="text-destructive">*</span>{" "}
+                    Please type your name to sign
                   </Label>
                   <Input
                     value={waiverAgreementName}
@@ -651,7 +651,7 @@ export function PerformanceForm() {
 
                 <div className="space-y-1.5">
                   <Label>
-                    Signature Date <span className="text-destructive">*</span>
+                    <span className="text-destructive">*</span> Signature Date
                   </Label>
                   <Popover>
                     <PopoverTrigger
@@ -729,8 +729,8 @@ function FormField({
   return (
     <div className={error ? "space-y-1.5 field-error" : "space-y-1.5"}>
       <Label>
+        {required && <span className="mr-0.5 text-destructive">*</span>}
         {label}
-        {required && <span className="ml-0.5 text-destructive">*</span>}
       </Label>
       {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
       {children}
