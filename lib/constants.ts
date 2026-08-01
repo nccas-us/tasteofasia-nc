@@ -73,12 +73,27 @@ const EQUIPMENT_PRICING = {
   tents: 80,
 } as const;
 
+/** Parses a discount adjustment from form/DB input. Accepts "$25", "-10.50", 25. */
+export function parseDiscountAdjustment(value: unknown): number {
+  if (typeof value === "number") return Number.isFinite(value) ? value : 0;
+  const parsed = parseFloat(String(value ?? "").replace(/[$,\s]/g, ""));
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+/** Formats an amount as currency, keeping whole dollars free of trailing zeros. */
+export function formatCurrency(amount: number): string {
+  const abs = Math.abs(amount);
+  const body = Number.isInteger(abs) ? String(abs) : abs.toFixed(2);
+  return `${amount < 0 ? "-" : ""}$${body}`;
+}
+
 export function calculateTotalBalance(
   boothType: string,
   tables: number,
   chairs: number,
   electricalOutlets: number,
   tents: number,
+  discountAdjustment: number = 0,
 ): string {
   const isEarlyBird = new Date() <= EARLY_BIRD_DEADLINE;
   const booth = BOOTH_PRICING[boothType];
@@ -90,5 +105,6 @@ export function calculateTotalBalance(
     chairs * EQUIPMENT_PRICING.chairs +
     electricalOutlets * EQUIPMENT_PRICING.electrical_outlets +
     tents * EQUIPMENT_PRICING.tents;
-  return `$${total}`;
+  // A positive adjustment is a discount; a negative one is a surcharge.
+  return formatCurrency(total - discountAdjustment);
 }

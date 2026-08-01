@@ -5,6 +5,10 @@ import { createServiceClient } from "@/lib/supabase/service";
 import { getVendorSession } from "@/lib/auth/vendor-session";
 import { vendorApplicationSchema } from "@/lib/validators/vendor";
 import { sendApplicationConfirmation } from "@/lib/email/send-confirmation";
+import {
+  calculateTotalBalance,
+  parseDiscountAdjustment,
+} from "@/lib/constants";
 
 export type VendorFormState = {
   success: boolean;
@@ -185,7 +189,7 @@ export async function updateVendorApplication(
 
     const { data: existing } = await supabase
       .from("vendor_applications")
-      .select("email")
+      .select("email, discount_adjustment")
       .eq("id", applicationId)
       .single();
 
@@ -197,9 +201,23 @@ export async function updateVendorApplication(
       };
     }
 
+    // The discount is admin-only, so recompute the balance from the stored
+    // value rather than trusting the total the browser submitted.
+    const d = result.data;
+    const recalculated = calculateTotalBalance(
+      d.booth_type,
+      d.tables,
+      d.chairs,
+      d.electrical_outlets,
+      d.tents,
+      parseDiscountAdjustment(existing.discount_adjustment)
+    );
+
     const { error } = await supabase
       .from("vendor_applications")
-      .update(result.data)
+      .update(
+        recalculated ? { ...d, total_balance: recalculated } : d
+      )
       .eq("id", applicationId);
 
     if (error) {

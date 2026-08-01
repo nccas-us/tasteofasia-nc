@@ -28,6 +28,8 @@ export async function GET() {
     "Electrical Outlets": v.electrical_outlets ?? 0,
     Chairs: v.chairs ?? 0,
     Tents: v.tents ?? 0,
+    "Discount Adjustment": Number(v.discount_adjustment ?? 0),
+    "Adjustment Reason": v.adjustment_reason ?? "",
     "Total Balance": v.total_balance ?? "",
     Paid: v.paid ?? "No",
     Status: v.status ?? "",

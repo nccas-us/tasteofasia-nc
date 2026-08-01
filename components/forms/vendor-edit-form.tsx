@@ -13,7 +13,11 @@ import {
   updateVendorApplication,
   type VendorFormState,
 } from "@/lib/actions/vendor";
-import { calculateTotalBalance } from "@/lib/constants";
+import {
+  calculateTotalBalance,
+  formatCurrency,
+  parseDiscountAdjustment,
+} from "@/lib/constants";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -93,9 +97,14 @@ export function VendorEditForm({ application }: { application: any }) {
   const [numTents, setNumTents] = useState(Number(val("tents")) || 0);
   const [totalBalance, setTotalBalance] = useState(val("total_balance"));
 
+  // Set by admins only; vendors see it read-only but it still affects the total.
+  const discount = parseDiscountAdjustment(a.discount_adjustment);
+
   const recalc = useCallback(() => {
-    setTotalBalance(calculateTotalBalance(selectedBooth, numTables, numChairs, numOutlets, numTents));
-  }, [selectedBooth, numTables, numChairs, numOutlets, numTents]);
+    setTotalBalance(
+      calculateTotalBalance(selectedBooth, numTables, numChairs, numOutlets, numTents, discount)
+    );
+  }, [selectedBooth, numTables, numChairs, numOutlets, numTents, discount]);
 
   useEffect(() => { recalc(); }, [recalc]);
 
@@ -455,6 +464,20 @@ export function VendorEditForm({ application }: { application: any }) {
         <legend className="text-lg font-semibold text-brand-ink">
           Payment Information
         </legend>
+        <FormField label="Discount Adjustment">
+          <input
+            value={formatCurrency(discount)}
+            readOnly
+            className="flex h-8 w-full rounded-lg border border-input bg-muted px-2.5 py-1 text-sm outline-none"
+          />
+        </FormField>
+        <FormField label="Adjustment Reason">
+          <input
+            value={a.adjustment_reason || "—"}
+            readOnly
+            className="flex h-8 w-full rounded-lg border border-input bg-muted px-2.5 py-1 text-sm outline-none"
+          />
+        </FormField>
         <input type="hidden" name="total_balance" value={totalBalance} />
         <FormField label="Total Balance">
           <input

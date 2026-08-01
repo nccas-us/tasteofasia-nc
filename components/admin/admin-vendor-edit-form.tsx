@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { calculateTotalBalance } from "@/lib/constants";
+import { calculateTotalBalance, parseDiscountAdjustment } from "@/lib/constants";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function AdminVendorEditForm({ vendor }: { vendor: any }) {
@@ -27,11 +27,23 @@ export function AdminVendorEditForm({ vendor }: { vendor: any }) {
   const [numChairs, setNumChairs] = useState(Number(vendor.chairs) || 0);
   const [numOutlets, setNumOutlets] = useState(Number(vendor.electrical_outlets) || 0);
   const [numTents, setNumTents] = useState(Number(vendor.tents) || 0);
+  const [discount, setDiscount] = useState(
+    vendor.discount_adjustment != null ? String(vendor.discount_adjustment) : "0"
+  );
   const [totalBalance, setTotalBalance] = useState(vendor.total_balance || "");
 
   const recalc = useCallback(() => {
-    setTotalBalance(calculateTotalBalance(selectedBooth, numTables, numChairs, numOutlets, numTents));
-  }, [selectedBooth, numTables, numChairs, numOutlets, numTents]);
+    setTotalBalance(
+      calculateTotalBalance(
+        selectedBooth,
+        numTables,
+        numChairs,
+        numOutlets,
+        numTents,
+        parseDiscountAdjustment(discount)
+      )
+    );
+  }, [selectedBooth, numTables, numChairs, numOutlets, numTents, discount]);
 
   useEffect(() => { recalc(); }, [recalc]);
 
@@ -158,6 +170,25 @@ export function AdminVendorEditForm({ vendor }: { vendor: any }) {
         <legend className="text-lg font-semibold text-brand-ink">
           Payment Information
         </legend>
+        <Field label="Discount Adjustment">
+          <Input
+            name="discount_adjustment"
+            type="number"
+            step="0.01"
+            value={discount}
+            onChange={(e) => setDiscount(e.target.value)}
+          />
+          <p className="text-xs text-muted-foreground">
+            Positive amount lowers the total balance; negative amount raises it.
+          </p>
+        </Field>
+        <Field label="Adjustment Reason">
+          <Textarea
+            name="adjustment_reason"
+            defaultValue={vendor.adjustment_reason ?? ""}
+            rows={2}
+          />
+        </Field>
         <input type="hidden" name="total_balance" value={totalBalance} />
         <Field label="Total Balance">
           <input

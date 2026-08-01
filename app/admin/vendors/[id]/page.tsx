@@ -6,6 +6,7 @@ import { AdminNotes } from "@/components/admin/admin-notes";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { formatCurrency, parseDiscountAdjustment } from "@/lib/constants";
 
 export default async function AdminVendorDetailPage({
   params,
@@ -38,6 +39,11 @@ export default async function AdminVendorDetailPage({
     { label: "Electrical Outlets (110V)", value: vendor.electrical_outlets },
     { label: "Chairs", value: vendor.chairs },
     { label: "Tents", value: vendor.tents },
+    {
+      label: "Discount Adjustment",
+      value: formatCurrency(parseDiscountAdjustment(vendor.discount_adjustment)),
+    },
+    { label: "Adjustment Reason", value: vendor.adjustment_reason },
     { label: "Total Balance", value: vendor.total_balance },
     { label: "Paid", value: vendor.paid },
     { label: "Signature", value: vendor.signature },
