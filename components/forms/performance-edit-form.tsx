@@ -499,6 +499,37 @@ export function PerformanceEditForm({ application }: { application: any }) {
         </FormField>
       </fieldset>
 
+      {/* Cultural Parade */}
+      <fieldset className="space-y-4">
+        <legend className="text-lg font-semibold text-brand-ink">
+          Cultural Parade
+        </legend>
+
+        <FormField
+          label="Will your team participate in the 1:30pm Cultural Parade?"
+          error={serverErrors.parade_participation?.[0]}
+          required
+        >
+          <div className="space-y-2">
+            {["Yes", "No"].map((option) => (
+              <label
+                key={option}
+                className="flex items-center gap-2.5 text-sm text-brand-ink"
+              >
+                <input
+                  type="radio"
+                  name="parade_participation"
+                  value={option}
+                  defaultChecked={strVal("parade_participation") === option}
+                  className="size-4 accent-brand-red"
+                />
+                {option}
+              </label>
+            ))}
+          </div>
+        </FormField>
+      </fieldset>
+
       {/* Disclosures */}
       <fieldset className="space-y-3">
         <legend className="text-lg font-semibold text-brand-ink">

@@ -139,8 +139,8 @@ export async function adminUpdatePerformance(
     "group_name", "group_bio", "contact_name", "email", "phone",
     "performance_type", "performance_title", "performance_description",
     "duration", "performed_before", "age_range", "equipment_needs",
-    "preferred_time_first", "preferred_time_second", "video_links",
-    "waiver_agreement_name", "waiver_signed_date",
+    "preferred_time_first", "preferred_time_second", "parade_participation",
+    "video_links", "waiver_agreement_name", "waiver_signed_date",
   ]) {
     const val = formData.get(key);
     if (val !== null) data[key] = val;

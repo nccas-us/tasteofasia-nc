@@ -71,6 +71,9 @@ export const performanceApplicationSchema = z
       error: "Please choose a video option",
     }),
     video_links: z.string().optional(),
+    parade_participation: z.enum(["Yes", "No"], {
+      error: "Please let us know if your team will join the Cultural Parade",
+    }),
     disclosure_agreed: z.literal(true, {
       error: "You must acknowledge all disclosures to submit",
     }),
