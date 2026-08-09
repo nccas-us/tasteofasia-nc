@@ -78,6 +78,17 @@ export function AdminPerformanceEditForm({ perf }: { perf: any }) {
           <Input name="preferred_time_second" defaultValue={perf.preferred_time_second ?? ""} />
         </Field>
       </div>
+      <Field label="1:30pm Cultural Parade">
+        <select
+          name="parade_participation"
+          defaultValue={perf.parade_participation ?? ""}
+          className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <option value="">—</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </Field>
       <Field label="Website / Video Link">
         <Textarea name="video_links" defaultValue={perf.video_links ?? ""} rows={2} />
       </Field>

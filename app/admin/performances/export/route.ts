@@ -33,6 +33,7 @@ export async function GET() {
     "Equipment Needed": p.equipment_needs ?? "",
     "Preferred Time (1st)": p.preferred_time_first ?? "",
     "Preferred Time (2nd)": p.preferred_time_second ?? "",
+    "1:30pm Cultural Parade": p.parade_participation ?? "",
     "Video Link": p.video_pending ? "Will submit later" : p.video_links ?? "",
     "Disclosures Agreed": p.disclosure_agreed ? "Yes" : "No",
     "Waiver Signed By": p.waiver_agreement_name ?? "",

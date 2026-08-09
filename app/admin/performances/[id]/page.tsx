@@ -38,6 +38,7 @@ export default async function AdminPerformanceDetailPage({
     { label: "Equipment Needed", value: perf.equipment_needs },
     { label: "Preferred Time (1st)", value: perf.preferred_time_first },
     { label: "Preferred Time (2nd)", value: perf.preferred_time_second },
+    { label: "1:30pm Cultural Parade", value: perf.parade_participation },
     {
       label: "Website / Video Link",
       value: perf.video_pending

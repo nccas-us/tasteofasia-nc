@@ -52,6 +52,7 @@ function parsePerformanceRaw(formData: FormData) {
     preferred_time_second: formData.get("preferred_time_second"),
     video_option: formData.get("video_option"),
     video_links: formData.get("video_links"),
+    parade_participation: formData.get("parade_participation"),
     disclosure_agreed:
       formData.getAll("disclosure").length === DISCLOSURE_ITEMS.length,
     waiver_agreement_name: formData.get("waiver_agreement_name"),
@@ -162,6 +163,7 @@ export async function submitPerformanceApplication(
       { label: "Equipment Needed", value: record.equipment_needs },
       { label: "Preferred Time (1st)", value: record.preferred_time_first },
       { label: "Preferred Time (2nd)", value: record.preferred_time_second },
+      { label: "1:30pm Cultural Parade", value: record.parade_participation },
       {
         label: "Video Link",
         value: record.video_pending ? "Will submit later" : record.video_links,
