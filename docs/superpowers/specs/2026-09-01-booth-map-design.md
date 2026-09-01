@@ -33,7 +33,7 @@ booths are spoken for and by whom.
 | Zone | Count | Numbers | Color | Cell size | Legend category |
 |------|-------|---------|-------|-----------|-----------------|
 | A | 26 | 1–23, 25, 27, 29 | `#d80073` | ~20x20 | Food Booth |
-| B | 21 | 1–19, 21, 23 | `#1ba1e2` | ~20x20 | Bazaar/Merchandise/Exhibitor |
+| B | 21 | 1–19, 21, 23 | `#1ba1e2` | ~20x20 | Food Booth |
 | C | 10 | 1–10 | `#6a00ff` | ~20x20 | Bazaar/Merchandise/Exhibitor |
 | D | 11 | 1–9, 11, 13 | `#FF9933` | 20x20 | Bazaar/Merchandise/Exhibitor |
 | E | 11 | 1–9, 11, 13 | `#60a917` | 20x20 | Bazaar/Merchandise/Exhibitor |
@@ -86,13 +86,15 @@ happens to be full.
 
 ### D4. Zone is enforced against booth type
 
-Per the legend in the drawio file:
+Zone categories are as confirmed by the organizers (the drawio legend has three
+category labels against six zone swatches, so the mapping is not derivable from
+the file alone):
 
-| `booth_type` contains | Category | Selectable zones |
-|---|---|---|
-| "Food Vendor Booth" | `food` | A |
-| "Bazaar/Merchandise/Exhibitor Booth" | `bazaar` | B, C, D, E |
-| "Food Truck" | `food_truck` | F |
+| `booth_type` contains | Category | Selectable zones | Cells available |
+|---|---|---|---|
+| "Food Vendor Booth" | `food` | A, B | 47 |
+| "Bazaar/Merchandise/Exhibitor Booth" | `bazaar` | C, D, E | 32 |
+| "Food Truck" | `food_truck` | F | 12 |
 
 Booths outside the vendor's category render at 15% opacity with
 `pointer-events: none`.
@@ -117,6 +119,14 @@ import script uses a per-zone threshold of 1.4x that zone's median
 nearest-neighbour distance and writes an explicit `adjacent` array per booth. A
 wrong pair is then corrected by editing generated data, not by changing an
 algorithm.
+
+**Adjacency never crosses a zone boundary.** Now that A and B are both `food`, a
+two-cell selection could in principle straddle them, but the zones are physically
+far apart: the closest A-to-B pair (A29-B1) is 60px, against a within-zone
+spacing of ~30px and a cell width of 20px. The C/D/E clusters are 120-190px
+apart. The per-zone threshold therefore excludes cross-zone pairs on distance
+alone, and the import script additionally restricts adjacency to same-zone
+booths so the guarantee holds even if the layout is later redrawn.
 
 ### D6. Only confirmed booths reveal a vendor name publicly
 
