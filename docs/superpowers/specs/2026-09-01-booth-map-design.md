@@ -112,21 +112,52 @@ Required cell count is derived from `booth_type`:
 | Food Truck (10x20) | 1 (F cells are already double-width) |
 | Food Truck (larger than 10x20) | 1 |
 
-Adjacency is **precomputed at import time**, not at runtime. Nearest-neighbour
-spacing differs per zone (~22px in C/D/E, ~30px in A/B, ~50px in F against cell
-widths of 20, 20, and 41), so no single distance threshold works globally. The
-import script uses a per-zone threshold of 1.4x that zone's median
-nearest-neighbour distance and writes an explicit `adjacent` array per booth. A
-wrong pair is then corrected by editing generated data, not by changing an
-algorithm.
+Adjacency is **precomputed at import time**, not at runtime.
 
-**Adjacency never crosses a zone boundary.** Now that A and B are both `food`, a
-two-cell selection could in principle straddle them, but the zones are physically
-far apart: the closest A-to-B pair (A29-B1) is 60px, against a within-zone
-spacing of ~30px and a cell width of 20px. The C/D/E clusters are 120-190px
-apart. The per-zone threshold therefore excludes cross-zone pairs on distance
-alone, and the import script additionally restricts adjacency to same-zone
-booths so the guarantee holds even if the layout is later redrawn.
+**Adjacency is determined by numbering parity, not by distance.** Zones A-E are
+numbered like street addresses: odd numbers run along one side of a path, even
+numbers along the other. Two booths are neighbours when they are consecutive
+*within the same row* — that is, same parity, two apart in number.
+
+A distance threshold cannot express this, and would be wrong. In zone A the
+same-row pair A15-A17 is 40.0px apart while the across-the-path pair A16-A15 is
+only 33.9px apart. Any threshold admitting the first also admits the second, so
+distance alone would hand a vendor two cells facing each other across a walkway
+and call it a 10x20 booth.
+
+The rule is therefore:
+
+```
+adjacent(p, q)  iff  zone(p) == zone(q)
+                and  parity(p) == parity(q)
+                and  abs(number(p) - number(q)) == 2
+                and  distance(p, q) <= 45px
+```
+
+The distance cap is a sanity check against numbering gaps, not the primary
+signal. Legitimate same-row pairs in zones A-E span 21.6-40.0px, so 45px admits
+all of them.
+
+**Zone F is excluded from adjacency entirely.** It uses the opposite convention —
+sequential numbering, where F1-F2 is 52px and F1-F3 is 103px — and it also breaks
+into separate clusters with 405px and 627px gaps between them. Since every food
+truck type occupies exactly one cell, F never needs a pair, and excluding it
+avoids encoding a convention nothing relies on.
+
+**Adjacency never crosses a zone boundary**, which the `zone(p) == zone(q)` term
+guarantees directly. This matters now that A and B are both `food`. Distance
+would also separate them (the closest A-to-B pair, A29-B1, is 60px against a
+within-row spacing of ~30px), but the rule does not depend on that holding.
+
+### Pairs requiring human review
+
+The import script prints every pair it rejected only on the distance cap, so a
+numbering gap is visible rather than silent. One such pair exists today:
+
+- **B7-B9, 57.0px.** Same row and consecutive by parity, but nearly two cell
+  widths of clear space between them, suggesting a walkway or obstruction. It is
+  excluded. If the organizers confirm the two are genuinely side by side, the fix
+  is to widen the cap or hand-edit the generated adjacency entry.
 
 ### D6. Only confirmed booths reveal a vendor name publicly
 
@@ -310,10 +341,52 @@ Deliberately excluded, each a real feature that this problem does not require:
 
 ## Verification
 
-This repo has no test framework (`package.json` defines only `lint`), so this
-feature is verified the way the rest of the codebase is:
+### Automated tests, without a new dependency
 
-- `npx tsc --noEmit` and `npm run lint` clean.
+The repo has no test framework, but the pure logic here — the drawio parser, the
+adjacency rule, and the zone/count validation — is exactly the code that most
+needs tests, and getting adjacency wrong is a demonstrated risk (see D5).
+
+Node 22.18 is already in use and ships `node:test` and `node:assert`, and
+supports running TypeScript directly via `--experimental-strip-types`. Both were
+verified working in this repo. So:
+
+```json
+"test": "node --test --experimental-strip-types \"lib/**/*.test.ts\" \"scripts/**/*.test.mjs\""
+```
+
+adds real tests with **zero new dependencies**. Two constraints follow:
+
+- `tsconfig.json` needs `"allowImportingTsExtensions": true`, because type
+  stripping requires imports to carry an explicit `.ts` extension. This is safe
+  with the existing `"noEmit": true`, and was verified not to disturb the current
+  typecheck.
+- Only `*.test.ts` files use `.ts` import extensions. Application code keeps the
+  `@/` alias as today, so nothing Next bundles is affected. `lib/booth-map/rules.ts`
+  is therefore written dependency-free, taking booth data as a parameter rather
+  than importing `geometry.ts`, which keeps it testable in isolation.
+
+Components, pages, and Server Actions are not unit-tested; they are verified
+manually, as the rest of this codebase is.
+
+### Lint baseline
+
+`npm run lint` is **not clean on `main`** — it reports 4 pre-existing errors:
+
+| File | Rule |
+|---|---|
+| `components/forms/vendor-form.tsx:100` | `react-hooks/set-state-in-effect` |
+| `components/forms/vendor-edit-form.tsx:117` | `react-hooks/set-state-in-effect` |
+| `components/admin/admin-vendor-edit-form.tsx:49` | `react-hooks/set-state-in-effect` |
+| `components/admin/vendor-table.tsx:128` | `react-hooks/static-components` |
+
+Three of the four are in files this feature modifies. The bar is therefore **no
+new lint errors, count stays at 4** — not "lint clean". Fixing them is unrelated
+work and out of scope; an executor who sees 4 errors has not broken anything.
+
+### Manual verification
+
+- `npx tsc --noEmit` clean, `npm test` passing, `npm run lint` still at 4 errors.
 - Manual browser pass: public map renders 91 booths over the aerial at correct
   positions and rotations; zone filtering matches booth type; adjacency rejects
   non-adjacent pairs; side panel cross-highlighting works both directions;
@@ -321,6 +394,3 @@ feature is verified the way the rest of the codebase is:
 - Concurrency check: two browsers requesting the same booth — one succeeds, the
   other gets the re-pick message and still has its application saved.
 - Confirming that a `requested` booth shows no name in a logged-out browser.
-
-Introducing a test runner is a larger change than this feature warrants and is
-not proposed here.
