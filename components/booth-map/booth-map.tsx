@@ -331,7 +331,7 @@ export function BoothMap({
         <g aria-hidden="true" style={{ pointerEvents: "none" }}>
           <rect
             x={528}
-            y={138}
+            y={570}
             width={212}
             height={152}
             rx={6}
@@ -340,16 +340,16 @@ export function BoothMap({
             stroke="#1F2937"
             strokeWidth={0.6}
           />
-          <text x={538} y={157} fontSize={12} fontWeight="bold" fill="#1F2937">
+          <text x={538} y={589} fontSize={12} fontWeight="bold" fill="#1F2937">
             Legend
           </text>
           {(
             [
-              { y: 176, swatches: [["sq", "#d80073"], ["sq", "#1ba1e2"]], label: "Food Booth", fs: 10 },
-              { y: 198, swatches: [["sq", "#6a00ff"], ["sq", "#FF9933"], ["sq", "#60a917"]], label: "Bazaar / Merchandise / Exhibitor", fs: 8 },
-              { y: 220, swatches: [["rect", "#a20025"]], label: "Food Truck", fs: 10 },
-              { y: 242, swatches: [["rect", "#e3c800"]], label: "Stage", fs: 10 },
-              { y: 264, swatches: [["circle", "#FF0000"]], label: "Power outlet", fs: 10 },
+              { y: 608, swatches: [["sq", "#d80073"], ["sq", "#1ba1e2"]], label: "Food Booth", fs: 10 },
+              { y: 630, swatches: [["sq", "#6a00ff"], ["sq", "#FF9933"], ["sq", "#60a917"]], label: "Bazaar / Merchandise / Exhibitor", fs: 8 },
+              { y: 652, swatches: [["rect", "#a20025"]], label: "Food Truck", fs: 10 },
+              { y: 674, swatches: [["rect", "#e3c800"]], label: "Stage", fs: 10 },
+              { y: 696, swatches: [["circle", "#FF0000"]], label: "Power outlet", fs: 10 },
             ] as { y: number; swatches: [string, string][]; label: string; fs: number }[]
           ).map((row) => {
             const els: React.ReactNode[] = [];
