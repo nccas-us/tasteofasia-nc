@@ -68,21 +68,35 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
                 </button>
                 {openMenu === link.href && (
                   <div className="absolute left-0 top-full z-50 mt-1 min-w-52 rounded-md border border-gray-200 bg-white py-1 shadow-lg">
-                    {link.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        onClick={() => setOpenMenu(null)}
-                        className={cn(
-                          "block px-4 py-2 text-sm hover:bg-brand-cream",
-                          pathname === child.href
-                            ? "text-brand-red"
-                            : "text-brand-ink/70"
-                        )}
-                      >
-                        {child.label}
-                      </Link>
-                    ))}
+                    {link.children.map((child) => {
+                      const childClass = cn(
+                        "block px-4 py-2 text-sm hover:bg-brand-cream",
+                        pathname === child.href
+                          ? "text-brand-red"
+                          : "text-brand-ink/70"
+                      );
+                      return "newTab" in child && child.newTab ? (
+                        <a
+                          key={child.href}
+                          href={child.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setOpenMenu(null)}
+                          className={childClass}
+                        >
+                          {child.label}
+                        </a>
+                      ) : (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          onClick={() => setOpenMenu(null)}
+                          className={childClass}
+                        >
+                          {child.label}
+                        </Link>
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -133,21 +147,35 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
                     <p className="px-3 py-2 text-base font-medium text-brand-ink">
                       {link.label}
                     </p>
-                    {link.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        onClick={() => setOpen(false)}
-                        className={cn(
-                          "block rounded-md py-2 pl-6 pr-3 text-base transition-all duration-200 hover:bg-brand-cream",
-                          pathname === child.href
-                            ? "text-brand-red bg-brand-cream"
-                            : "text-brand-ink/70"
-                        )}
-                      >
-                        {child.label}
-                      </Link>
-                    ))}
+                    {link.children.map((child) => {
+                      const childClass = cn(
+                        "block rounded-md py-2 pl-6 pr-3 text-base transition-all duration-200 hover:bg-brand-cream",
+                        pathname === child.href
+                          ? "text-brand-red bg-brand-cream"
+                          : "text-brand-ink/70"
+                      );
+                      return "newTab" in child && child.newTab ? (
+                        <a
+                          key={child.href}
+                          href={child.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setOpen(false)}
+                          className={childClass}
+                        >
+                          {child.label}
+                        </a>
+                      ) : (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          onClick={() => setOpen(false)}
+                          className={childClass}
+                        >
+                          {child.label}
+                        </Link>
+                      );
+                    })}
                   </div>
                 ) : (
                   <Link

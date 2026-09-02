@@ -35,6 +35,11 @@ export const NAV_LINKS = [
       { label: "Vendor Info", href: "/vendors" },
       { label: "Vendor Application", href: "/vendor-registration" },
       { label: "Booth Map", href: "/booth-map" },
+      {
+        label: "Booth Selection Instructions",
+        href: "/VendorBoothSelectionInstructions.pdf",
+        newTab: true,
+      },
     ],
   },
   { label: "Performances", href: "/performances" },
