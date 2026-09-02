@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { BoothMap } from "./booth-map";
 import { BoothList } from "./booth-list";
+import { BoothVendorList } from "./booth-vendor-list";
 import { BoothDetail } from "./booth-detail";
 import { ZONE_COLORS } from "@/lib/booth-map/geometry";
 import type { PublicBooth } from "@/lib/booth-map/present";
@@ -59,7 +60,16 @@ export function BoothMapBrowser({
             ) : (
               <BoothDetail code={activeCode} booth={activeBooth} onClose={close} />
             ))}
-          <h3 className="font-semibold text-brand-ink">Booths</h3>
+          <h3 className="font-semibold text-brand-ink">Confirmed Vendors</h3>
+          <BoothVendorList
+            booths={booths}
+            hovered={hovered}
+            onHover={setHovered}
+            onSelect={(code) =>
+              setActiveCode((current) => (current === code ? null : code))
+            }
+          />
+          <h3 className="font-semibold text-brand-ink">All Booths</h3>
           <BoothList
             booths={booths}
             hovered={hovered}
