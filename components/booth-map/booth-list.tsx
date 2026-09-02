@@ -7,7 +7,10 @@ import { cn } from "@/lib/utils";
 const STATUS_TEXT: Record<string, string> = {
   available: "Available",
   requested: "Pending",
-  confirmed: "",
+  // A confirmed booth normally shows its vendor's name. This label is the
+  // fallback when the application row was deleted (application_id is
+  // `on delete set null`), so the row never renders blank.
+  confirmed: "Taken",
   blocked: "Unavailable",
 };
 
