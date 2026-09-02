@@ -3,10 +3,12 @@ import Link from "next/link";
 import { createServiceClient } from "@/lib/supabase/service";
 import { StatusSelect } from "@/components/admin/status-select";
 import { AdminNotes } from "@/components/admin/admin-notes";
+import { AdminBoothAssign } from "@/components/admin/admin-booth-assign";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { formatCurrency, parseDiscountAdjustment } from "@/lib/constants";
+import { getBoothMap, getApplicationBoothCodes } from "@/lib/actions/booth";
 
 export default async function AdminVendorDetailPage({
   params,
@@ -22,6 +24,11 @@ export default async function AdminVendorDetailPage({
     .single();
 
   if (!vendor) notFound();
+
+  const [boothMap, boothCodes] = await Promise.all([
+    getBoothMap({ admin: true }),
+    getApplicationBoothCodes(vendor.id),
+  ]);
 
   const fields = [
     { label: "Name", value: vendor.first_last_name },
@@ -97,6 +104,18 @@ export default async function AdminVendorDetailPage({
             </div>
           ))}
         </dl>
+
+        <div className="mt-8">
+          <h2 className="mb-2 text-sm font-semibold text-brand-ink">
+            Booth Assignment
+          </h2>
+          <AdminBoothAssign
+            applicationId={vendor.id}
+            boothType={vendor.booth_type ?? ""}
+            booths={boothMap}
+            currentCodes={boothCodes}
+          />
+        </div>
 
         <div className="mt-8">
           <h2 className="mb-2 text-sm font-semibold text-brand-ink">

@@ -1,13 +1,50 @@
 import type { Metadata } from "next";
 import { Section, SectionHeading } from "@/components/site/section";
 import { VendorForm } from "@/components/forms/vendor-form";
+import { getBoothMap } from "@/lib/actions/booth";
+import { BOOTHS } from "@/lib/booth-map/geometry";
+import { BOOTH_TYPES } from "@/lib/validators/vendor";
+import { categoryForBoothType } from "@/lib/booth-map/rules";
 
 export const metadata: Metadata = {
   title: "Vendor Registration",
   description: "Apply to become a vendor at Taste of Asia NC.",
 };
 
-export default function VendorRegistrationPage() {
+export const dynamic = "force-dynamic";
+
+export default async function VendorRegistrationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ booth?: string }>;
+}) {
+  const booths = await getBoothMap();
+  const { booth: requestedCode } = await searchParams;
+
+  // A booth arriving in the query string is a convenience, never authority.
+  // Anything unknown or already taken is ignored and the form renders as if
+  // no parameter were present.
+  const geo = requestedCode
+    ? BOOTHS.find((b) => b.code === requestedCode)
+    : undefined;
+  const isFree =
+    geo && (booths.find((b) => b.code === geo.code)?.status ?? "available") === "available";
+
+  // Preset the 10' x 10' variant of that booth's category: it needs exactly
+  // one cell, which is what the visitor clicked, so the arriving selection is
+  // immediately valid.
+  const defaultBoothType =
+    isFree && geo
+      ? (BOOTH_TYPES.find(
+          (t) =>
+            categoryForBoothType(t) === geo.category && t.includes("10' x 10'")
+        ) ??
+        BOOTH_TYPES.find((t) => categoryForBoothType(t) === geo.category) ??
+        "")
+      : "";
+
+  const defaultBoothCodes = defaultBoothType && geo ? [geo.code] : [];
+
   return (
     <Section>
       <SectionHeading>Vendor Application</SectionHeading>
@@ -206,7 +243,11 @@ export default function VendorRegistrationPage() {
 
       {/* Form */}
       <div className="mt-10">
-        <VendorForm />
+        <VendorForm
+          booths={booths}
+          defaultBoothType={defaultBoothType}
+          defaultBoothCodes={defaultBoothCodes}
+        />
       </div>
     </Section>
   );

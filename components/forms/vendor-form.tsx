@@ -32,6 +32,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { format } from "date-fns";
+import { BoothPicker } from "@/components/booth-map/booth-picker";
+import type { PublicBooth } from "@/lib/booth-map/present";
 
 const WAIVER_SECTIONS = [
   {
@@ -70,7 +72,15 @@ const VOLUNTARY_PARTICIPATION = `I AM VOLUNTARILY PARTICIPATING IN THE TASTE OF 
 
 const CONFIRMATION_TEXT = `I ACKNOWLEDGE THAT I HAVE CAREFULLY READ THIS "WAIVER AND RELEASE" AND FULLY UNDERSTAND THAT IT IS A RELEASE OF LIABILITY. I EXPRESSLY AGREE TO RELEASE AND DISCHARGE TOA, THE CITY OF RALEIGH, AND ALL OF ITS AFFILIATES, MANAGERS, MEMBERS, AGENTS, ATTORNEYS, STAFF, VOLUNTEERS, HEIRS, REPRESENTATIVES, SUCCESSORS AND ASSIGNS, FROM ANY AND ALL CLAIMS OR CAUSES OF ACTION AND I AGREE TO VOLUNTARILY WAIVE ANY RIGHT THAT I MAY OTHERWISE HAVE TO BRING A LEGAL ACTION AGAINST TOA, THE CITY OF RALEIGH, OR THEIR REPRESENTATIVES FOR PERSONAL INJURY, PROPERTY DAMAGE, OR OTHER LOSSES ARISING FROM MY PARTICIPATION IN THE EVENT.`;
 
-export function VendorForm() {
+export function VendorForm({
+  booths,
+  defaultBoothType = "",
+  defaultBoothCodes = [],
+}: {
+  booths: PublicBooth[];
+  defaultBoothType?: string;
+  defaultBoothCodes?: string[];
+}) {
   const [state, formAction, isPending] = useActionState<
     VendorFormState,
     FormData
@@ -86,7 +96,9 @@ export function VendorForm() {
   // submits, and Base UI warns if defaultValue changes after initialization.
   const [v] = useState(() => state.values ?? {});
 
-  const [selectedBooth, setSelectedBooth] = useState(v.booth_type || "");
+  const [selectedBooth, setSelectedBooth] = useState(
+    v.booth_type || defaultBoothType || ""
+  );
   const [numTables, setNumTables] = useState(Number(v.tables) || 0);
   const [numChairs, setNumChairs] = useState(Number(v.chairs) || 0);
   const [numOutlets, setNumOutlets] = useState(Number(v.electrical_outlets) || 0);
@@ -322,6 +334,18 @@ export function VendorForm() {
             ))}
           </div>
         </FormField>
+
+        <div className="space-y-2">
+          <h3 className="text-lg font-semibold text-brand-red">
+            Choose Your Booth
+          </h3>
+          <BoothPicker
+            boothType={selectedBooth}
+            booths={booths}
+            defaultSelected={defaultBoothCodes}
+            error={serverErrors.booth_codes?.[0]}
+          />
+        </div>
 
         <FormField
           label="If you are a truck or trailer, what side is your service window on?"

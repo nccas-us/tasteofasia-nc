@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Menu } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,18 @@ import { cn } from "@/lib/utils";
 export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    function onDocClick(e: MouseEvent) {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    }
+    document.addEventListener("click", onDocClick);
+    return () => document.removeEventListener("click", onDocClick);
+  }, []);
 
   return (
     <header
@@ -33,21 +45,62 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                "rounded-md px-3 py-2 text-sm font-medium transition-all duration-200 hover:bg-brand-cream",
-                pathname === link.href
-                  ? "text-brand-red"
-                  : "text-brand-ink/70 hover:text-brand-ink"
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav ref={navRef} className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((link) =>
+            "children" in link && link.children ? (
+              <div key={link.href} className="relative">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenMenu((c) => (c === link.href ? null : link.href))
+                  }
+                  aria-expanded={openMenu === link.href}
+                  aria-haspopup="true"
+                  className={cn(
+                    "flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-all duration-200 hover:bg-brand-cream",
+                    link.children.some((c) => c.href === pathname)
+                      ? "text-brand-red"
+                      : "text-brand-ink/70 hover:text-brand-ink"
+                  )}
+                >
+                  {link.label}
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+                {openMenu === link.href && (
+                  <div className="absolute left-0 top-full z-50 mt-1 min-w-52 rounded-md border border-gray-200 bg-white py-1 shadow-lg">
+                    {link.children.map((child) => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        onClick={() => setOpenMenu(null)}
+                        className={cn(
+                          "block px-4 py-2 text-sm hover:bg-brand-cream",
+                          pathname === child.href
+                            ? "text-brand-red"
+                            : "text-brand-ink/70"
+                        )}
+                      >
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "rounded-md px-3 py-2 text-sm font-medium transition-all duration-200 hover:bg-brand-cream",
+                  pathname === link.href
+                    ? "text-brand-red"
+                    : "text-brand-ink/70 hover:text-brand-ink"
+                )}
+              >
+                {link.label}
+              </Link>
+            )
+          )}
           {isAdmin && (
             <Link
               href="/admin"
@@ -74,21 +127,44 @@ export function Header({ isAdmin = false }: { isAdmin?: boolean }) {
           <SheetContent side="right" className="w-72">
             <SheetTitle className="text-brand-red">{SITE.name}</SheetTitle>
             <nav className="mt-6 flex flex-col gap-1">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "rounded-md px-3 py-2 text-base font-medium transition-all duration-200 hover:bg-brand-cream",
-                    pathname === link.href
-                      ? "text-brand-red bg-brand-cream"
-                      : "text-brand-ink/70"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {NAV_LINKS.map((link) =>
+                "children" in link && link.children ? (
+                  <div key={link.href} className="py-1">
+                    <p className="px-3 py-2 text-base font-medium text-brand-ink">
+                      {link.label}
+                    </p>
+                    {link.children.map((child) => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        onClick={() => setOpen(false)}
+                        className={cn(
+                          "block rounded-md py-2 pl-6 pr-3 text-base transition-all duration-200 hover:bg-brand-cream",
+                          pathname === child.href
+                            ? "text-brand-red bg-brand-cream"
+                            : "text-brand-ink/70"
+                        )}
+                      >
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "rounded-md px-3 py-2 text-base font-medium transition-all duration-200 hover:bg-brand-cream",
+                      pathname === link.href
+                        ? "text-brand-red bg-brand-cream"
+                        : "text-brand-ink/70"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                )
+              )}
               {isAdmin && (
                 <Link
                   href="/admin"
