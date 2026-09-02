@@ -159,28 +159,69 @@ export function BoothMap({
         />
 
         <g aria-hidden="true" style={{ pointerEvents: "none" }}>
-          {LANDMARKS.map((m, i) =>
-            m.kind === "power" ? (
-              <circle
-                key={i}
-                cx={m.x + m.w / 2}
-                cy={m.y + m.h / 2}
-                r={m.w / 2}
-                fill="#FF0000"
-                fillOpacity="0.85"
-              />
-            ) : (
-              <rect
-                key={i}
-                x={m.x}
-                y={m.y}
-                width={m.w}
-                height={m.h}
-                fill={m.kind === "stage" ? "#e3c800" : "#9ca3af"}
-                transform={`rotate(${m.rotation}, ${m.x + m.w / 2}, ${m.y + m.h / 2})`}
-              />
-            )
-          )}
+          {LANDMARKS.map((m, i) => {
+            const cx = m.x + m.w / 2;
+            const cy = m.y + m.h / 2;
+
+            if (m.kind === "power") {
+              return (
+                <circle
+                  key={i}
+                  cx={cx}
+                  cy={cy}
+                  r={m.w / 2}
+                  fill="#FF0000"
+                  fillOpacity="0.85"
+                />
+              );
+            }
+
+            // Restroom is a label only — the building itself is in the
+            // background image, so we don't draw a box over it.
+            if (m.kind === "restroom") {
+              return (
+                <text
+                  key={i}
+                  x={cx}
+                  y={cy}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize="12"
+                  fontWeight="bold"
+                  fill="#1F2937"
+                >
+                  {m.label}
+                </text>
+              );
+            }
+
+            // Stage: yellow rectangle with its label centered on top.
+            return (
+              <g key={i}>
+                <rect
+                  x={m.x}
+                  y={m.y}
+                  width={m.w}
+                  height={m.h}
+                  fill="#e3c800"
+                  transform={`rotate(${m.rotation}, ${cx}, ${cy})`}
+                />
+                {m.label && (
+                  <text
+                    x={cx}
+                    y={cy}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fontSize="16"
+                    fontWeight="bold"
+                    fill="#1F2937"
+                  >
+                    {m.label}
+                  </text>
+                )}
+              </g>
+            );
+          })}
         </g>
 
         {BOOTHS.map((g) => {
@@ -285,6 +326,62 @@ export function BoothMap({
             </g>
           );
         })}
+
+        {/* Legend, narrow so it covers the painted walkway without spilling
+            over the Stage or Restroom. The long Bazaar label wraps below its
+            swatches. */}
+        <g aria-hidden="true" style={{ pointerEvents: "none" }}>
+          <rect
+            x={622}
+            y={570}
+            width={120}
+            height={148}
+            rx={6}
+            fill="#ffffff"
+            fillOpacity={0.92}
+            stroke="#1F2937"
+            strokeWidth={0.6}
+          />
+          <text x={630} y={586} fontSize={11} fontWeight="bold" fill="#1F2937">
+            Legend
+          </text>
+
+          {/* Food Booth */}
+          <rect x={630} y={596} width={12} height={12} fill="#d80073" />
+          <rect x={646} y={596} width={12} height={12} fill="#1ba1e2" />
+          <text x={664} y={602} dominantBaseline="central" fontSize={10} fill="#1F2937">
+            Food Booth
+          </text>
+
+          {/* Bazaar / Merchandise / Exhibitor — label wrapped below the swatches */}
+          <rect x={630} y={616} width={12} height={12} fill="#6a00ff" />
+          <rect x={646} y={616} width={12} height={12} fill="#FF9933" />
+          <rect x={662} y={616} width={12} height={12} fill="#60a917" />
+          <text x={630} y={640} fontSize={8} fill="#1F2937">
+            Bazaar / Merchandise /
+          </text>
+          <text x={630} y={650} fontSize={8} fill="#1F2937">
+            Exhibitor
+          </text>
+
+          {/* Food Truck */}
+          <rect x={630} y={661} width={16} height={10} fill="#a20025" />
+          <text x={652} y={666} dominantBaseline="central" fontSize={10} fill="#1F2937">
+            Food Truck
+          </text>
+
+          {/* Stage */}
+          <rect x={630} y={679} width={16} height={10} fill="#e3c800" />
+          <text x={652} y={684} dominantBaseline="central" fontSize={10} fill="#1F2937">
+            Stage
+          </text>
+
+          {/* Power outlet */}
+          <circle cx={636} cy={702} r={5} fill="#FF0000" />
+          <text x={648} y={702} dominantBaseline="central" fontSize={10} fill="#1F2937">
+            Power outlet
+          </text>
+        </g>
       </svg>
     </div>
   );

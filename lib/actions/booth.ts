@@ -40,7 +40,8 @@ export async function getBoothMap(
  */
 export async function claimBooths(
   applicationId: string,
-  codes: string[]
+  codes: string[],
+  status: "requested" | "confirmed" = "confirmed"
 ): Promise<{ claimed: string[]; failed: string[] }> {
   if (codes.length === 0) return { claimed: [], failed: [] };
 
@@ -48,7 +49,7 @@ export async function claimBooths(
   const { data, error } = await supabase
     .from("booths")
     .update({
-      status: "requested",
+      status,
       application_id: applicationId,
       updated_at: new Date().toISOString(),
     })
@@ -239,7 +240,7 @@ async function reassignBooths({
       const { error } = await supabase
         .from("booths")
         .update({
-          status: "requested",
+          status: "confirmed",
           application_id: applicationId,
           updated_at: new Date().toISOString(),
         })
@@ -319,16 +320,15 @@ export async function setMyBooths(
   return {
     success: true,
     message: codes.length
-      ? `Your booth request is saved: ${codes.join(" + ")}. We confirm it when we accept your application.`
+      ? `Your booth is confirmed: ${codes.join(" + ")}.`
       : "Your booth selection has been cleared.",
   };
 }
 
 /**
  * Admin override: assign or change a vendor's booths from the admin dashboard,
- * ignoring zone/count rules and overriding booths held by others. If the
- * application is already accepted, its booths are re-confirmed so the map stays
- * in step with the vendor's confirmed status.
+ * ignoring zone/count rules and overriding booths held by others. Assigned
+ * booths are confirmed immediately.
  */
 export async function adminSetBooths(
   _prev: BoothSelectState,
@@ -349,17 +349,6 @@ export async function adminSetBooths(
   });
   if (!result.ok) {
     return { success: false, message: result.error };
-  }
-
-  // Keep the map consistent if this vendor is already accepted.
-  const supabase = createServiceClient();
-  const { data: app } = await supabase
-    .from("vendor_applications")
-    .select("status")
-    .eq("id", applicationId)
-    .single();
-  if (app?.status === "accepted") {
-    await syncBoothsToApplicationStatus(applicationId, "accepted");
   }
 
   revalidatePath(`/admin/vendors/${applicationId}`);
