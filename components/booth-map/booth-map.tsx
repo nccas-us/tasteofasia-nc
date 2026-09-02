@@ -137,6 +137,15 @@ export function BoothMap({
             <rect width="4" height="4" fill="white" fillOpacity="0.55" />
             <line x1="0" y1="0" x2="0" y2="4" stroke="#1F2937" strokeWidth="1.4" />
           </pattern>
+          <pattern
+            id="booth-blocked-hatch"
+            width="5"
+            height="5"
+            patternUnits="userSpaceOnUse"
+          >
+            <line x1="0" y1="0" x2="5" y2="5" stroke="#ffffff" strokeWidth="1.1" />
+            <line x1="5" y1="0" x2="0" y2="5" stroke="#ffffff" strokeWidth="1.1" />
+          </pattern>
         </defs>
 
         <image
@@ -247,6 +256,16 @@ export function BoothMap({
                   width={g.w}
                   height={g.h}
                   fill="url(#booth-hatch)"
+                  style={{ pointerEvents: "none" }}
+                />
+              )}
+              {status === "blocked" && !isSelected && (
+                <rect
+                  x={g.x}
+                  y={g.y}
+                  width={g.w}
+                  height={g.h}
+                  fill="url(#booth-blocked-hatch)"
                   style={{ pointerEvents: "none" }}
                 />
               )}
