@@ -159,28 +159,69 @@ export function BoothMap({
         />
 
         <g aria-hidden="true" style={{ pointerEvents: "none" }}>
-          {LANDMARKS.map((m, i) =>
-            m.kind === "power" ? (
-              <circle
-                key={i}
-                cx={m.x + m.w / 2}
-                cy={m.y + m.h / 2}
-                r={m.w / 2}
-                fill="#FF0000"
-                fillOpacity="0.85"
-              />
-            ) : (
-              <rect
-                key={i}
-                x={m.x}
-                y={m.y}
-                width={m.w}
-                height={m.h}
-                fill={m.kind === "stage" ? "#e3c800" : "#9ca3af"}
-                transform={`rotate(${m.rotation}, ${m.x + m.w / 2}, ${m.y + m.h / 2})`}
-              />
-            )
-          )}
+          {LANDMARKS.map((m, i) => {
+            const cx = m.x + m.w / 2;
+            const cy = m.y + m.h / 2;
+
+            if (m.kind === "power") {
+              return (
+                <circle
+                  key={i}
+                  cx={cx}
+                  cy={cy}
+                  r={m.w / 2}
+                  fill="#FF0000"
+                  fillOpacity="0.85"
+                />
+              );
+            }
+
+            // Restroom is a label only — the building itself is in the
+            // background image, so we don't draw a box over it.
+            if (m.kind === "restroom") {
+              return (
+                <text
+                  key={i}
+                  x={cx}
+                  y={cy}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize="12"
+                  fontWeight="bold"
+                  fill="#1F2937"
+                >
+                  {m.label}
+                </text>
+              );
+            }
+
+            // Stage: yellow rectangle with its label centered on top.
+            return (
+              <g key={i}>
+                <rect
+                  x={m.x}
+                  y={m.y}
+                  width={m.w}
+                  height={m.h}
+                  fill="#e3c800"
+                  transform={`rotate(${m.rotation}, ${cx}, ${cy})`}
+                />
+                {m.label && (
+                  <text
+                    x={cx}
+                    y={cy}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fontSize="16"
+                    fontWeight="bold"
+                    fill="#1F2937"
+                  >
+                    {m.label}
+                  </text>
+                )}
+              </g>
+            );
+          })}
         </g>
 
         {BOOTHS.map((g) => {
@@ -285,6 +326,62 @@ export function BoothMap({
             </g>
           );
         })}
+
+        {/* Legend, in the open band northeast of the restroom (above the booths). */}
+        <g aria-hidden="true" style={{ pointerEvents: "none" }}>
+          <rect
+            x={528}
+            y={138}
+            width={212}
+            height={152}
+            rx={6}
+            fill="#ffffff"
+            fillOpacity={0.92}
+            stroke="#1F2937"
+            strokeWidth={0.6}
+          />
+          <text x={538} y={157} fontSize={12} fontWeight="bold" fill="#1F2937">
+            Legend
+          </text>
+          {(
+            [
+              { y: 176, swatches: [["sq", "#d80073"], ["sq", "#1ba1e2"]], label: "Food Booth", fs: 10 },
+              { y: 198, swatches: [["sq", "#6a00ff"], ["sq", "#FF9933"], ["sq", "#60a917"]], label: "Bazaar / Merchandise / Exhibitor", fs: 8 },
+              { y: 220, swatches: [["rect", "#a20025"]], label: "Food Truck", fs: 10 },
+              { y: 242, swatches: [["rect", "#e3c800"]], label: "Stage", fs: 10 },
+              { y: 264, swatches: [["circle", "#FF0000"]], label: "Power outlet", fs: 10 },
+            ] as { y: number; swatches: [string, string][]; label: string; fs: number }[]
+          ).map((row) => {
+            const els: React.ReactNode[] = [];
+            let sx = 538;
+            for (const [shape, color] of row.swatches) {
+              if (shape === "circle") {
+                els.push(<circle key={sx} cx={sx + 6} cy={row.y} r={5} fill={color} />);
+                sx += 16;
+              } else if (shape === "rect") {
+                els.push(<rect key={sx} x={sx} y={row.y - 5} width={16} height={10} fill={color} />);
+                sx += 22;
+              } else {
+                els.push(<rect key={sx} x={sx} y={row.y - 6} width={12} height={12} fill={color} />);
+                sx += 16;
+              }
+            }
+            return (
+              <g key={row.y}>
+                {els}
+                <text
+                  x={sx + 4}
+                  y={row.y}
+                  dominantBaseline="central"
+                  fontSize={row.fs}
+                  fill="#1F2937"
+                >
+                  {row.label}
+                </text>
+              </g>
+            );
+          })}
+        </g>
       </svg>
     </div>
   );

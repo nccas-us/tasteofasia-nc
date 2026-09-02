@@ -145,8 +145,8 @@ export const LANDMARKS: Landmark[] = [
   { kind: "power", x: 447, y: 280, w: 18.71, h: 18.71, rotation: 0, label: null },
   { kind: "power", x: 584, y: 338, w: 18.71, h: 18.71, rotation: 0, label: null },
   { kind: "power", x: 582, y: 537, w: 18.71, h: 18.71, rotation: 0, label: null },
-  { kind: "power", x: 615, y: 741.5, w: 18.71, h: 18.71, rotation: 0, label: null },
-  { kind: "restroom", x: 521.05, y: 703.5, w: 80, h: 30, rotation: 0, label: "Rest Room" },
+  // Label only (no drawn rectangle) — anchored over the dark restroom building
+  // in the background image.
+  { kind: "restroom", x: 540, y: 723, w: 75, h: 24, rotation: 0, label: "Restroom" },
   { kind: "power", x: 362, y: 795, w: 18.71, h: 18.71, rotation: 0, label: null },
-  { kind: "stage", x: 602.37, y: 710.21, w: 48.39, h: 20.95, rotation: 0, label: "Stage" },
 ];

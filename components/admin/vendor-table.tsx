@@ -9,6 +9,7 @@ type Vendor = {
   id: string;
   business_name: string;
   booth_type: string;
+  booth_code: string;
   total_balance: string | null;
   paid: string | null;
   status: string;
@@ -88,6 +89,7 @@ export function VendorTable({ vendors }: { vendors: Vendor[] }) {
             </div>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <span>{v.booth_type}</span>
+              <span>Booth: {v.booth_code || "—"}</span>
               <span>Balance: {v.total_balance || "—"}</span>
               <span>Paid: {v.paid || "No"}</span>
             </div>
@@ -119,6 +121,7 @@ export function VendorTable({ vendors }: { vendors: Vendor[] }) {
                   <SortIcon col={col.key} />
                 </th>
               ))}
+              <th className="px-4 py-3">Booth #</th>
               <th className="px-4 py-3">Status</th>
               <th
                 className="px-4 py-3 cursor-pointer select-none hover:text-brand-ink transition-colors"
@@ -138,6 +141,7 @@ export function VendorTable({ vendors }: { vendors: Vendor[] }) {
                 <td className="px-4 py-3">{v.booth_type}</td>
                 <td className="px-4 py-3">{v.total_balance || "—"}</td>
                 <td className="px-4 py-3">{v.paid || "No"}</td>
+                <td className="px-4 py-3 font-medium">{v.booth_code || "—"}</td>
                 <td className="px-4 py-3">
                   <StatusBadge status={v.status} />
                 </td>
@@ -156,7 +160,7 @@ export function VendorTable({ vendors }: { vendors: Vendor[] }) {
             ))}
             {sorted.length === 0 && (
               <tr>
-                <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
+                <td colSpan={9} className="px-4 py-8 text-center text-muted-foreground">
                   No vendor applications yet.
                 </td>
               </tr>

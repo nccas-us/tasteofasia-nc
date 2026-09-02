@@ -103,7 +103,7 @@ export function BoothPicker({
               required === 1
                 ? `Select 1 booth in zone ${zones.join(" or ")}.`
                 : `Select 2 booths that sit next to each other in the same row, in zone ${zones.join(", ")}.`
-            } This is a request, not a reservation — we confirm your booth when we accept your application. You may leave this blank.`}
+            } Your booth is confirmed as soon as you select it. You may leave this blank.`}
       </p>
 
       <div className="flex flex-wrap items-center gap-3">
