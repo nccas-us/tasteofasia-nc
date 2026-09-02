@@ -10,9 +10,16 @@ const SELECT =
 export async function getBoothMap(
   opts: { admin?: boolean } = {}
 ): Promise<PublicBooth[]> {
+  // Requested booths carry the names of applicants who may still be rejected,
+  // so the admin view authorizes itself rather than trusting its caller's page.
+  if (opts.admin) await requireAdmin();
+
   const supabase = createServiceClient();
   const { data, error } = await supabase.from("booths").select(SELECT);
-  if (error || !data) return [];
+  if (error || !data) {
+    if (error) console.error("[booths] getBoothMap failed:", error.message);
+    return [];
+  }
   return toPublicBooths(data as unknown as BoothRow[], {
     includeNames: opts.admin === true,
   });
@@ -49,10 +56,20 @@ export async function claimBooths(
 
   if (claimed.length !== codes.length) {
     if (claimed.length > 0) {
-      await supabase
+      const { error: rollbackError } = await supabase
         .from("booths")
         .update({ status: "available", application_id: null })
         .in("code", claimed);
+
+      // A failed rollback strands these booths as requested against an
+      // application the caller is about to be told claimed nothing. Log loudly:
+      // only an admin can clear them.
+      if (rollbackError) {
+        console.error(
+          `[booths] rollback failed for ${claimed.join(", ")} on application ${applicationId}:`,
+          rollbackError.message
+        );
+      }
     }
     return { claimed: [], failed: codes };
   }
