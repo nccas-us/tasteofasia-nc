@@ -16,11 +16,19 @@ export function BoothPicker({
   boothType,
   booths,
   defaultSelected = [],
+  ownedCodes = [],
+  enforceRules = true,
   error,
 }: {
   boothType: string;
   booths: PublicBooth[];
   defaultSelected?: string[];
+  /** Booths already held by this application, so they stay clickable and can
+   *  be deselected even though their live status is "requested"/"confirmed". */
+  ownedCodes?: string[];
+  /** When false (admin), skip zone/count validation and let every booth be
+   *  clicked — an admin override. */
+  enforceRules?: boolean;
   error?: string;
 }) {
   const [selectedCodes, setSelectedCodes] = useState<string[]>(defaultSelected);
@@ -31,15 +39,27 @@ export function BoothPicker({
   const zones = category ? ZONES_BY_CATEGORY[category] : [];
   const required = category ? requiredCellCount(boothType) : 0;
 
-  const firstRun = useRef(true);
+  // The application's own booths read back as "requested"/"confirmed", which the
+  // "pick" map treats as unclickable. Present them as available so the vendor
+  // can toggle their existing choice.
+  const owned = new Set(ownedCodes);
+  const mapBooths =
+    owned.size === 0
+      ? booths
+      : booths.map((b) =>
+          owned.has(b.code) ? { ...b, status: "available" as const } : b
+        );
 
-  // Changing booth type changes which zones are valid, so a previous pick may
-  // no longer be legal. Clearing is the honest response.
+  const prevBoothType = useRef(boothType);
+
+  // Changing booth type changes which zones are legal, so a previous pick may
+  // no longer be valid. Compare against the previous VALUE rather than tracking
+  // "first run": that skips the mount pass (which would otherwise wipe a
+  // deep-linked selection) and any repeated effect invocation, while still
+  // clearing on a genuine change.
   useEffect(() => {
-    if (firstRun.current) {
-      firstRun.current = false;
-      return;
-    }
+    if (prevBoothType.current === boothType) return;
+    prevBoothType.current = boothType;
     setSelectedCodes([]);
     setMessage("");
   }, [boothType]);
@@ -48,6 +68,8 @@ export function BoothPicker({
     setMessage("");
     setSelectedCodes((current) => {
       if (current.includes(code)) return current.filter((c) => c !== code);
+      // Admin override: no zone/count rules, add freely.
+      if (!enforceRules) return [...current, code];
       const next = [...current, code];
       if (next.length > required) return [code]; // start over from the new pick
       if (next.length === required) {
@@ -61,7 +83,8 @@ export function BoothPicker({
     });
   }
 
-  if (!category) {
+  // Vendors must pick a booth type first; admins override without one.
+  if (!category && enforceRules) {
     return (
       <p className="text-sm text-muted-foreground">
         Choose a booth type above to pick your booth location.
@@ -74,11 +97,13 @@ export function BoothPicker({
       <input type="hidden" name="booth_codes" value={selectedCodes.join(",")} />
 
       <p className="text-sm text-muted-foreground">
-        {required === 1
-          ? `Select 1 booth in zone ${zones.join(" or ")}.`
-          : `Select 2 booths that sit next to each other in the same row, in zone ${zones.join(", ")}.`}{" "}
-        This is a request, not a reservation — we confirm your booth when we
-        accept your application. You may leave this blank.
+        {!enforceRules
+          ? "Click any booths to assign them to this vendor. Admin overrides ignore zone and count rules."
+          : `${
+              required === 1
+                ? `Select 1 booth in zone ${zones.join(" or ")}.`
+                : `Select 2 booths that sit next to each other in the same row, in zone ${zones.join(", ")}.`
+            } This is a request, not a reservation — we confirm your booth when we accept your application. You may leave this blank.`}
       </p>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -102,16 +127,16 @@ export function BoothPicker({
 
       <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
         <BoothMap
-          booths={booths}
+          booths={mapBooths}
           selected={selectedCodes}
-          mode="pick"
-          selectableZones={zones}
+          mode={enforceRules ? "pick" : "assign"}
+          selectableZones={enforceRules ? zones : null}
           hovered={hovered}
           onHover={setHovered}
           onSelect={toggle}
         />
         <BoothList
-          booths={booths}
+          booths={mapBooths}
           hovered={hovered}
           onHover={setHovered}
           selected={selectedCodes}

@@ -41,6 +41,28 @@ export function requiredCellCount(boothType: string): number {
   return boothType.includes("10' x 20'") ? 2 : 1;
 }
 
+/**
+ * Splits a desired booth selection against what an application currently holds,
+ * so a reassignment only touches what actually changed. Order-independent and
+ * dedupes the target. Pure so it can be unit-tested without a database.
+ */
+export function diffSelection(
+  current: string[],
+  target: string[]
+): { toRelease: string[]; toAdd: string[]; unchanged: string[] } {
+  const cur = new Set(current);
+  const seen = new Set<string>();
+  const toAdd: string[] = [];
+  const unchanged: string[] = [];
+  for (const code of target) {
+    if (seen.has(code)) continue;
+    seen.add(code);
+    (cur.has(code) ? unchanged : toAdd).push(code);
+  }
+  const toRelease = current.filter((code) => !seen.has(code));
+  return { toRelease, toAdd, unchanged };
+}
+
 export function validateSelection(
   boothType: string,
   codes: string[],

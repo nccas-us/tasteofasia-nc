@@ -12,7 +12,9 @@ import type { PublicBooth } from "@/lib/booth-map/present";
 import { CATEGORY_LABELS } from "@/lib/booth-map/rules";
 import { cn } from "@/lib/utils";
 
-export type BoothMapMode = "browse" | "pick" | "admin";
+// "pick" restricts clicks to available booths in the vendor's zones. "assign"
+// (admin) leaves every booth clickable so an admin can override any of them.
+export type BoothMapMode = "browse" | "pick" | "admin" | "assign";
 
 export interface BoothMapProps {
   booths: PublicBooth[];

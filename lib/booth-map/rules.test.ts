@@ -4,6 +4,7 @@ import {
   categoryForBoothType,
   requiredCellCount,
   validateSelection,
+  diffSelection,
   ZONES_BY_CATEGORY,
   type SelectableBooth,
 } from "./rules.ts";
@@ -100,4 +101,35 @@ test("rejects a duplicated code", () => {
 test("rejects an unrecognised booth type", () => {
   const r = validateSelection("Mystery booth", ["A15"], BOOTHS);
   assert.equal(r.ok, false);
+});
+
+test("diffSelection adds new codes and keeps unchanged ones", () => {
+  const { toRelease, toAdd, unchanged } = diffSelection(["A15"], ["A15", "A17"]);
+  assert.deepEqual(toRelease, []);
+  assert.deepEqual(toAdd, ["A17"]);
+  assert.deepEqual(unchanged, ["A15"]);
+});
+
+test("diffSelection releases codes dropped from the selection", () => {
+  const { toRelease, toAdd } = diffSelection(["A15", "A17"], ["A15"]);
+  assert.deepEqual(toRelease, ["A17"]);
+  assert.deepEqual(toAdd, []);
+});
+
+test("diffSelection clears everything when target is empty", () => {
+  const { toRelease, toAdd } = diffSelection(["C1", "C3"], []);
+  assert.deepEqual(toRelease.sort(), ["C1", "C3"]);
+  assert.deepEqual(toAdd, []);
+});
+
+test("diffSelection is a no-op when target equals current (order-independent)", () => {
+  const { toRelease, toAdd, unchanged } = diffSelection(["A15", "A17"], ["A17", "A15"]);
+  assert.deepEqual(toRelease, []);
+  assert.deepEqual(toAdd, []);
+  assert.deepEqual(unchanged.sort(), ["A15", "A17"]);
+});
+
+test("diffSelection dedupes a target that repeats a code", () => {
+  const { toAdd } = diffSelection([], ["F1", "F1"]);
+  assert.deepEqual(toAdd, ["F1"]);
 });

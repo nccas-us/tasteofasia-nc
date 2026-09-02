@@ -34,6 +34,20 @@ export default async function MyApplicationViewPage() {
   const performanceApps = performanceRes.data ?? [];
   const hasNone = vendorApps.length === 0 && performanceApps.length === 0;
 
+  // Which booth(s) each vendor application currently holds, for display and to
+  // seed the picker link.
+  const boothsByApp: Record<string, string[]> = {};
+  const vendorIds = vendorApps.map((a) => a.id);
+  if (vendorIds.length > 0) {
+    const { data: boothRows } = await supabase
+      .from("booths")
+      .select("code, application_id")
+      .in("application_id", vendorIds);
+    for (const row of boothRows ?? []) {
+      (boothsByApp[row.application_id] ??= []).push(row.code);
+    }
+  }
+
   return (
     <Section>
       <SectionHeading>My Applications</SectionHeading>
@@ -90,14 +104,26 @@ export default async function MyApplicationViewPage() {
                   />
                   <Detail label="Chairs" value={app.chairs} />
                   <Detail label="Tents" value={app.tents} />
+                  <Detail
+                    label="Booth Location"
+                    value={boothsByApp[app.id]?.join(" + ")}
+                  />
                 </dl>
 
-                <div className="mt-4">
+                <div className="mt-4 flex flex-wrap gap-3">
                   <Link
                     href={`/my-application/edit/${app.id}`}
                     className="inline-flex items-center rounded-md bg-brand-red px-4 py-2 text-sm font-medium text-white hover:bg-brand-red/90"
                   >
                     Edit Application
+                  </Link>
+                  <Link
+                    href={`/my-application/booth/${app.id}`}
+                    className="inline-flex items-center rounded-md border border-brand-red px-4 py-2 text-sm font-medium text-brand-red hover:bg-brand-red/5"
+                  >
+                    {boothsByApp[app.id]?.length
+                      ? "Change Booth"
+                      : "Select Booth"}
                   </Link>
                 </div>
               </div>
