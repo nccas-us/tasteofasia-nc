@@ -28,7 +28,15 @@ export const SOCIAL_LINKS = [
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Plan Your Visit", href: "/plan-your-visit" },
-  { label: "Vendors", href: "/vendors" },
+  {
+    label: "Vendors",
+    href: "/vendors",
+    children: [
+      { label: "Vendor Info", href: "/vendors" },
+      { label: "Vendor Application", href: "/vendor-registration" },
+      { label: "Booth Map", href: "/booth-map" },
+    ],
+  },
   { label: "Performances", href: "/performances" },
   { label: "Sponsors", href: "/sponsors" },
   { label: "About", href: "/about" },
