@@ -382,6 +382,38 @@ export function BoothMap({
             Power outlet
           </text>
         </g>
+
+        {/* Hover tooltip: the vendor name of a taken booth. */}
+        {(() => {
+          if (!hovered) return null;
+          const geo = BOOTHS.find((b) => b.code === hovered);
+          const name = statusByCode.get(hovered)?.vendorName;
+          if (!geo || !name) return null;
+          const cx = geo.x + geo.w / 2;
+          const fs = 9;
+          const w = Math.max(30, name.length * fs * 0.55 + 8);
+          const h = fs + 7;
+          const tx = Math.max(
+            MAP_VIEWBOX.x + 2,
+            Math.min(cx - w / 2, MAP_VIEWBOX.x + MAP_VIEWBOX.w - w - 2)
+          );
+          const ty = geo.y - h - 4;
+          return (
+            <g style={{ pointerEvents: "none" }}>
+              <rect x={tx} y={ty} width={w} height={h} rx={3} fill="#1F2937" />
+              <text
+                x={tx + w / 2}
+                y={ty + h / 2}
+                textAnchor="middle"
+                dominantBaseline="central"
+                fontSize={fs}
+                fill="#ffffff"
+              >
+                {name}
+              </text>
+            </g>
+          );
+        })()}
       </svg>
     </div>
   );
