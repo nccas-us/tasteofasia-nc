@@ -20,18 +20,32 @@ function attr(source, name) {
   return m ? m[1] : null;
 }
 
-function decodeLabel(raw) {
+export function decodeLabel(raw) {
   if (!raw) return "";
-  return raw
+
+  // Layer 1 (XML): Decode entities, ampersand last to avoid double-decoding
+  let text = raw
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+
+  // Strip HTML tags (empty string, not spaces, to preserve word boundaries)
+  text = text.replace(/<[^>]+>/g, "");
+
+  // Layer 2 (HTML): Decode entities again, ampersand last
+  text = text
     .replace(/&nbsp;/g, " ")
     .replace(/ /g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/<[^>]+>/g, "")
-    .trim();
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+
+  // Collapse whitespace and trim
+  return text.replace(/\s+/g, " ").trim();
 }
 
 function styleValue(style, key) {

@@ -4,6 +4,7 @@ import {
   parseBooths,
   parseLandmarks,
   computeAdjacency,
+  decodeLabel,
   ADJACENCY_MAX_DISTANCE,
 } from "./parse.mjs";
 
@@ -122,4 +123,32 @@ test("parses landmarks and classifies them by shape and colour", () => {
   const stage = marks.find((m) => m.kind === "stage");
   assert.equal(stage.rotation, -40);
   assert.equal(stage.label, "Stage");
+});
+
+test("decodeLabel handles double-encoded HTML (XML layer then HTML layer)", () => {
+  const doubleEncoded = "&lt;font style=&quot;...&quot;&gt;&lt;b&gt;Rest&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;...&quot;&gt;&lt;b&gt;Room&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;";
+  assert.equal(decodeLabel(doubleEncoded), "Rest Room");
+});
+
+test("parses the real double-encoded restroom landmark", () => {
+  const doubleEncoded = "&lt;font style=&quot;...&quot;&gt;&lt;b&gt;Rest&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;...&quot;&gt;&lt;b&gt;Room&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;";
+  const fixture = `<?xml version="1.0" encoding="UTF-8"?>
+<mxfile><diagram><mxGraphModel><root>
+  <mxCell id="0" />
+  <mxCell id="r1" style="text;html=1;fillColor=none;" value="${doubleEncoded}" vertex="1">
+    <mxGeometry height="30" width="60" x="10" y="10" as="geometry" />
+  </mxCell>
+</root></mxGraphModel></diagram></mxfile>`;
+  const marks = parseLandmarks(fixture);
+  assert.equal(marks.length, 1);
+  assert.equal(marks[0].kind, "restroom");
+  assert.equal(marks[0].label, "Rest Room");
+});
+
+test("strip HTML tags with empty string to preserve word boundaries (no double spaces)", () => {
+  const legend = "&lt;span style=&quot;color: rgb(31, 41, 55); text-align: start; background-color: rgba(255, 255, 255, 0.45);&quot;&gt;&lt;font style=&quot;font-size: 12px;&quot; face=&quot;Helvetica&quot;&gt;&lt;b style=&quot;&quot;&gt;Bazaar/Merchandise&lt;/b&gt;&lt;/font&gt;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(31, 41, 55); text-align: start; background-color: rgba(255, 255, 255, 0.45);&quot;&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;&lt;b style=&quot;&quot;&gt;/Exhibitor Booth&lt;/b&gt;&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;";
+  const decoded = decodeLabel(legend);
+  assert.equal(decoded, "Bazaar/Merchandise/Exhibitor Booth");
+  // Verify no spurious internal double space (which would occur if tags were replaced with spaces)
+  assert.ok(!decoded.includes("  "));
 });
