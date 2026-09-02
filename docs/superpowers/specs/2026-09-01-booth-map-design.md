@@ -177,6 +177,38 @@ would overlap its neighbours. The map shows booth codes only; a scrollable side
 panel pairs each taken booth with its vendor. Hovering or tapping a booth
 highlights the matching row, and hovering a row highlights the booth.
 
+### D8. Every map is clickable; what a click means depends on the surface
+
+The map is interactive on all three surfaces, not only inside the application
+form. A booth is always focusable and clickable; the consequence differs:
+
+| Surface | Click does |
+|---|---|
+| Public `/booth-map` | Selects the booth and opens a detail panel: code, zone, category, status, and vendor name when confirmed. If the booth is available the panel offers **Apply for this booth**. |
+| Vendor form picker | Adds or removes the booth from the selection, subject to the zone, count and adjacency rules. Only available booths in matching zones are clickable. |
+| Admin `/admin/booths` | Selects the booth and opens a panel to assign it to an application, release it, or block it with a reason. |
+
+The map component therefore takes a `mode` of `"browse"`, `"pick"` or `"admin"`
+rather than inferring intent from whether a selection handler was passed.
+Out-of-zone dimming applies only in `"pick"` mode — on the public and admin maps
+every booth is live, because there is no vendor whose booth type could dim one.
+
+### D9. Applying from the map deep-links into the form
+
+**Apply for this booth** navigates to `/vendor-registration?booth=A7`. The form
+reads the parameter, presets the booth type to the **10x10** variant of that
+booth's category, and pre-selects the booth in the picker.
+
+Presetting 10x10 is what makes the arriving selection immediately valid: a
+10x10 booth needs exactly one cell, which is what the visitor clicked. Choosing
+the 10x20 variant in the form clears the selection and asks for two adjacent
+cells, which is correct — one cell is no longer a legal selection for that type.
+
+An unknown, malformed, or already-taken code in the parameter is ignored
+silently and the form renders as though no parameter were present. The query
+string is a convenience, never a source of authority: the same server-side
+validation and compare-and-swap claim run regardless of how the vendor arrived.
+
 ## Data model
 
 ```sql
@@ -269,9 +301,13 @@ A single inline SVG, `viewBox="102 123 643 862"`:
 | Available | Solid zone color, clickable |
 | Selected by this vendor | `--brand-gold` `#F9A825` fill, thick `--brand-ink` outline |
 | Requested by another | Zone color at 35% opacity, diagonal hatch pattern |
-| Confirmed | Solid `--brand-ink` grey, not clickable |
+| Confirmed | Solid `--brand-ink` grey |
 | Blocked | Grey with a cross-hatch |
-| Wrong zone for this vendor | 15% opacity, `pointer-events: none` |
+| Wrong zone for this vendor (`pick` mode only) | 15% opacity, `pointer-events: none` |
+
+Per D8, "not clickable" applies only in `pick` mode. On the public and admin maps
+a confirmed or blocked booth is still clickable, because inspecting it is the
+point.
 
 Status is carried by outline weight and hatch fill as well as hue. With six zone
 colors already in use, hue alone cannot also encode status legibly, and hatching
@@ -294,9 +330,11 @@ visually-hidden paragraph.
 | `lib/booth-map/rules.ts` | booth_type -> category, cell count, adjacency validation |
 | `lib/validators/booth.ts` | Zod schema for booth selection |
 | `lib/actions/booth.ts` | `claimBooths`, `releaseBooths`, `adminAssignBooth` |
-| `components/booth-map/booth-map.tsx` | Client: the SVG, pan/zoom, hover, selection |
+| `components/booth-map/booth-map.tsx` | Client: the SVG, pan/zoom, hover, click modes |
 | `components/booth-map/booth-list.tsx` | Side panel, cross-highlights with the map |
+| `components/booth-map/booth-detail.tsx` | Detail panel for a clicked booth, with the apply link |
 | `components/booth-map/booth-picker.tsx` | Selection rules + hidden form input |
+| `components/booth-map/admin-booth-panel.tsx` | Admin assign / release / block controls |
 | `app/booth-map/page.tsx` | Public read-only browse view |
 | `app/admin/booths/page.tsx` | Admin overview and assignment |
 | `sql/create_booths.sql` | Generated table + RLS + 91 seed rows |
