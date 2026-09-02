@@ -327,60 +327,60 @@ export function BoothMap({
           );
         })}
 
-        {/* Legend, in the open band northeast of the restroom (above the booths). */}
+        {/* Legend, narrow so it covers the painted walkway without spilling
+            over the Stage or Restroom. The long Bazaar label wraps below its
+            swatches. */}
         <g aria-hidden="true" style={{ pointerEvents: "none" }}>
           <rect
-            x={528}
+            x={622}
             y={570}
-            width={212}
-            height={152}
+            width={120}
+            height={148}
             rx={6}
             fill="#ffffff"
             fillOpacity={0.92}
             stroke="#1F2937"
             strokeWidth={0.6}
           />
-          <text x={538} y={589} fontSize={12} fontWeight="bold" fill="#1F2937">
+          <text x={630} y={586} fontSize={11} fontWeight="bold" fill="#1F2937">
             Legend
           </text>
-          {(
-            [
-              { y: 608, swatches: [["sq", "#d80073"], ["sq", "#1ba1e2"]], label: "Food Booth", fs: 10 },
-              { y: 630, swatches: [["sq", "#6a00ff"], ["sq", "#FF9933"], ["sq", "#60a917"]], label: "Bazaar / Merchandise / Exhibitor", fs: 8 },
-              { y: 652, swatches: [["rect", "#a20025"]], label: "Food Truck", fs: 10 },
-              { y: 674, swatches: [["rect", "#e3c800"]], label: "Stage", fs: 10 },
-              { y: 696, swatches: [["circle", "#FF0000"]], label: "Power outlet", fs: 10 },
-            ] as { y: number; swatches: [string, string][]; label: string; fs: number }[]
-          ).map((row) => {
-            const els: React.ReactNode[] = [];
-            let sx = 538;
-            for (const [shape, color] of row.swatches) {
-              if (shape === "circle") {
-                els.push(<circle key={sx} cx={sx + 6} cy={row.y} r={5} fill={color} />);
-                sx += 16;
-              } else if (shape === "rect") {
-                els.push(<rect key={sx} x={sx} y={row.y - 5} width={16} height={10} fill={color} />);
-                sx += 22;
-              } else {
-                els.push(<rect key={sx} x={sx} y={row.y - 6} width={12} height={12} fill={color} />);
-                sx += 16;
-              }
-            }
-            return (
-              <g key={row.y}>
-                {els}
-                <text
-                  x={sx + 4}
-                  y={row.y}
-                  dominantBaseline="central"
-                  fontSize={row.fs}
-                  fill="#1F2937"
-                >
-                  {row.label}
-                </text>
-              </g>
-            );
-          })}
+
+          {/* Food Booth */}
+          <rect x={630} y={596} width={12} height={12} fill="#d80073" />
+          <rect x={646} y={596} width={12} height={12} fill="#1ba1e2" />
+          <text x={664} y={602} dominantBaseline="central" fontSize={10} fill="#1F2937">
+            Food Booth
+          </text>
+
+          {/* Bazaar / Merchandise / Exhibitor — label wrapped below the swatches */}
+          <rect x={630} y={616} width={12} height={12} fill="#6a00ff" />
+          <rect x={646} y={616} width={12} height={12} fill="#FF9933" />
+          <rect x={662} y={616} width={12} height={12} fill="#60a917" />
+          <text x={630} y={640} fontSize={8} fill="#1F2937">
+            Bazaar / Merchandise /
+          </text>
+          <text x={630} y={650} fontSize={8} fill="#1F2937">
+            Exhibitor
+          </text>
+
+          {/* Food Truck */}
+          <rect x={630} y={661} width={16} height={10} fill="#a20025" />
+          <text x={652} y={666} dominantBaseline="central" fontSize={10} fill="#1F2937">
+            Food Truck
+          </text>
+
+          {/* Stage */}
+          <rect x={630} y={679} width={16} height={10} fill="#e3c800" />
+          <text x={652} y={684} dominantBaseline="central" fontSize={10} fill="#1F2937">
+            Stage
+          </text>
+
+          {/* Power outlet */}
+          <circle cx={636} cy={702} r={5} fill="#FF0000" />
+          <text x={648} y={702} dominantBaseline="central" fontSize={10} fill="#1F2937">
+            Power outlet
+          </text>
         </g>
       </svg>
     </div>
