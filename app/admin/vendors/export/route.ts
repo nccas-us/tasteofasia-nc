@@ -12,6 +12,19 @@ export async function GET() {
     return new Response("Failed to fetch vendor applications", { status: 500 });
   }
 
+  // Booth code(s) assigned to each application, for the Booth # column.
+  const boothByVendor: Record<string, string[]> = {};
+  const vendorIds = vendors.map((v) => v.id);
+  if (vendorIds.length > 0) {
+    const { data: boothRows } = await supabase
+      .from("booths")
+      .select("code, application_id")
+      .in("application_id", vendorIds);
+    for (const row of boothRows ?? []) {
+      (boothByVendor[row.application_id] ??= []).push(row.code);
+    }
+  }
+
   const rows = vendors.map((v) => ({
     "Business Name": v.business_name ?? "",
     "First & Last Name": v.first_last_name ?? "",
@@ -22,6 +35,7 @@ export async function GET() {
     "Non-Profit": v.is_nonprofit ?? "",
     "Items Selling": v.items_selling ?? "",
     "Booth Type": v.booth_type ?? "",
+    "Booth #": (boothByVendor[v.id] ?? []).join(", "),
     "Service Window": v.service_window ?? "",
     "Truck Dimensions": v.truck_dimensions ?? "",
     Tables: v.tables ?? 0,
