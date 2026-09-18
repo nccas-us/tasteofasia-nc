@@ -8,6 +8,7 @@ import {
   performanceApplicationSchema,
   DISCLOSURE_ITEMS,
 } from "@/lib/validators/performance";
+import { PERFORMANCE_REGISTRATION_CLOSED } from "@/lib/constants";
 
 export type PerformanceFormState = {
   success: boolean;
@@ -104,6 +105,17 @@ export async function submitPerformanceApplication(
   _prev: PerformanceFormState,
   formData: FormData
 ): Promise<PerformanceFormState> {
+  // Registration is closed once the deadline passes. The page hides the form,
+  // but the action refuses submissions too so a stale or crafted request
+  // cannot slip an application in.
+  if (PERFORMANCE_REGISTRATION_CLOSED) {
+    return {
+      success: false,
+      message:
+        "Performance registration is closed for this year. Please apply early next year.",
+    };
+  }
+
   const values = extractValues(formData);
 
   const result = performanceApplicationSchema.safeParse(

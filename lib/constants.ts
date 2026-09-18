@@ -10,6 +10,16 @@ export const SITE = {
     "Taste of Asia NC brings together local restaurants, food vendors, cultural organizations, artists, performers, families, and community partners for a full-day celebration of Asian culture and community.",
 } as const;
 
+/**
+ * Performance registration is closed for the year once the deadline has
+ * passed. Flip this back to false when applications reopen for the next
+ * festival (and update PERFORMANCE_REGISTRATION_DEADLINE).
+ */
+export const PERFORMANCE_REGISTRATION_CLOSED: boolean = true;
+
+/** The deadline that just passed, shown on the closed notice. */
+export const PERFORMANCE_REGISTRATION_DEADLINE = "September 7, 2026";
+
 export const SOCIAL_LINKS = [
   {
     name: "Facebook",
