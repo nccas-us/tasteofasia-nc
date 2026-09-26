@@ -37,7 +37,14 @@ export const SOCIAL_LINKS = [
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Plan Your Visit", href: "/plan-your-visit" },
+  {
+    label: "Plan Your Visit",
+    href: "/plan-your-visit",
+    children: [
+      { label: "Visitor Info", href: "/plan-your-visit" },
+      { label: "Parking Map", href: "/parking-map" },
+    ],
+  },
   {
     label: "Vendors",
     href: "/vendors",
@@ -52,7 +59,14 @@ export const NAV_LINKS = [
       },
     ],
   },
-  { label: "Performances", href: "/performances" },
+  {
+    label: "Performances",
+    href: "/performances",
+    children: [
+      { label: "Performance Info", href: "/performances" },
+      { label: "Stage Schedule", href: "/program" },
+    ],
+  },
   { label: "Sponsors", href: "/sponsors" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
