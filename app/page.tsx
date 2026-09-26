@@ -12,6 +12,10 @@ import {
   Users,
   Heart,
   Megaphone,
+  Map as MapIcon,
+  CalendarDays,
+  SquareParking,
+  Download,
 } from "lucide-react";
 
 const SOCIAL_ICONS = {
@@ -51,7 +55,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden py-24 text-center text-white md:py-36"
+      <section className="relative overflow-hidden py-16 text-center text-white md:py-20"
         style={{
           background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #1F2937 100%)",
         }}
@@ -90,25 +94,32 @@ export default function HomePage() {
             {SITE.tagline}
           </p>
           <p className="mt-2 text-sm text-white/60">{SITE.location}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/plan-your-visit"
-              className={cn(buttonVariants({ size: "lg" }), "glass-btn !bg-brand-red/80 text-white !border-brand-red/30 hover:!bg-brand-red transition-all duration-300 hover:scale-105")}
-            >
-              Plan Your Visit
-            </Link>
-            <Link
-              href="/vendor-registration"
-              className={cn(buttonVariants({ size: "lg" }), "glass-btn !bg-brand-red/80 text-white !border-brand-red/30 hover:!bg-brand-red transition-all duration-300 hover:scale-105")}
-            >
-              Vendor Application
-            </Link>
-            <Link
-              href="/performance-registration"
-              className={cn(buttonVariants({ size: "lg" }), "glass-btn !bg-brand-red/80 text-white !border-brand-red/30 hover:!bg-brand-red transition-all duration-300 hover:scale-105")}
-            >
-              Performance Registration
-            </Link>
+          <div className="mx-auto mt-10 grid max-w-6xl gap-5 text-left md:grid-cols-2 lg:grid-cols-3">
+            <GuideCard
+              icon={SquareParking}
+              title="Parking Map"
+              description="Eight public parking decks and lots around Moore Square, plus the GoRaleigh Station bus stop."
+              href="/parking-map"
+              cta="View Parking Map"
+              pdf="/parking-map.pdf"
+              className="md:col-span-2 lg:col-span-1"
+            />
+            <GuideCard
+              icon={MapIcon}
+              title="Booth Map & Vendor Directory"
+              description="Find every food, bazaar, and food truck booth, plus First Aid, Information, and Check-in."
+              href="/booth-map"
+              cta="View Booth Map"
+              pdf="/booth-map-with-directory.pdf"
+            />
+            <GuideCard
+              icon={CalendarDays}
+              title="Stage Performance Schedule"
+              description="44 performances on the main stage, from the 11:00 AM opening ceremony to the grand finale."
+              href="/program"
+              cta="View Schedule"
+              pdf="/performance-programs.pdf"
+            />
           </div>
         </div>
       </section>
@@ -207,6 +218,54 @@ export default function HomePage() {
         </div>
       </section>
     </>
+  );
+}
+
+/** A Festival Day Guide card, styled for the dark hero background. */
+function GuideCard({
+  icon: Icon,
+  title,
+  description,
+  href,
+  cta,
+  pdf,
+  className,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  description: string;
+  href: string;
+  cta: string;
+  pdf: string;
+  className?: string;
+}) {
+  return (
+    <div className={cn("flex flex-col rounded-2xl bg-white/10 p-6 ring-1 ring-white/20 backdrop-blur transition-all duration-300 hover:bg-white/15", className)}>
+      <div className="flex items-center gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gold/20">
+          <Icon className="h-5 w-5 text-brand-gold" />
+        </span>
+        <h2 className="text-lg font-semibold text-white">{title}</h2>
+      </div>
+      <p className="mt-3 flex-1 text-sm text-white/75">{description}</p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Link
+          href={href}
+          className={cn(buttonVariants(), "glass-btn !bg-brand-red/80 text-white !border-brand-red/30 hover:!bg-brand-red transition-all duration-300 hover:scale-[1.02]")}
+        >
+          {cta}
+        </Link>
+        <a
+          href={pdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(buttonVariants({ variant: "outline" }), "gap-2 !border-white/30 !bg-transparent text-white hover:!bg-white/10 hover:text-white")}
+        >
+          <Download className="h-4 w-4" />
+          Download PDF
+        </a>
+      </div>
+    </div>
   );
 }
 

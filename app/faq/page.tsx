@@ -34,7 +34,7 @@ const FAQS = [
   },
   {
     q: "Where can I park?",
-    a: "Parking details will be announced closer to the event.",
+    a: "Public parking decks and lots surround Moore Square, including the Moore Square Parking Deck and Moore Square Lot. See the Parking Map under Plan Your Visit for all locations.",
   },
   {
     q: "Who should I contact for sponsorship?",
