@@ -10,12 +10,16 @@ export const metadata: Metadata = {
   description: `Parking near Moore Square for ${SITE.name}.`,
 };
 
-// Labeled lots on the map, from docs/TOA_Visit_Information_Map.drawio.xml.
+// Parking lots labeled on the map (public/images/parking-map-v10.png).
 const PARKING_LOTS = [
   "Moore Square Parking Deck",
   "Moore Square Lot",
   "Wilmington Street Station Parking",
   "Blount Morgan Public Parking",
+  "313 S Wilmington St Parking",
+  "Power Parking - Hargett Lot",
+  "319 E Martin St Parking",
+  "McLaurin Parking",
 ];
 
 export default function ParkingMapPage() {
@@ -28,9 +32,9 @@ export default function ParkingMapPage() {
       </p>
 
       <div className="glass mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl p-2">
-        <a href="/images/parking-map-v4.png" target="_blank" rel="noopener noreferrer">
+        <a href="/images/parking-map-v10.png" target="_blank" rel="noopener noreferrer">
           <Image
-            src="/images/parking-map-v4.png"
+            src="/images/parking-map-v10.png"
             alt="Street map of downtown Raleigh around Moore Square, showing the festival booth layout, nearby public parking lots and decks, and the GoRaleigh Station bus stop."
             width={823}
             height={721}
@@ -61,8 +65,7 @@ export default function ParkingMapPage() {
           from Moore Square.
         </p>
         <p className="mt-4 text-sm">
-          Additional public parking is marked on the map. The festival is inside
-          Moore Square, bounded by E Hargett St and E Martin St. See the{" "}
+          The festival is inside Moore Square, bounded by E Hargett St and E Martin St. See the{" "}
           <Link href="/booth-map" className="font-medium text-brand-red underline">
             Booth Map
           </Link>{" "}
