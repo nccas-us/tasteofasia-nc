@@ -14,6 +14,7 @@ import {
   Megaphone,
   Map as MapIcon,
   CalendarDays,
+  SquareParking,
   Download,
 } from "lucide-react";
 
@@ -93,7 +94,16 @@ export default function HomePage() {
             {SITE.tagline}
           </p>
           <p className="mt-2 text-sm text-white/60">{SITE.location}</p>
-          <div className="mx-auto mt-10 grid max-w-4xl gap-5 text-left md:grid-cols-2">
+          <div className="mx-auto mt-10 grid max-w-6xl gap-5 text-left md:grid-cols-2 lg:grid-cols-3">
+            <GuideCard
+              icon={SquareParking}
+              title="Parking Map"
+              description="Eight public parking decks and lots around Moore Square, plus the GoRaleigh Station bus stop."
+              href="/parking-map"
+              cta="View Parking Map"
+              pdf="/parking-map.pdf"
+              className="md:col-span-2 lg:col-span-1"
+            />
             <GuideCard
               icon={MapIcon}
               title="Booth Map & Vendor Directory"
@@ -219,6 +229,7 @@ function GuideCard({
   href,
   cta,
   pdf,
+  className,
 }: {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
@@ -226,9 +237,10 @@ function GuideCard({
   href: string;
   cta: string;
   pdf: string;
+  className?: string;
 }) {
   return (
-    <div className="flex flex-col rounded-2xl bg-white/10 p-6 ring-1 ring-white/20 backdrop-blur transition-all duration-300 hover:bg-white/15">
+    <div className={cn("flex flex-col rounded-2xl bg-white/10 p-6 ring-1 ring-white/20 backdrop-blur transition-all duration-300 hover:bg-white/15", className)}>
       <div className="flex items-center gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gold/20">
           <Icon className="h-5 w-5 text-brand-gold" />
