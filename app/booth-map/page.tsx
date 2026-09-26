@@ -23,7 +23,6 @@ export default async function BoothMapPage() {
       <SectionHeading>Booth Map</SectionHeading>
       <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
         Moore Square, October 3 2026. Click any booth to see its details.
-        Booths shown in grey are already taken.
       </p>
       <div className="mt-8">
         <BoothMapBrowser booths={booths} />

@@ -15,7 +15,7 @@ export interface BoothGeometry {
 }
 
 export interface Landmark {
-  kind: "power" | "stage" | "restroom";
+  kind: "power" | "stage" | "restroom" | "loading";
   x: number;
   y: number;
   w: number;
@@ -108,7 +108,8 @@ export const BOOTHS: BoothGeometry[] = [
   { code: "D8", zone: "D", category: "bazaar", x: 332.05, y: 736.79, w: 20, h: 20, rotation: -40, adjacent: ["D6"] },
   { code: "D9", zone: "D", category: "bazaar", x: 330.98, y: 695.88, w: 20, h: 20, rotation: -40, adjacent: ["D11","D7"] },
   { code: "D11", zone: "D", category: "bazaar", x: 347.98, y: 681.88, w: 20, h: 20, rotation: -40, adjacent: ["D13","D9"] },
-  { code: "D10", zone: "D", category: "bazaar", x: 366.78, y: 708.88, w: 20, h: 20, rotation: -40, adjacent: [] },
+  { code: "D10", zone: "D", category: "bazaar", x: 366.78, y: 708.88, w: 20, h: 20, rotation: -40, adjacent: ["D12"] },
+  { code: "D12", zone: "D", category: "bazaar", x: 383.78, y: 694.88, w: 20, h: 20, rotation: -40, adjacent: ["D10"] },
   { code: "D13", zone: "D", category: "bazaar", x: 364.98, y: 667.88, w: 20, h: 20, rotation: -40, adjacent: ["D11"] },
   { code: "E0", zone: "E", category: "bazaar", x: 532.97, y: 552.87, w: 20, h: 20, rotation: -45, adjacent: [] },
   { code: "E1", zone: "E", category: "bazaar", x: 489.14, y: 549.14, w: 20, h: 20, rotation: -45, adjacent: ["E3"] },
@@ -122,14 +123,6 @@ export const BOOTHS: BoothGeometry[] = [
   { code: "E9", zone: "E", category: "bazaar", x: 546.89, y: 479.86, w: 20, h: 20, rotation: -55, adjacent: ["E11","E7"] },
   { code: "E11", zone: "E", category: "bazaar", x: 558.89, y: 461.79, w: 20, h: 20, rotation: -55, adjacent: ["E13","E9"] },
   { code: "E13", zone: "E", category: "bazaar", x: 571.89, y: 443.79, w: 20, h: 20, rotation: -55, adjacent: ["E11"] },
-  { code: "F1", zone: "F", category: "food_truck", x: 164.96, y: 903.79, w: 41.03, h: 18.94, rotation: 0, adjacent: [] },
-  { code: "F2", zone: "F", category: "food_truck", x: 217.04, y: 903.79, w: 41.03, h: 18.94, rotation: 0, adjacent: [] },
-  { code: "F3", zone: "F", category: "food_truck", x: 267.81, y: 903.79, w: 41.03, h: 18.94, rotation: 0, adjacent: [] },
-  { code: "F4", zone: "F", category: "food_truck", x: 318.53, y: 903.79, w: 41.03, h: 18.94, rotation: 0, adjacent: [] },
-  { code: "F5", zone: "F", category: "food_truck", x: 368.68, y: 903.79, w: 41.03, h: 18.94, rotation: 0, adjacent: [] },
-  { code: "F6", zone: "F", category: "food_truck", x: 443.96, y: 903.79, w: 41.03, h: 18.94, rotation: 0, adjacent: [] },
-  { code: "F7", zone: "F", category: "food_truck", x: 499.71, y: 903.79, w: 41.03, h: 18.94, rotation: 0, adjacent: [] },
-  { code: "F8", zone: "F", category: "food_truck", x: 554.86, y: 903.79, w: 41.03, h: 18.94, rotation: 0, adjacent: [] },
   { code: "F9", zone: "F", category: "food_truck", x: 153.93, y: 845.79, w: 41.03, h: 18.94, rotation: -30, adjacent: [] },
   { code: "F10", zone: "F", category: "food_truck", x: 196.21, y: 821.85, w: 41.03, h: 18.94, rotation: -30, adjacent: [] },
   { code: "F11", zone: "F", category: "food_truck", x: 640.96, y: 379.31, w: 41.03, h: 18.94, rotation: -60, adjacent: [] },
@@ -137,6 +130,8 @@ export const BOOTHS: BoothGeometry[] = [
 ];
 
 export const LANDMARKS: Landmark[] = [
+  // Spans the former food truck slots F1–F5 along the bottom edge.
+  { kind: "loading", x: 164.96, y: 903.79, w: 244.75, h: 18.94, rotation: 0, label: "Loading and Unloading Zone" },
   { kind: "stage", x: 443.96, y: 656, w: 80, h: 40, rotation: -40, label: "Stage" },
   { kind: "power", x: 160.79, y: 799.79, w: 18.71, h: 18.71, rotation: 0, label: null },
   { kind: "power", x: 120, y: 865, w: 18.71, h: 18.71, rotation: 0, label: null },
