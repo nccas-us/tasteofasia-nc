@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Bus } from "lucide-react";
 import { Section, SectionHeading } from "@/components/site/section";
 import { SITE } from "@/lib/constants";
 
@@ -27,10 +28,10 @@ export default function ParkingMapPage() {
       </p>
 
       <div className="glass mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl p-2">
-        <a href="/images/parking-map.png" target="_blank" rel="noopener noreferrer">
+        <a href="/images/parking-map-v4.png" target="_blank" rel="noopener noreferrer">
           <Image
-            src="/images/parking-map.png"
-            alt="Street map of downtown Raleigh around Moore Square, showing the festival booth layout and nearby public parking lots and decks."
+            src="/images/parking-map-v4.png"
+            alt="Street map of downtown Raleigh around Moore Square, showing the festival booth layout, nearby public parking lots and decks, and the GoRaleigh Station bus stop."
             width={823}
             height={721}
             priority
@@ -54,6 +55,11 @@ export default function ParkingMapPage() {
             </li>
           ))}
         </ul>
+        <p className="mt-4 flex items-center gap-2">
+          <Bus className="h-6 w-6 shrink-0 rounded bg-[#1565C0] p-1 text-white" />
+          Taking the bus? GoRaleigh Station is marked on the map, a short walk
+          from Moore Square.
+        </p>
         <p className="mt-4 text-sm">
           Additional public parking is marked on the map. The festival is inside
           Moore Square, bounded by E Hargett St and E Martin St. See the{" "}
