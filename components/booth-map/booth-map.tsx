@@ -44,7 +44,7 @@ const SERVICE_LABELS: Record<ServiceKind, string> = {
 };
 // Booths whose vendors need electricity; they get a lightning-bolt badge.
 const POWER_BOOTHS = new Set([
-  "A7", "A9", "A11", "A17", "A19", "A25", "A27", "A29", "B9", "B19",
+  "A9", "A17", "A19", "A25", "A27", "A29", "B9", "B19",
 ]);
 
 const FIRST_AID_RED = "#D32F2F";

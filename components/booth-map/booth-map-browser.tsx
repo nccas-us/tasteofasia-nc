@@ -52,7 +52,9 @@ export function BoothMapBrowser({
             setActiveCode((current) => (current === code ? null : code))
           }
         />
-        <div className="space-y-3">
+        {/* On wide screens the list fills the map's height and scrolls,
+            instead of stretching the row. */}
+        <div className="flex flex-col gap-3">
           {activeCode &&
             (renderPanel ? (
               renderPanel(activeCode, activeBooth, close)
@@ -60,15 +62,18 @@ export function BoothMapBrowser({
               <BoothDetail code={activeCode} booth={activeBooth} onClose={close} />
             ))}
           <h3 className="font-semibold text-brand-ink">All Booths</h3>
-          <BoothList
-            booths={booths}
-            hovered={hovered}
-            onHover={setHovered}
-            selected={activeCode ? [activeCode] : []}
-            onSelect={(code) =>
-              setActiveCode((current) => (current === code ? null : code))
-            }
-          />
+          <div className="lg:relative lg:min-h-[300px] lg:flex-1">
+            <BoothList
+              booths={booths}
+              hovered={hovered}
+              onHover={setHovered}
+              selected={activeCode ? [activeCode] : []}
+              onSelect={(code) =>
+                setActiveCode((current) => (current === code ? null : code))
+              }
+              className="lg:absolute lg:inset-0 lg:max-h-none"
+            />
+          </div>
         </div>
       </div>
 
