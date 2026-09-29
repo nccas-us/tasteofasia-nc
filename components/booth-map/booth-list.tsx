@@ -20,17 +20,24 @@ export function BoothList({
   onHover,
   selected = [],
   onSelect,
+  className,
 }: {
   booths: PublicBooth[];
   hovered: string | null;
   onHover: (code: string | null) => void;
   selected?: string[];
   onSelect?: (code: string) => void;
+  className?: string;
 }) {
   const byCode = new Map(booths.map((b) => [b.code, b]));
 
   return (
-    <ul className="max-h-[600px] divide-y divide-gray-100 overflow-y-auto rounded-2xl border border-gray-200">
+    <ul
+      className={cn(
+        "max-h-[600px] divide-y divide-gray-100 overflow-y-auto rounded-2xl border border-gray-200",
+        className
+      )}
+    >
       {BOOTHS.map((g) => {
         const live = byCode.get(g.code);
         const status = live?.status ?? "available";
