@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Download } from "lucide-react";
+import { Download, Mic } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/site/section";
 import { PROGRAM, PROGRAM_PDF, type ProgramBlock } from "@/content/program";
@@ -59,22 +59,54 @@ function ProgramBlockCard({ block }: { block: ProgramBlock }) {
         {block.subtitle && (
           <span className="text-sm text-muted-foreground">{block.subtitle}</span>
         )}
+        {block.mcs && <McLine mcs={block.mcs} className="basis-full" />}
       </div>
       {block.items.length > 0 && (
         <ol className="divide-y divide-brand-ink/5">
-          {block.items.map((item) => (
-            <li key={item.no} className="flex gap-3 px-4 py-2.5 text-sm">
-              <span className="w-6 shrink-0 text-right font-semibold text-muted-foreground">
-                {item.no}
-              </span>
-              <div>
-                <p className="font-medium text-brand-ink">{item.title}</p>
-                <p className="text-muted-foreground">{item.performer}</p>
-              </div>
-            </li>
-          ))}
+          {block.items.map((item) => {
+            const shift = block.mcShifts?.find((s) => s.startsAt === item.no);
+            return (
+              <li key={item.no}>
+                {shift && (
+                  <div className="bg-brand-gold/15 px-4 py-2">
+                    <McLine mcs={shift.mcs} time={shift.time} />
+                  </div>
+                )}
+                <div className="flex gap-3 px-4 py-2.5 text-sm">
+                  <span className="w-6 shrink-0 text-right font-semibold text-muted-foreground">
+                    {item.no}
+                  </span>
+                  <div>
+                    <p className="font-medium text-brand-ink">{item.title}</p>
+                    <p className="text-muted-foreground">{item.performer}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       )}
     </div>
+  );
+}
+
+function McLine({
+  mcs,
+  time,
+  className,
+}: {
+  mcs: string[];
+  time?: string;
+  className?: string;
+}) {
+  return (
+    <p className={cn("flex items-center gap-1.5 text-sm text-brand-ink", className)}>
+      <Mic className="h-3.5 w-3.5 shrink-0 text-brand-red" aria-hidden="true" />
+      {time && <span className="font-semibold text-brand-red">{time}</span>}
+      <span>
+        <span className="font-medium">{mcs.length > 1 ? "MCs" : "MC"}:</span>{" "}
+        {mcs.join(", ")}
+      </span>
+    </p>
   );
 }
