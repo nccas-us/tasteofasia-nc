@@ -11,6 +11,7 @@ interface TimeLeft {
 }
 
 function calcTimeLeft(): TimeLeft {
+  if (!SITE.eventDateISO) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
   const diff = new Date(SITE.eventDateISO).getTime() - Date.now();
   if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
   return {
@@ -30,6 +31,8 @@ export function Countdown() {
     const id = setInterval(() => setTime(calcTimeLeft()), 1000);
     return () => clearInterval(id);
   }, []);
+
+  if (!SITE.eventDateISO) return null;
 
   if (!mounted) {
     return <div className="flex justify-center gap-4 py-4" aria-hidden />;

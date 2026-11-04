@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 export default function VendorsPage() {
   return (
     <Section>
-      <SectionHeading>Vendors</SectionHeading>
+      <SectionHeading>Moore Square, Raleigh · Vendors</SectionHeading>
+      <p className="mx-auto mt-5 max-w-2xl text-center text-muted-foreground">2026 Raleigh venue information. <Link href="/venues/cary" className="font-semibold text-brand-red underline">Cary NC vendor details are coming soon.</Link></p>
       <div className="mx-auto mt-10 max-w-3xl space-y-6 text-brand-ink/80">
         <p className="text-lg">
           We welcome food vendors, cultural product vendors, nonprofits, and

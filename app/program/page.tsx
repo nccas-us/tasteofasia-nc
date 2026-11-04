@@ -3,7 +3,7 @@ import { Download, Mic } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/site/section";
 import { PROGRAM, PROGRAM_PDF, type ProgramBlock } from "@/content/program";
-import { SITE } from "@/lib/constants";
+import { PAST_EVENT } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function ProgramPage() {
     <Section>
       <SectionHeading>Stage Performance Schedule</SectionHeading>
       <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
-        {SITE.eventDate} &middot; {SITE.location}
+        2026 Festival Archive · {PAST_EVENT.eventDate} &middot; {PAST_EVENT.location}
       </p>
       <div className="mt-6 text-center">
         <a

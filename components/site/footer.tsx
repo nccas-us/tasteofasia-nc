@@ -18,7 +18,7 @@ export function Footer() {
             <h3 className="text-lg font-bold text-brand-gold">{SITE.name}</h3>
             <p className="mt-2 text-sm text-white/70">{SITE.tagline}</p>
             <p className="mt-4 text-sm text-white/70">
-              {SITE.eventDate} &middot; {SITE.location}
+              {SITE.eventDate}<br />{SITE.eventTime}<br />{SITE.location}
             </p>
           </div>
 

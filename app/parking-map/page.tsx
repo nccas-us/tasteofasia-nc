@@ -28,7 +28,8 @@ const PARKING_LOTS = [
 export default function ParkingMapPage() {
   return (
     <Section>
-      <SectionHeading>Parking Map</SectionHeading>
+      <SectionHeading>2026 Parking Map · Raleigh</SectionHeading>
+      <p className="mx-auto mt-4 max-w-2xl text-center font-medium text-brand-red">2026 festival archive. Parking information for the May 2027 festival at Downtown Cary Park will be announced.</p>
       <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
         Public parking around Moore Square, Downtown Raleigh. Each red{" "}
         <span className="font-semibold text-brand-red">P</span> marker is numbered to match the list below.

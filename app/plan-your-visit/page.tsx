@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Section, SectionHeading } from "@/components/site/section";
 import { SITE } from "@/lib/constants";
 
@@ -23,13 +22,7 @@ export default function PlanYourVisitPage() {
         </div>
         <div>
           <h3 className="text-lg font-semibold text-brand-ink">Parking</h3>
-          <p>
-            Public parking decks and lots surround Moore Square. See the{" "}
-            <Link href="/parking-map" className="font-medium text-brand-red underline">
-              Parking Map
-            </Link>{" "}
-            for locations.
-          </p>
+          <p>Parking and arrival details for Downtown Cary Park will be announced closer to the May 2027 festival.</p>
         </div>
         <div>
           <h3 className="text-lg font-semibold text-brand-ink">Family Friendly</h3>

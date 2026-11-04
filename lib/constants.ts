@@ -1,13 +1,18 @@
 export const SITE = {
   name: "Taste of Asia NC",
-  tagline: "Celebrate Asian food, culture, music, dance, and community in North Carolina.",
-  eventDate: "October 3, 2026",
-  eventDateISO: "2026-10-03",
-  eventTime: "11:00am - 6:00pm",
-  location: "Moore Square, Raleigh NC",
+  tagline: "Culture · Cuisine · Community",
+  eventDate: "May 2027 · Exact date TBD",
+  eventDateISO: null,
+  eventTime: "Time TBD",
+  location: "Downtown Cary Park, Cary, NC",
   domain: "tasteofasia-nc.org",
   description:
     "Taste of Asia NC brings together local restaurants, food vendors, cultural organizations, artists, performers, families, and community partners for a full-day celebration of Asian culture and community.",
+} as const;
+
+export const PAST_EVENT = {
+  eventDate: "October 3, 2026",
+  location: "Moore Square, Raleigh, NC",
 } as const;
 
 /**
@@ -38,25 +43,11 @@ export const SOCIAL_LINKS = [
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   {
-    label: "Plan Your Visit",
-    href: "/plan-your-visit",
+    label: "Venues",
+    href: "/venues/raleigh",
     children: [
-      { label: "Visitor Info", href: "/plan-your-visit" },
-      { label: "Parking Map", href: "/parking-map" },
-    ],
-  },
-  {
-    label: "Vendors",
-    href: "/vendors",
-    children: [
-      { label: "Vendor Info", href: "/vendors" },
-      { label: "Vendor Application", href: "/vendor-registration" },
-      { label: "Booth Map", href: "/booth-map" },
-      {
-        label: "Booth Selection Instructions",
-        href: "/VendorBoothSelectionInstructions.pdf",
-        newTab: true,
-      },
+      { label: "Moore Square, Raleigh NC Venue", href: "/venues/raleigh" },
+      { label: "Cary NC Venue — Coming Soon", href: "/venues/cary" },
     ],
   },
   {

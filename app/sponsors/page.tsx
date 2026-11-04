@@ -1,3 +1,4 @@
+import { RaleighSponsors } from "@/components/site/raleigh-sponsors";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
@@ -14,6 +15,11 @@ export default function SponsorsPage() {
   return (
     <Section>
       <SectionHeading>Sponsors</SectionHeading>
+      <div className="mx-auto mt-8 max-w-5xl rounded-2xl border border-orange-200 bg-brand-cream p-6 text-center sm:p-8">
+        <h2 className="text-2xl font-bold">Thank You, 2026 Raleigh Sponsors</h2>
+        <p className="mt-4 leading-relaxed text-brand-ink/80">We are grateful to all the sponsors who supported Taste of Asia at Moore Square on October 3, 2026. Your generosity helped us celebrate Culture, Cuisine, and Community together.</p>
+        <RaleighSponsors />
+      </div>
       <div className="glass mx-auto mt-10 max-w-3xl space-y-6 rounded-2xl p-8 text-center text-brand-ink/80">
         <p className="text-lg">
           Support Taste of Asia NC and connect your business or organization with

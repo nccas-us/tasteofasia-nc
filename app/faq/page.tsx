@@ -14,7 +14,7 @@ const FAQS = [
   },
   {
     q: "Where is the event?",
-    a: SITE.location + ". The final venue address will be announced soon.",
+    a: SITE.location + ". The festival returns in May 2027; the exact date and time are TBD.",
   },
   {
     q: "Is admission free?",
@@ -34,7 +34,7 @@ const FAQS = [
   },
   {
     q: "Where can I park?",
-    a: "Public parking decks and lots surround Moore Square, including the Moore Square Parking Deck and Moore Square Lot. See the Parking Map under Plan Your Visit for all locations.",
+    a: "Parking and arrival details for Downtown Cary Park will be announced. The Raleigh parking map on this site is an archive from the October 3, 2026 festival.",
   },
   {
     q: "Who should I contact for sponsorship?",
