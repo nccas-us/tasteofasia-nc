@@ -77,9 +77,9 @@ export default function HomePage() {
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
               <p className="inline-flex rounded-full border border-brand-gold/40 bg-brand-gold/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-gold">Culture · Cuisine · Community</p>
-              <h1 className="mt-5 text-5xl font-extrabold leading-[1.06] tracking-tight sm:text-6xl">Taste of Asia<span className="text-brand-gold">:</span><br /><span className="mt-4 block whitespace-nowrap text-[clamp(1rem,4.3vw,2rem)] leading-tight text-brand-gold lg:text-[clamp(1rem,2.35vw,1.75rem)]">Culture · Cuisine · Community</span></h1>
+              <h1 className="mt-5 text-5xl font-extrabold leading-[1.06] tracking-tight sm:text-6xl">Taste of Asia<br /><span className="mt-4 block whitespace-nowrap text-[clamp(1rem,4.3vw,2rem)] leading-tight text-brand-gold lg:text-[clamp(1rem,2.35vw,1.75rem)]">Culture · Cuisine · Community</span></h1>
               <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/90">Celebrating Asian food, traditions, and the people who bring North Carolina together.</p>
-              <p className="mt-6 border-l-4 border-brand-gold pl-4 text-base leading-relaxed text-white/90"><span className="font-semibold text-brand-gold">敬请期待 · May 2027</span><br />{SITE.location}<br />Exact date &amp; time TBD</p>
+              <p className="mt-6 border-l-4 border-brand-gold pl-4 text-base leading-relaxed text-white/90"><span className="font-semibold text-brand-gold">Coming Soon · May 2027</span><br />{SITE.location}<br />Exact date &amp; time TBD</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="#festival-highlights" className={cn(buttonVariants({ size: "lg" }), "bg-brand-gold text-brand-ink hover:bg-brand-gold/90")}>Explore Festival Highlights</a>
                 <Link href="/contact" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white")}>Stay Connected</Link>
