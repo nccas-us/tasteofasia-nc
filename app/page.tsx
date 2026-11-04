@@ -1,3 +1,4 @@
+import { FestivalGallery } from "@/components/site/festival-gallery";
 import { RaleighAcknowledgments } from "@/components/site/raleigh-acknowledgments";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -9,9 +10,6 @@ import { SITE, SOCIAL_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import {
   UtensilsCrossed,
-  Music,
-  Palette,
-  Users,
   Heart,
   Megaphone,
 } from "lucide-react";
@@ -23,41 +21,6 @@ const SOCIAL_ICONS = {
   Instagram: InstagramIcon,
   TikTok: TikTokIcon,
 } as const;
-
-const ACTIVITIES = [
-  {
-    icon: UtensilsCrossed,
-    image: "street-food",
-    alt: "Vendors preparing food under a festival tent",
-    title: "Asian Cuisine",
-    description:
-      "Savor dishes from across Asia — street food, traditional recipes, and fusion creations from local vendors.",
-  },
-  {
-    icon: Music,
-    image: "cultural-performance",
-    alt: "Cultural dancers performing on stage",
-    title: "Live Performances",
-    description:
-      "Enjoy dance, music, martial arts demonstrations, and cultural performances on the main stage.",
-  },
-  {
-    icon: Palette,
-    image: "festival-bazaar",
-    alt: "Visitors exploring a colorful festival market stall",
-    title: "Art & Culture",
-    description:
-      "Explore cultural exhibits, crafts, and activities celebrating the diversity of Asian heritage.",
-  },
-  {
-    icon: Users,
-    image: "family-moments",
-    alt: "A family enjoying the festival together",
-    title: "Family Fun",
-    description:
-      "A welcoming, family-friendly festival with activities for all ages.",
-  },
-];
 
 export default function HomePage() {
   return (
@@ -124,8 +87,7 @@ export default function HomePage() {
         <p className="mb-3 text-center text-sm font-semibold uppercase tracking-widest text-brand-red">The sights. The smiles. The flavors.</p>
         <SectionHeading>2026 Festival Highlights</SectionHeading>
         <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted-foreground">From fresh flavors to joyful performances: relive October 3, 2026 at Moore Square in Raleigh.</p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {[
+        <FestivalGallery photos={[
             { image: "street-food", title: "Fresh from the festival kitchen", alt: "Food vendors preparing dishes together beneath a red canopy" },
             { image: "cultural-performance", title: "Culture takes the stage", alt: "Dancers in yellow costumes performing outdoors at Moore Square" },
             { image: "festival-bazaar", title: "Little discoveries, lasting memories", alt: "Festival visitors browsing colorful accessories at a market stall" },
@@ -135,8 +97,7 @@ export default function HomePage() {
             { image: "cultural-parade", title: "A celebration in every color", alt: "Festival participants in bright traditional clothing gathered near the stage" },
             { image: "festival-crowd", title: "A gathering for everyone", alt: "Festival visitors gathered on the lawn among vendor tents" },
             { image: "festival-joy", title: "The joy of being together", alt: "Two smiling festival participants in yellow traditional clothing" },
-          ].map((photo) => <figure key={photo.image} className="group overflow-hidden rounded-2xl border border-orange-200/70 bg-white shadow-sm transition-shadow hover:shadow-lg"><a href={`/images/festival-2026/${photo.image}.webp`} target="_blank" rel="noopener noreferrer" aria-label={`View photo: ${photo.title} (opens in a new tab)`}><Image src={`/images/festival-2026/${photo.image}.webp`} alt={photo.alt} width={1000} height={667} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 390px" className="aspect-[3/2] w-full object-cover transition-transform duration-300 hover:scale-[1.03]" /></a><figcaption className="border-t-4 border-brand-gold px-5 py-4 font-semibold text-brand-ink">{photo.title}</figcaption></figure>)}
-        </div>
+          ]} />
       </Section>
 
       {/* About */}
@@ -148,23 +109,6 @@ export default function HomePage() {
               {SITE.description}
             </p>
           </div>
-        </div>
-      </Section>
-
-      {/* Activities */}
-      <Section>
-        <SectionHeading>What to Expect</SectionHeading>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 stagger-children">
-          {ACTIVITIES.map((a) => (
-            <div key={a.title} className="card-hover overflow-hidden rounded-2xl border border-orange-200/70 bg-white text-left">
-              <Image src={`/images/festival-2026/${a.image}.webp`} alt={a.alt} width={1200} height={800} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 280px" className="aspect-[4/3] w-full object-cover" />
-              <div className="p-6"><a.icon aria-hidden="true" className="h-7 w-7 text-brand-orange" />
-              <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {a.description}
-              </p></div>
-            </div>
-          ))}
         </div>
       </Section>
 
