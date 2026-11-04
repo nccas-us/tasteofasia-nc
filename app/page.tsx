@@ -16,7 +16,7 @@ import {
   Megaphone,
 } from "lucide-react";
 
-export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { images: [{ url: "/images/festival-2026/dragon-dance.webp", width: 1600, height: 1067, alt: "Dragon dance at Taste of Asia NC 2026" }] } };
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { images: [{ url: "/images/festival-2026/cultural-banners.webp", width: 1800, height: 1013, alt: "Asian cultural banners at Taste of Asia NC 2026" }] } };
 
 const SOCIAL_ICONS = {
   Facebook: FacebookIcon,
@@ -91,7 +91,7 @@ export default function HomePage() {
               </div>
             </div>
             <figure className="overflow-hidden rounded-[2rem] border-[6px] border-brand-gold/90 bg-brand-cream shadow-2xl lg:rotate-2">
-              <Image src="/images/festival-2026/dragon-dance.webp" alt="Performers in yellow and red lift a golden dragon in front of the festival stage at Moore Square" width={1600} height={1067} sizes="(max-width: 1023px) 100vw, 580px" preload className="aspect-[4/3] w-full object-cover" />
+              <Image src="/images/festival-2026/cultural-banners.webp" alt="A row of Taste of Asia cultural banners representing Asian countries beside a red carpet at Moore Square" width={1800} height={1013} sizes="(max-width: 1023px) 100vw, 580px" preload className="h-auto w-full" />
               <figcaption className="flex flex-wrap justify-between gap-2 px-5 py-4 text-sm font-semibold text-brand-ink"><span>Celebrating together at Moore Square</span><span className="text-brand-red">October 3, 2026</span></figcaption>
             </figure>
           </div>
