@@ -47,7 +47,8 @@ const COHOSTS = [
     "name": "Cambodian Association of North Carolina",
     "href": "https://www.cambodianassociation-nc.org",
     "logo": "cambodia"
-  }
+  },
+  { name: "North Carolina Asian Americans Together (NCAAT)", href: "https://ncaat.org", logo: "ncaat" }
 ] as const;
 
 export function RaleighAcknowledgments() {
@@ -61,7 +62,7 @@ export function RaleighAcknowledgments() {
           {COHOSTS.map((host) => (
             <li key={host.href} className="overflow-hidden rounded-2xl border border-orange-200/80 bg-white shadow-sm transition-shadow hover:shadow-md">
               <a href={host.href} target="_blank" rel="noopener noreferrer" className="flex h-full flex-col p-5 text-center hover:text-brand-red">
-                <div className={host.logo === "caba" ? "relative mb-4 h-28 rounded-xl bg-[#713528]" : "relative mb-4 h-28 rounded-xl bg-white"}>
+                <div className={(host.logo === "caba" || host.logo === "ncaat") ? "relative mb-4 h-28 rounded-xl bg-[#713528]" : "relative mb-4 h-28 rounded-xl bg-white"}>
                   <Image src={`/images/partners/${host.logo}.webp`} alt="" fill sizes="(max-width: 639px) 80vw, (max-width: 1023px) 40vw, 320px" className="object-contain p-3" />
                 </div>
                 <span className="flex-1 text-sm font-semibold leading-relaxed">{host.name}</span>

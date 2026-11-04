@@ -25,3 +25,6 @@ Website links supplied by the organizer. Logos retrieved from the corresponding 
 - iPearl: https://ipearl.com — https://ipearl.com/cdn/shop/files/iPearl_logo_140x@2x.png?v=1632947997
 
 CABA uses its official white logo on a dark background for legibility. No Bronze sponsor logos or links were invented.
+
+- North Carolina Asian Americans Together (NCAAT): https://ncaat.org
+  - Official logo: https://ncaat.org/wp-content/uploads/2025/05/ncaat-logo.webp
